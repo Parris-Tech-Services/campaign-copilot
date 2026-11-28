@@ -1,3 +1,5 @@
+> **Full Kepler setting research (29 Nov 2026):** For an evidence-labelled map, NPCs, business directory, Lodge lore, historical context, 35-source bibliography, early-hunt vs later-season spoilers and researched canon corrections, see [Kepler: Keeper's Complete Gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md). Source-bound facts are marked separately from optional Keeper additions. The older downtown Pidgeon/Pigeon opening in some PDF editions is a **table invention**; canonical Episode 1 begins at Park and Camp RV campsite Lot 5 with **Pigeon Wilson**.
+
 # The Adventure Zone: Amnesty — Hunt for the Beast
 ## FLEXIBLE first-time Keeper guide | 3 hunters | 3–5 hours | 17:00–22:00
 
