@@ -58,7 +58,7 @@ jobs:
           cmp motw/live-keeper.css public/motw/live-keeper.css
           node --check motw/live-keeper.js
           grep -q 'Live Keeper Dashboard' motw/live-keeper.js
-          grep -q 'live-keeper.js?v=1' motw/index.html
+          grep -q 'live-keeper.js?v=2' motw/index.html
 
       - name: Build
         run: npm run build
