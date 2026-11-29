@@ -196,6 +196,7 @@
     E(strip,'span','Gate '+m.gate,'live-chip');
     var actions=E(intro,'div',undefined,'live-actions');
     B(actions,'← Live Desk',function(){ctx.goto('live');});
+    B(actions,'How to run this clock',function(){ctx.goto('mysteryguide');});
     B(actions,'Open locked calendar',function(){ctx.goto('calendar');});
     B(actions,'Review Kepler map',function(){ctx.goto('maps');});
     var grid=E(parent,'div',undefined,'mystery-grid');
