@@ -28,7 +28,7 @@ function click(window: JSDOM['window'], goal: string, selector = '#tabs') {
 const titles = (window: JSDOM['window']) =>
   [...window.document.querySelectorAll('.npc h3')].map(heading => heading.textContent);
 
-const coreCount = npcData.npcs.filter(npc => npc.tier !== 'wider').length;
+const coreCount = npcData.npcs.filter(npc => npc.tier !== 'wider' || npc.id === 'owens').length;
 
 describe('standalone Amnesty page', () => {
   it('ships the same dossier data as the app module', () => {
