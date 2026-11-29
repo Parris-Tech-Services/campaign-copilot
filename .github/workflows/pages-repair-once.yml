@@ -28,6 +28,7 @@ jobs:
             if curl --fail --location --silent --show-error --max-time 15 "$base/motw/" -o /tmp/home.html &&
               grep -q 'Amnesty: Hunt for the Beast' /tmp/home.html &&
               grep -q 'mapGallery(root,false)' /tmp/home.html &&
+              grep -q 'function beastPage(root)' /tmp/home.html &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
               grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
@@ -73,5 +74,9 @@ jobs:
           grep -q 'Search the guide' /tmp/kepler-reader.html
           check_dom "$base/motw/?tab=sylvain" 'Map of Sylvain' /tmp/sylvain-reader.html
           grep -q 'Search the guide' /tmp/sylvain-reader.html
+          check_dom "$base/motw/?tab=beast" 'The Beast — Hunt for the Beast' /tmp/beast.html
+          grep -q '10' /tmp/beast.html
+          grep -q '3-harm, hand' /tmp/beast.html
+          grep -q 'NOT' /tmp/beast.html
           check_dom "$base/motw/?tab=npcs" 'Sheriff Zeke Owens' /tmp/npcs.html
           echo 'Verified mobile-width map tabs, both document readers, NPC index and original share link.'
