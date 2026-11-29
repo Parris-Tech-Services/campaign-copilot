@@ -40,7 +40,7 @@
     });
     return {
       time: clamp(o.time === undefined ? 720 : o.time, 0, 10080),
-      location: LOCATIONS.includes(o.location) ? o.location : 'Custom location',
+      location: LOCATIONS.includes(o.location) ? o.location : "Sheriff Owens' office",
       customLocation: cleanText(o.customLocation || '', 130),
       scene: cleanText(o.scene === undefined ? 'Friday lunchtime: Sheriff Owens has asked the three investigators to meet' : o.scene, 400),
       hunters: hunters,
