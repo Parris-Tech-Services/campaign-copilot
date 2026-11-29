@@ -12,6 +12,9 @@ Every render writes into `audio/<folder>/` and appends a line to `index.json`, s
 | File | Voice | Model | Length |
 |---|---|---|---|
 | `story/long-way-home-ella.mp3` | Ella – Caring Scout | sonic-3, slow | 3:18 |
+| `story/one-more-pour-harlow.mp3` | Harlow – Warm Support | sonic-3, slow | 3:09 |
+| `story/one-more-pour-julia.mp3` | Julia – Gentle Guide | sonic-3, slow | 3:04 |
+| `story/one-more-pour-jade.mp3` | Jade – Steady Companion | sonic-3, slow | 2:40 |
 | `story/long-way-home-jacqueline.mp3` | Jacqueline – Reassuring Agent | sonic-3, slow | 3:13 |
 | `summary/slop-index-summary-clive.mp3` | Clive – Measured Expert | sonic-3 | 2:21 |
 | `summary/slop-index-summary-ella.mp3` | Ella – Caring Scout | sonic-3 | 2:35 |

@@ -2,11 +2,50 @@
   "_note": "Cartesia voice ids used for this repository's narration. Model: sonic-3 (sonic-2 is sunset and returns HTTP 400). Rendered by tools/narrate.mjs.",
   "model": "sonic-3",
   "voices": {
-    "ella":       { "id": "2a12b36c-7f9b-4c3a-9f7a-72731b15323a", "label": "Ella - Caring Scout", "gender": "feminine" },
-    "jacqueline": { "id": "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc", "label": "Jacqueline - Reassuring Agent", "gender": "feminine" },
-    "paige":      { "id": "86faee7e-bf54-4293-bd90-076138544609", "label": "Paige - Frontline Navigator (Realistic)", "gender": "feminine" },
-    "linnea":     { "id": "5f21130c-c643-4e44-8d24-e0a63f32e4e2", "label": "Linnea - Courteous Attendant", "gender": "feminine" },
-    "clive":      { "id": "b24f41fd-00a3-4cd8-992a-a0c9f13f3ef1", "label": "Clive - Measured Expert", "gender": "masculine" },
-    "archie":     { "id": "ef191366-f52f-447a-a398-ed8c0f2943a1", "label": "Archie - Approachable Mate", "gender": "masculine" }
+    "ella": {
+      "id": "2a12b36c-7f9b-4c3a-9f7a-72731b15323a",
+      "label": "Ella - Caring Scout",
+      "gender": "feminine"
+    },
+    "jacqueline": {
+      "id": "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
+      "label": "Jacqueline - Reassuring Agent",
+      "gender": "feminine"
+    },
+    "paige": {
+      "id": "86faee7e-bf54-4293-bd90-076138544609",
+      "label": "Paige - Frontline Navigator (Realistic)",
+      "gender": "feminine"
+    },
+    "linnea": {
+      "id": "5f21130c-c643-4e44-8d24-e0a63f32e4e2",
+      "label": "Linnea - Courteous Attendant",
+      "gender": "feminine"
+    },
+    "clive": {
+      "id": "b24f41fd-00a3-4cd8-992a-a0c9f13f3ef1",
+      "label": "Clive - Measured Expert",
+      "gender": "masculine"
+    },
+    "archie": {
+      "id": "ef191366-f52f-447a-a398-ed8c0f2943a1",
+      "label": "Archie - Approachable Mate",
+      "gender": "masculine"
+    },
+    "harlow": {
+      "id": "6c756032-11c3-4be8-a120-74f9673fb700",
+      "label": "Harlow - Warm Support",
+      "gender": "feminine"
+    },
+    "julia": {
+      "id": "273f9ef7-9fc2-4def-88bb-ab108c6249ca",
+      "label": "Julia - Gentle Guide",
+      "gender": "feminine"
+    },
+    "jade": {
+      "id": "92579402-6868-412e-b845-3efed0be7a9e",
+      "label": "Jade - Steady Companion",
+      "gender": "feminine"
+    }
   }
 }

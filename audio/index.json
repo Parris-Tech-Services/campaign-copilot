@@ -25,6 +25,45 @@
       "sourceSha256": "e11e2329ec2e5fdc",
       "bytes": 3362108,
       "renderedAt": "2026-11-29T11:39:10.809Z"
+    },
+    {
+      "file": "audio/story/one-more-pour-harlow.mp3",
+      "title": "One More Pour",
+      "voice": "harlow",
+      "voiceLabel": "Harlow - Warm Support",
+      "voiceId": "6c756032-11c3-4be8-a120-74f9673fb700",
+      "model": "sonic-3",
+      "speed": "slow",
+      "source": "audio/source/one-more-pour.txt",
+      "sourceSha256": "fb8588eb2fb58cef",
+      "bytes": 3021054,
+      "renderedAt": "2026-11-29T11:41:57.850Z"
+    },
+    {
+      "file": "audio/story/one-more-pour-julia.mp3",
+      "title": "One More Pour",
+      "voice": "julia",
+      "voiceLabel": "Julia - Gentle Guide",
+      "voiceId": "273f9ef7-9fc2-4def-88bb-ab108c6249ca",
+      "model": "sonic-3",
+      "speed": "slow",
+      "source": "audio/source/one-more-pour.txt",
+      "sourceSha256": "fb8588eb2fb58cef",
+      "bytes": 2944567,
+      "renderedAt": "2026-11-29T11:42:38.746Z"
+    },
+    {
+      "file": "audio/story/one-more-pour-jade.mp3",
+      "title": "One More Pour",
+      "voice": "jade",
+      "voiceLabel": "Jade - Steady Companion",
+      "voiceId": "92579402-6868-412e-b845-3efed0be7a9e",
+      "model": "sonic-3",
+      "speed": "slow",
+      "source": "audio/source/one-more-pour.txt",
+      "sourceSha256": "fb8588eb2fb58cef",
+      "bytes": 2560462,
+      "renderedAt": "2026-11-29T11:42:58.842Z"
     }
   ]
 }
