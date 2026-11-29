@@ -33,7 +33,39 @@ footer{color:#adb5c3;font-size:12px;margin-top:20px;line-height:1.6}
 .npc-line{border-left:4px solid #d6a262;background:#39302e;padding:10px 12px;margin:8px 0;font-family:Georgia,serif;font-style:italic;border-radius:0 6px 6px 0}
 .npc-details summary{font-weight:700}.npc-body p{margin:6px 0}.npc-body ul{margin:4px 0;padding-left:22px;font-size:14px}
 .npc-body{margin-top:10px}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
-button.chip{cursor:pointer;color:#f0ece5}button.chip[aria-pressed="true"]{background:#855b32;border-color:#dda762;color:#fff4e5}
+button.chip{cursor:pointer;color:#f0ece5}.stat-strip{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(270px,1fr);gap:14px;align-items:start}
+.atlas-stage{position:relative;border:1px solid #565560;border-radius:12px;overflow:hidden;background:#f7f2e4;touch-action:none;cursor:grab}
+.atlas-stage.dragging{cursor:grabbing}
+.atlas-holder svg{display:block;width:100%;height:auto;min-height:300px;max-height:68vh;user-select:none}
+.atlas-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:10px}
+.atlas-controls label{font-size:12px;display:inline-flex;gap:5px;align-items:center;color:#e7dfd2}
+.atlas-controls input{accent-color:#ce9351}
+.atlas-tip{position:absolute;pointer-events:none;background:#161b25;color:#f7ecd8;border:1px solid #8b6b43;border-radius:6px;padding:4px 8px;font-size:12px;transform:translate(-50%,-135%);white-space:nowrap;z-index:4}
+.atlas-holder svg.hide-contours .contour{display:none}
+.atlas-holder svg.hide-water .river,.atlas-holder svg.hide-water .stream,.atlas-holder svg.hide-water .pond{display:none}
+.atlas-holder svg.hide-roads .road,.atlas-holder svg.hide-roads .road-fill{display:none}
+.atlas-holder svg.hide-buildings .buildings{display:none}
+.atlas-holder svg.hide-labels [data-layer="labels"]{display:none}
+.atlas-holder svg.hide-markers .markers,.atlas-holder svg.hide-markers .cave{display:none}
+.atlas-holder svg.hide-keeper .marker.secret,.atlas-holder svg.hide-keeper .ring-layer{display:none}
+.atlas-holder svg .marker.selected .pin{fill:#b03a2e;stroke:#fff6e8}
+.atlas-holder svg .marker.found .pin{stroke:#ffe8a3;stroke-width:3}
+.atlas-holder svg .marker.dim{opacity:.22}
+.atlas-svg-btn{cursor:zoom-in}
+.atlas-panel{display:flex;flex-direction:column;gap:10px;max-height:78vh;overflow:auto}
+.atlas-title{margin:0;font-size:20px;color:#ffe5b9}
+.atlas-type{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#f6c587}
+.atlas-badge{display:inline-block;font-size:11px;border-radius:40px;padding:3px 9px;border:1px solid #6d7180;color:#cfc7b8;margin:0 5px 5px 0}
+.atlas-badge.canon{border-color:#7fa07f;color:#bfe0bf}
+.atlas-badge.secondary{border-color:#b99d63;color:#e8d3a4}
+.atlas-badge.keeper{border-color:#a386b5;color:#d8c2e6}
+.atlas-badge.later{border-color:#c79a5e;color:#f0cf9b}
+.atlas-npc{display:block;width:100%;text-align:left;border:1px solid #6d7180;background:#2b3441;color:#ece4d6;border-radius:7px;padding:6px 9px;font-size:13px;margin:4px 0}
+.atlas-npc:hover{background:#3a4655}
+.atlas-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:900px){.atlas-grid{grid-template-columns:1fr}.atlas-panel{max-height:none}}
+button.chip[aria-pressed="true"]{background:#855b32;border-color:#dda762;color:#fff4e5}
 .stat-strip{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .stat-chip{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid #4b625d;background:#16211c;color:#bfe7cd}
 .stat-chip+.stat-chip{border-color:#53545b;background:#141b23;color:#cbd5d1}
@@ -126,6 +158,23 @@ if(active==="live")url.searchParams.delete("tab");else url.searchParams.set("tab
 window.history.replaceState(null,"",url.pathname+url.search+url.hash);
 nav();render();
 });if(active===t[0])b.classList.add("active");b.setAttribute("aria-current",active===t[0]?"page":"false");});}
+var ATLAS_STORE="campaign-copilot-motw-atlas-v1",atlasState={map:"region",found:[]};
+try{var savedAtlas=JSON.parse(localStorage.getItem(ATLAS_STORE)||"{}");if(typeof savedAtlas.map==="string")atlasState.map=savedAtlas.map;if(Array.isArray(savedAtlas.found))atlasState.found=savedAtlas.found;}catch(e){}
+function atlasSaveState(){try{localStorage.setItem(ATLAS_STORE,JSON.stringify(atlasState));}catch(e){}}
+var atlasCache={data:null,svg:{},selected:null,view:null,scale:1};
+function atlasFetchData(){
+ if(!atlasCache.data)atlasCache.data=fetch("./maps/kepler-maps.json").then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.json();});
+ return atlasCache.data;
+}
+function atlasFetchSvg(map){
+ if(!atlasCache.svg[map.id])atlasCache.svg[map.id]=fetch("./maps/"+map.file.replace("maps/","")).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.text();});
+ return atlasCache.svg[map.id];
+}
+function atlasEvidenceLabel(kind){
+ return {canon:["canon","Recorded campaign"],secondary:["secondary","Secondary source"],keeper:["keeper","Keeper addition"],later:["later","Later campaign"]}[kind]||["canon",kind||"Keeper"];
+}
+function atlasOpenNpc(name){npcPrefill=name;active="npcs";chapter=0;var url=new URL(window.location.href);url.searchParams.set("tab","npcs");window.history.replaceState(null,"",url.pathname+url.search+url.hash);nav();render();}
+var npcPrefill="";
 var mappedPlaces={
 kepler:[
 ["Riverside","Shops, Cryptonomica, city hall, public works and river. The show places these in Kepler's lower town; specific street addresses are not canon."],
@@ -148,6 +197,200 @@ sylvain:[
 ["City walls","The lands beyond become important during the later Quell storyline. Keeper-only full-series spoilers."]
 ]
 };
+function atlasPanelIdle(panel,map){
+ clean(panel);
+ var head=add(panel,"div");
+ add(head,"div","Places on this map","eyebrow");
+ add(head,"p","Select a numbered marker on the map, or pick a place here.","small muted");
+ map.places.forEach(function(place){
+  var b=btn(panel,place.name+' · '+place.type,function(){atlasSelect(place.id);},"atlas-npc");
+  if(atlasState.found.indexOf(place.id)!==-1)add(b,"span"," ✓","small");
+ });
+}
+function atlasSelect(id){
+ var data=atlasCache.dataValue;
+ if(!data)return;
+ var map=data.maps.filter(function(m){return m.id===atlasState.map;})[0];
+ var place=map&&map.places.filter(function(p){return p.id===id;})[0];
+ if(!place)return;
+ atlasCache.selected=id;
+ var holder=document.getElementById("atlas-holder"),panel=document.getElementById("atlas-panel");
+ if(holder){Array.prototype.forEach.call(holder.querySelectorAll(".marker"),function(m){m.classList.toggle("selected",m.getAttribute("data-place")===id);});}
+ if(panel)atlasPanelPlace(panel,map,place);
+}
+function atlasPanelPlace(panel,map,place){
+ clean(panel);
+ var box=add(panel,"div");
+ add(box,"p",place.type,"atlas-type");
+ add(box,"h3",place.name,"atlas-title");
+ var badges=add(box,"div");
+ var ev=atlasEvidenceLabel(place.evidence);
+ var chip=add(badges,"span","Evidence: "+ev[1],"atlas-badge "+ev[0]);
+ if(place.spoiler)add(badges,"span","Keeper-only note","atlas-badge keeper");
+ if(/Keeper-only/.test(place.type))add(badges,"span","Secret site","atlas-badge keeper");
+ add(box,"p",place.summary,"");
+ add(box,"p",place.detail,"small muted");
+ var found=atlasState.found.indexOf(place.id)!==-1;
+ var actions=add(box,"div",undefined,"atlas-actions");
+ btn(actions,found?"✓ Marked discovered":"Mark discovered",function(){
+  var i=atlasState.found.indexOf(place.id);
+  if(i===-1)atlasState.found.push(place.id);else atlasState.found.splice(i,1);
+  atlasSaveState();
+  var marker=document.querySelector('.marker[data-place="'+place.id+'"]');
+  if(marker)marker.classList.toggle("found",i===-1);
+  atlasPanelPlace(panel,map,place);
+ },"btn");
+ if(map.id==="region")btn(actions,"Open the town map",function(){atlasState.map="town";atlasSaveState();atlasRender(document.getElementById("atlas-root"));},"btn");
+ var names=place.npcIds||[];
+ var knowsClues=(place.clueIds||[]).map(function(cid){var c=clues.filter(function(x){return x[0]===cid;})[0];return c?c[1]:null;}).filter(Boolean);
+ if(names.length){
+  add(box,"p","People here","eyebrow");
+  names.forEach(function(npcId){
+   var npc=(npcData.npcs||[]).filter(function(n){return n.id===npcId;})[0];
+   if(npc)btn(box,npc.name+" — "+npc.role,function(){atlasOpenNpc(npc.name);},"atlas-npc");
+  });
+ }
+ if(knowsClues.length){
+  add(box,"p","Clues reachable here","eyebrow");
+  add(box,"p",knowsClues.join(" · "),"small muted");
+ }
+ if((place.tags||[]).length)add(box,"p","Tags: "+place.tags.join(", "),"small");
+ if(place.spoiler){
+  var det=add(box,"details",undefined,"place-details");
+  add(det,"summary","Keeper-only note");
+  add(det,"p",place.spoiler,"small muted");
+ }
+}
+function atlasRender(root){
+ clean(root);
+ var data=atlasCache.dataValue;
+ if(!data)return;
+ var map=data.maps.filter(function(m){return m.id===atlasState.map;})[0]||data.maps[0];
+ var head=add(root,"section",undefined,"card");
+ add(head,"div","KEPLER ATLAS · INTERACTIVE","eyebrow");
+ add(head,"h2","Three maps of Kepler");
+ add(head,"p","Drag to pan, scroll or use the buttons to zoom, then click a numbered marker. Each place carries its evidence label, what the hunters can learn there, the people present and the Keeper-only note. Terrain is plausible Appalachian form rather than a survey, and the town is fictional: no map here is a measured distance.","muted");
+ var sub=add(head,"div",undefined,"tabs");
+ data.maps.forEach(function(m){
+  var b=btn(sub,m.title,function(){atlasState.map=m.id;atlasSaveState();atlasRender(root);});
+  if(m.id===atlasState.map)b.classList.add("active");
+  b.setAttribute("aria-pressed",String(m.id===atlasState.map));
+ });
+ add(head,"p",map.note,"small muted");
+ var grid=add(root,"div",undefined,"atlas-grid");
+ var stageCard=add(grid,"section",undefined,"card atlas-card");
+ var stage=add(stageCard,"div",undefined,"atlas-stage");
+ var holder=add(stage,"div",undefined,"atlas-holder");holder.id="atlas-holder";
+ var tip=add(stage,"div",undefined,"atlas-tip");tip.hidden=true;
+ var controls=add(stageCard,"div",undefined,"atlas-controls");
+ var panel=add(grid,"aside",undefined,"card atlas-panel");panel.id="atlas-panel";
+ var search=add(stageCard,"input",undefined,"search");search.type="search";search.placeholder="Find a place on this map…";search.setAttribute("aria-label","Find a place on this map");search.style.marginTop="10px";
+ [["contours","Contours",true],["water","Water",true],["roads","Roads",true],["buildings","Buildings",true],["labels","Labels",true],["markers","Markers",true],["keeper","Keeper-only sites",true]].forEach(function(item){
+  var label=add(controls,"label"),input=add(label,"input");input.type="checkbox";input.checked=item[2];input.dataset.layer=item[0];
+  input.addEventListener("change",function(){if(holder.firstChild)holder.firstChild.classList.toggle("hide-"+item[0],!input.checked);});
+  add(label,"span",item[1]);
+ });
+ btn(controls,"+",function(){atlasZoom(0.8);},"btn");
+ btn(controls,"−",function(){atlasZoom(1.25);},"btn");
+ btn(controls,"Reset",function(){atlasReset();},"btn");
+ atlasFetchSvg(map).then(function(svg){
+  if(!holder)return;
+  holder.innerHTML=svg;
+  var node=holder.firstChild;
+  node.classList.add("atlas-svg");
+  atlasCache.view=null;atlasReset();
+  atlasWirePan(stage,holder,tip,map);
+  Array.prototype.forEach.call(holder.querySelectorAll(".marker"),function(marker){
+   marker.addEventListener("click",function(ev){ev.stopPropagation();atlasSelect(marker.getAttribute("data-place"));});
+   marker.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();atlasSelect(marker.getAttribute("data-place"));}});
+   marker.addEventListener("pointerenter",function(ev){
+    var place=(atlasCache.dataValue.maps.filter(function(m){return m.id===atlasState.map;})[0].places).filter(function(p){return p.id===marker.getAttribute("data-place");})[0];
+    if(!place)return;
+    var rect=stage.getBoundingClientRect();
+    tip.textContent=place.name;
+    tip.style.left=(ev.clientX-rect.left)+"px";tip.style.top=(ev.clientY-rect.top)+"px";tip.hidden=false;
+   });
+   marker.addEventListener("pointerleave",function(){tip.hidden=true;});
+   if(atlasState.found.indexOf(marker.getAttribute("data-place"))!==-1)marker.classList.add("found");
+  });
+  atlasPanelIdle(panel,map);
+  if(atlasCache.selected)atlasSelect(atlasCache.selected);
+  search.addEventListener("input",function(){
+   var q=search.value.trim().toLowerCase();
+   Array.prototype.forEach.call(holder.querySelectorAll(".marker"),function(marker){
+    var place=map.places.filter(function(p){return p.id===marker.getAttribute("data-place");})[0];
+    var hit=!q||(place&&(place.name+" "+place.type+" "+(place.tags||[]).join(" ")).toLowerCase().indexOf(q)!==-1);
+    marker.classList.toggle("dim",!hit);
+   });
+  });
+ }).catch(function(err){
+  clean(holder);
+  holder.appendChild(document.createTextNode("Could not load the map ("+String(err)+"). "));
+  var link=document.createElement("a");link.href="./maps/"+map.file.replace("maps/","");link.textContent="Open it directly";link.style.color="#f1c88b";
+  holder.appendChild(link);
+ });
+}
+function atlasVB(svg){
+ var parts=(svg.getAttribute("viewBox")||"0 0 1400 1000").split(/[\s,]+/).map(Number);
+ return {x:parts[0],y:parts[1],width:parts[2],height:parts[3]};
+}
+function atlasZoom(factor){
+ var holder=document.getElementById("atlas-holder");
+ if(!holder||!holder.firstChild)return;
+ var svg=holder.firstChild,vb=atlasVB(svg);
+ var w=vb.width*factor,h=vb.height*factor;
+ atlasSetView(svg,vb.x+(vb.width-w)/2,vb.y+(vb.height-h)/2,w,h);
+}
+function atlasSetView(svg,x,y,w,h){
+ svg.setAttribute("viewBox",[x,y,w,h].map(function(n){return Math.round(n*10)/10;}).join(" "));
+ atlasCache.view=[x,y,w,h];
+}
+function atlasReset(){
+ var holder=document.getElementById("atlas-holder");
+ if(!holder||!holder.firstChild)return;
+ var svg=holder.firstChild;
+ var base=svg.getAttribute("data-baseview")||svg.getAttribute("viewBox")||"0 0 1400 1000";
+ svg.setAttribute("data-baseview",base);
+ var parts=base.split(/[\s,]+/).map(Number);
+ atlasSetView(svg,parts[0],parts[1],parts[2],parts[3]);
+}
+function atlasWirePan(stage,holder,tip,map){
+ var dragging=false,last=null;
+ stage.addEventListener("pointerdown",function(ev){
+  if(ev.target.closest&&ev.target.closest(".marker"))return;
+  dragging=true;last=[ev.clientX,ev.clientY];stage.classList.add("dragging");
+  if(stage.setPointerCapture)try{stage.setPointerCapture(ev.pointerId);}catch(e){}
+ });
+ stage.addEventListener("pointermove",function(ev){
+  if(!dragging)return;
+  var svg=holder.firstChild;if(!svg)return;
+  var vb=atlasVB(svg),rect=stage.getBoundingClientRect();
+  var dx=(ev.clientX-last[0])*vb.width/rect.width,dy=(ev.clientY-last[1])*vb.height/rect.height;
+  last=[ev.clientX,ev.clientY];
+  atlasSetView(svg,vb.x-dx,vb.y-dy,vb.width,vb.height);
+ });
+ function stop(){dragging=false;stage.classList.remove("dragging");}
+ stage.addEventListener("pointerup",stop);stage.addEventListener("pointercancel",stop);stage.addEventListener("pointerleave",stop);
+ stage.addEventListener("wheel",function(ev){
+  var svg=holder.firstChild;if(!svg)return;
+  ev.preventDefault();
+  var vb=atlasVB(svg),rect=stage.getBoundingClientRect();
+  var factor=ev.deltaY>0?1.12:0.89;
+  var px=(ev.clientX-rect.left)/rect.width,py=(ev.clientY-rect.top)/rect.height;
+  var nx=vb.x+(vb.width-px*vb.width)*(1-factor),ny=vb.y+(vb.height-py*vb.height)*(1-factor);
+  atlasSetView(svg,nx,ny,vb.width*factor,vb.height*factor);
+ },{passive:false});
+}
+function atlasPage(root){
+ atlasFetchData().then(function(data){
+  atlasCache.dataValue=data;
+  atlasRender(root);
+ }).catch(function(err){
+  var card=add(root,"section",undefined,"card");
+  add(card,"h2","Kepler atlas unavailable");
+  add(card,"p","Could not load the interactive map data ("+String(err)+"). The schematic maps below still work.","muted");
+ });
+}
 function mapCard(parent,world,compact){
 var kepler=world==="kepler",figure=add(parent,"figure",undefined,"card map-card");
 add(figure,"h2",kepler?"Map of Kepler, West Virginia":"Map of Sylvain's capital","map-title");
@@ -166,6 +409,7 @@ btn(links,"Open full "+(kepler?"Kepler":"Sylvain")+" guide",function(){active=wo
 return figure;
 }
 function mapGallery(root,compact){
+if(!compact){atlasPage(root);return;}
 var heading=add(root,"section",undefined,"card");
 add(heading,"h2","Maps and spatial relationships");
 add(heading,"p","These are the original conceptual diagrams from the two Keeper gazetteers, redrawn for viewing on phones. They are not official town maps or measured travel routes.");
@@ -324,7 +568,7 @@ function npcs(root){
  var panel=add(root,"section",undefined,"card");
  add(panel,"h2",npcData.npcs.length+" Keeper dossiers");
  add(panel,"p","Each dossier keeps the campaign fact separate from the Keeper portrayal, so you can see what the show establishes and what this table invented. Search by name, role, place, clue or voice, then open the Keeper dossier for what a character knows, what they will not give, and the one mistake to avoid. Bystanders carry no harm track in Monster of the Week, so they get a short threat note instead; threats and allies get Harm capacity, Armour, attacks and a weakness. A D&D 5e conversion is tucked under each card for the D&D dashboard.","muted");
- var search=add(panel,"input",undefined,"search");search.type="search";search.placeholder="Filter by name, role, place, clue or voice…";search.setAttribute("aria-label","Search NPC dossiers");
+ var search=add(panel,"input",undefined,"search");search.type="search";search.placeholder="Filter by name, role, place, clue or voice…";search.setAttribute("aria-label","Search NPC dossiers");if(typeof npcPrefill==="string"&&npcPrefill){search.value=npcPrefill;npcPrefill="";}
  var filters=add(panel,"div",undefined,"filters"),count=add(panel,"p","","small muted npc-count"),grid=add(panel,"div",undefined,"grid");
  var groupButtons=[];
  npcGroups.forEach(function(name){var b=btn(filters,name,function(){npcState.group=name;refresh();});b.className="chip";groupButtons.push(b);});

@@ -6,10 +6,10 @@ import { describe, expect, it } from 'vitest';
 const html=readFileSync('motw/index.html','utf8');
 const mystery=readFileSync('motw/mystery-clock.js','utf8');
 const live=readFileSync('motw/live-keeper.js','utf8');
-const embedded=html.replace(
-  '<script src="./mystery-clock.js?v=2"></script><script src="./live-keeper.js?v=3"></script>',
-  '<script>'+mystery+'</script><script>'+live+'</script>'
-);
+// the page cache-busts these script paths, so match any version rather than a hard-coded one
+const scriptTag=/<script src="\.\/mystery-clock\.js\?v=\d+"><\/script><script src="\.\/live-keeper\.js\?v=\d+"><\/script>/;
+if(!scriptTag.test(html))throw new Error('page no longer loads mystery-clock.js then live-keeper.js');
+const embedded=html.replace(scriptTag,'<script>'+mystery+'</script><script>'+live+'</script>');
 const KEY='campaign-copilot-motw-live-keeper-v1';
 function open(saved?:string, route='') {
   return new JSDOM(embedded,{

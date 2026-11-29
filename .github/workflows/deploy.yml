@@ -31,14 +31,16 @@ jobs:
         run: npm ci
 
       - name: Test backend URL safety, dossier data and the standalone page
-        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts tests/motwMystery.test.ts
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts tests/motwMystery.test.ts tests/atlas.test.ts
 
       - name: Validate both shipped Keeper copies, maps and inline script
         run: |
           set -euo pipefail
           cmp motw/index.html public/motw/index.html
           node tools/build-motw-npcs.mjs --check
-          for name in kepler sylvain; do
+          node tools/build-kepler-maps.mjs --check
+          cmp motw/maps/kepler-maps.json public/motw/maps/kepler-maps.json
+          for name in kepler sylvain kepler-region kepler-town kepler-hunt; do
             cmp "motw/maps/$name.svg" "public/motw/maps/$name.svg"
             test -s "motw/maps/$name.svg"
             grep -q '<svg' "motw/maps/$name.svg"

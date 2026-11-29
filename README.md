@@ -39,6 +39,27 @@ podcast canon: a Monster of the Week note (bystanders have no harm track; threat
 get Harm capacity, Armour, attacks and a weakness) and a collapsed D&D 5e conversion for the
 D&D dashboard.
 
+## Kepler atlas — three interactive maps
+
+The Keeper workspace includes three generated SVG maps of fictional Kepler, West Virginia:
+
+- **The approach** — the valley, Mount Kepler, the national forest and the rough position of the Lodge and gate.
+- **Riverside and Topside** — the street-level reading of the valley town and the old ski village above it.
+- **The hunt** — Lot 5, the trail network, the Lodge, the gateway clearing and the canon one-mile Abomination radius.
+
+Drag to pan, scroll to zoom, click a numbered marker for evidence-labelled detail (summary, Keeper note,
+places, people and clues), and mark places discovered. The viewer reads `motw/maps/kepler-maps.json` plus one
+SVG per map.
+
+Terrain is *plausible* Appalachian ridge-and-valley form generated from an elevation model — contours, drainage
+and spot heights — not a survey. Kepler is fictional and the episodes never fix distances, so the maps carry a
+schematic scale bar and no mileage claims.
+
+```bash
+npm run maps:sync    # regenerate the three maps and their shared place data
+npm run maps:check   # fail if the committed maps are stale (CI runs this)
+```
+
 ## Tech Stack
 
 - **React 19** + **TypeScript**
