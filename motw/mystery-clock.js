@@ -18,15 +18,17 @@
   var VALID_WEATHER=['unknown','clear','partly cloudy','overcast','storm'];
   var VALID_LIGHT=['unknown','direct moonlight','reflected moonlight','blocked'];
   var VALID_GATE=['unverified','open','closed'];
+  var VALID_DAYLIGHT=['unrecorded','daylight','dusk / twilight','nighttime'];
   function str(v,max){return String(v==null?'':v).slice(0,max||400);}
   function num(v,lo,hi,fallback){var n=Number(v);return Number.isFinite(n)?Math.max(lo,Math.min(hi,Math.round(n))):fallback;}
-  function atToDate(n) {return new Date(START+num(n,0,MAX_TIME,0)*60000);}
-  function clock(n) {
-    var d=atToDate(n);
+  function atToDate(n) {return new Date(Date.UTC(2018,7,24)+num(n,0,MAX_TIME,0)*60000);}
+  function clockDate(d) {
     var weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
     var h=d.getUTCHours(),min=String(d.getUTCMinutes()).padStart(2,'0');
     return weekday+' '+d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' · '+((h+11)%12+1)+':'+min+(h>=12?' pm':' am')+' EDT';
   }
+  function clock(n) {return clockDate(atToDate(n));}
+  function clockOfUTC(ms) {return clockDate(new Date(ms-4*3600000));}
   function moon(minutes) {
     var instant=START+num(minutes,0,MAX_TIME,0)*60000;
     var cycles=(instant-FULL)/CYCLE;
@@ -40,7 +42,7 @@
     return {
       stage:stage, illumination:illumination,
       nextFullAt:next,
-      nextFullLabel:clock(Math.max(0,(next-START)/60000)).replace(' EDT',' EDT') +(full2018?' (historical phase time)':' (estimated)'),
+      nextFullLabel:clockOfUTC(next)+(full2018?' (historical phase time)':' (estimated)'),
       isFirstFull:full2018,
       nearFull:illumination>=95,
       note:'Illumination and other phases use a simple synodic-cycle approximation, not a location-specific ephemeris. Moon position/rise/set are not calculated.'
@@ -71,10 +73,11 @@
     };}):[];
     var records=Array.isArray(o.gateHistory)?o.gateHistory.slice(-80).filter(function(x){
       return x&&Number.isFinite(Number(x.at));
-    }).map(function(x){return {at:num(x.at,0,MAX_TIME,0),source:VALID_LIGHT.includes(x.source)?x.source:'unknown',note:str(x.note,200)}}):[];
+    }).map(function(x){return {at:num(x.at,0,MAX_TIME,0),source:VALID_LIGHT.includes(x.source)?x.source:'unknown',note:str(x.note,200)}}).sort(function(a,b){return a.at-b.at;}):[];
     return {
       planned:planned, added:added,
       weather:VALID_WEATHER.includes(o.weather)?o.weather:'unknown',
+      daylight:VALID_DAYLIGHT.includes(o.daylight)?o.daylight:'unrecorded',
       moonlight:VALID_LIGHT.includes(o.moonlight)?o.moonlight:'unknown',
       gate:VALID_GATE.includes(o.gate)?o.gate:'unverified',
       gateHistory:records,
@@ -134,7 +137,7 @@
       var iso=date.value+'T'+time.value+':00Z';
       var t=Date.parse(iso);
       var n=Math.round((t-START)/60000);
-      if(!Number.isFinite(t)||n<0||n>MAX_TIME){window.alert('Choose a valid date from 24 August to 22 October 2018 (EDT).');return;}
+      if(!Number.isFinite(t)||n<0||n>MAX_TIME){window.alert('Choose a valid date between 24 August and 23 October 2018 (EDT).');return;}
       apply(n);
     });
   }
@@ -172,6 +175,7 @@
     E(chips,'span',phase.stage+' · ~'+phase.illumination+'% lit','live-chip');
     E(chips,'span','Gate: '+m.gate,'live-chip');
     E(chips,'span','Moonlight: '+m.moonlight,'live-chip');
+    E(chips,'span','Observed light: '+m.daylight,'live-chip');
     var due=events(m,state.time,state.planChanged).filter(function(item){return item.needsReview;});
     var upcoming=events(m,state.time,state.planChanged).find(function(item){return item.status==='planned'&&item.at>state.time;});
     if(due.length) E(panel,'p',due.length+' planned incident'+(due.length===1?' needs':'s need')+' Keeper review — never auto-resolved.','live-warning');
@@ -199,8 +203,11 @@
       'Historical full moon: Sunday 26 August 2018 at 7:56 am EDT (11:56 UTC).':
       'Next full moon: '+l.nextFullLabel+' (approximate model only).','small');
     E(moonCard,'p',l.note,'small muted');
-    E(moonCard,'p','Weather, moonrise, the forest canopy and the exact gate angle are NOT computed or sourced here. Enter observations manually.','small muted');
+    E(moonCard,'p','Moonrise, sunset, moon altitude, the forest canopy and gate angle are NOT computed here. Record daylight, weather and moonlight observations separately.','small muted');
     var sky=card(grid,'Conditions around the arch (Keeper observations)');
+    selection(sky,'Local light / time of day',m.daylight,VALID_DAYLIGHT,function(v){
+      modify(ctx,'daylight','Observed daylight near gate: '+v,function(x){x.daylight=v;});
+    });
     selection(sky,'Weather / cloud cover',m.weather,VALID_WEATHER,function(v){
       modify(ctx,'weather','Weather at the gate: '+v,function(x){x.weather=v;});
     });
@@ -275,7 +282,7 @@
     E(newPanel,'p','Add a hunter-driven consequence or a plausible threat. It stays provisional until you mark its outcome; the clock will not trigger it.','small muted');
     var eventTitle=input(newPanel,'Event title','',function(){});
     var eventPlace=input(newPanel,'Place',state.location==='Custom location'?state.customLocation:state.location,function(){});
-    var eventAt=state.time+15;
+    var eventAt=Math.min(MAX_TIME,state.time+15);
     var d=atToDate(eventAt);
     var datetime=E(newPanel,'div',undefined,'live-inputrow');
     var dt=input(datetime,'Date',d.toISOString().slice(0,10),function(){},'date');
