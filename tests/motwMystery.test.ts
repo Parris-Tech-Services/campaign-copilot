@@ -7,7 +7,7 @@ const html=readFileSync('motw/index.html','utf8');
 const mystery=readFileSync('motw/mystery-clock.js','utf8');
 const live=readFileSync('motw/live-keeper.js','utf8');
 const embedded=html.replace(
-  '<script src="./mystery-clock.js?v=1"></script><script src="./live-keeper.js?v=3"></script>',
+  '<script src="./mystery-clock.js?v=2"></script><script src="./live-keeper.js?v=3"></script>',
   '<script>'+mystery+'</script><script>'+live+'</script>'
 );
 const KEY='campaign-copilot-motw-live-keeper-v1';
