@@ -17,6 +17,12 @@ function App() {
     new URLSearchParams(window.location.search).get('view') === 'motw' ? 'motw' : 'dnd'
   );
   const navigate = (destination: 'dnd' | 'motw') => {
+    // The source-backed, fully featured Keeper site is the canonical MotW UI.
+    // Do not render the older abbreviated React panel when switching systems.
+    if (destination === 'motw') {
+      window.location.assign(new URL('./motw/', window.location.href).href);
+      return;
+    }
     setWorkspace(destination);
     const url = new URL(window.location.href);
     if (destination === 'motw') url.searchParams.set('view', 'motw');
