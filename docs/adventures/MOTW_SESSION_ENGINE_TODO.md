@@ -1,0 +1,96 @@
+# Monster of the Week — Live Session Engine To-do List
+
+**Status:** Proposed development backlog, **not yet implemented**.  
+**Priority order:** 1 → 5, with spoiler-safe separation required before any player-facing release.  
+**Campaign:** *The Adventure Zone: Amnesty — Hunt for the Beast* for Dylan, Gilbert and Josh.  
+**Current Keeper website:** https://parris-tech-services.github.io/campaign-copilot/motw/  
+**Source of truth:** The existing standalone Keeper page (`motw/index.html`; mirrored to `public/motw/index.html`), relevant research in `docs/adventures/`, and canonical NPC records in `src/data/amnestyNpcs.json`.
+
+## The five numbered priorities
+
+### 1. [ ] Build a live Keeper screen — CRITICAL
+
+One low-friction screen for running an actual session, **without switching across six tabs**. Show simultaneously:
+- [ ] Current in-game date, time and active scene/location.
+- [ ] Dylan, Gilbert and Josh's current status.
+- [ ] Discovered clues (separate from unrevealed Keeper clues).
+- [ ] The Beast's harm and any other active threat states.
+- [ ] Six-stage threat countdown and current consequences.
+- [ ] NPCs at or near the active scene.
+- [ ] One-tap actions to record dialogue, reveal clues, open a map, advance time, update NPCs and resolve a move.
+- [ ] Ensure mobile usability and offline-friendly behaviour.
+
+**Acceptance test:** During a simulated 3–5-hour session, a Keeper can update the time, track an NPC, record a clue and apply harm without losing the scene or opening unrelated tabs.
+
+### 2. [ ] Add three proper Monster of the Week hunter sheets — CRITICAL
+
+Dylan, Gilbert and Josh each need a genuine MotW hunter tracker, distinct from D&D 5e characters:
+- [ ] Ratings, harm, Luck, experience and improvement tracking.
+- [ ] Selected playbook, playbook moves, history and equipment.
+- [ ] Editable hunter details; don't assume a playbook until confirmed. The current table has discussed Dylan as a Flake, Josh as a Visitor and Gilbert as undecided — treat these as **editable provisional notes**, not enforced choices.
+- [ ] A quick `2d6 + rating` roll helper displaying **10+ / 7–9 / 6 or less**, with move-specific guidance where the table has the rules.
+- [ ] Link to official Evil Hat playbooks/move references instead of reproducing copyrighted rulebook text.
+
+**Acceptance test:** All three hunters can be tracked through a conflict, a failed roll, injury, Luck spending and experience gain; the roll result is visible and can be recorded.
+
+### 3. [ ] Make the Kepler investigation map interactive — CRITICAL
+
+Upgrade the **existing schematic map**, not invent a precise canonical street plan:
+- [ ] Tap Amnesty Lodge to see its current NPCs and established clues.
+- [ ] Tap Park and Camp RV Lot 5 to see Pigeon's incident, evidence and the 5:15–6:10 pm opening timeline.
+- [ ] Pin forest trails, Cryptonomica, town, stone gate and other established locations, with clear **canon vs Keeper invention** labels.
+- [ ] Mark places visited, leads investigated and clues revealed.
+- [ ] Add independent **Keeper-only** and **player-safe** views/layers (see security prerequisite below).
+- [ ] Preserve the explicit 'not to scale / distances unknown' notice; don't invent route durations.
+
+**Acceptance test:** Open the map, select a location, reveal one clue to players, and update its investigation status without exposing unrevealed secrets.
+
+### 4. [ ] Create an evolving mystery timeline and moon/gate clock — HIGH
+
+Start with the agreed **Friday 24 August 2018, lunchtime meeting with Sheriff Owens**, while preserving the locked earlier research and distinguishing newly agreed table continuity from podcast canon:
+- [ ] Advance in-game clock using user-selectable increments plus exact-time entry.
+- [ ] Store Sheriff's briefing as **Keeper-developed** unless directly sourced; he has plausible wildlife reports, not knowledge of the Beast or the Pine Guard's secrets.
+- [ ] Show the locked baseline: Pigeon and Pete meet the Beast **5:15 pm**, Pete disappears **5:20 pm**, fire starts **5:35 pm**, incident reported **5:50 pm**, default hunter response **6:10 pm** (EDT).
+- [ ] Make those events **planned**, with actual outcomes changeable by hunter intervention. Preserve initial agreed continuity unless explicitly changed.
+- [ ] Track moon phase (waxing gibbous, roughly 96–98% on the chosen date; next full moon 26 August 2018), night/day, weather/light condition and the forest gateway's potential for activation.
+- [ ] Do **not** turn the gate into a full-moon-only timer or falsely assign an exact canonical opening minute. Moonlight (including reflected moonlight) is the relevant mechanism.
+- [ ] Record significant hunter choices in a chronological event log; show consequences rather than auto-running a script.
+
+**Acceptance test:** Starting from Friday noon, the Keeper advances time, notes a player intervention before 5:15 pm, and sees the affected planned incident flagged for review rather than inevitably happening.
+
+### 5. [ ] Build reliable session memory, backup and continuity — HIGH
+
+Move beyond one browser-only note field:
+- [ ] Every clue records **who learned it, where, when, from whom and precisely what was revealed**.
+- [ ] NPC motivations, knowledge, relationships and current whereabouts update after play.
+- [ ] Locations can change status (unvisited, investigated, disturbed, secured, etc.).
+- [ ] Save events, decisions, harm, countdown changes and handouts in a chronological session log.
+- [ ] Offer **export, import and backup** of complete campaign state, with versioned format and validation.
+- [ ] Support multiple devices through a secure authenticated sync mechanism **only after** the player/Keeper permissions design is implemented.
+- [ ] Provide recap generation from actual session events with explicit differentiation between recorded facts and suggested prose.
+
+**Acceptance test:** Export campaign state, restore in a clean browser, and verify all hunter stats, revealed clues, notes, NPC relationships, time and map progress match.
+
+## Security prerequisite — before any player-facing release
+
+- [ ] The current Keeper site and linked Markdown files are on **public GitHub Pages**, so **spoiler toggles or hidden UI elements are not access control**.
+- [ ] Create a separate player-safe publication/data build that **never includes secret Beast weaknesses, NPC hidden motives, Sylvain finale spoilers or unrevealed countdown values in publicly accessible assets**.
+- [ ] If real player login and shared state are needed, use a server-side authentication/authorization design and test that unauthenticated players cannot download private data. A separate unguessable URL alone is insufficient protection.
+- [ ] Keep the comprehensive Keeper documents separate from player handouts; validate the final deployed assets with an anonymous access test.
+
+## Explicitly out of scope for the first milestone
+
+- Full D&D-style tactical battle grid or initiative tracking.
+- Elaborate AI story generation that overrides player decisions.
+- Invented street-accurate maps, fictional coordinates, or a fixed automatic gateway timetable.
+- Copying proprietary GM tools or copyrighted playbook/rulebook text.
+
+## Implementation / verification requirements
+
+- [ ] Reuse current location guides, NPC data, timeline and Beast stats; **no second conflicting source of truth**.
+- [ ] Add unit tests for rule state and persistence plus real browser tests for phone-width UI.
+- [ ] Run the production build and live GitHub Pages smoke test; check `?view=motw` redirect and the standalone `/motw/` route.
+- [ ] Keep D&D dashboard state isolated from MotW state.
+- [ ] Record explicit **VERIFIED COMPLETE / PARTIALLY COMPLETE / BLOCKED** for each numbered item based on deployed test evidence, not on a green build alone.
+
+**Related files:** [Adventure guide](./AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md) · [Locked calendar](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md) · [Kepler Gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md) · [Sylvain Gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md).
