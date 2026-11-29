@@ -101,4 +101,19 @@ describe('standalone Amnesty page', () => {
     click(window, 'All', '.filters');
     expect(window.document.querySelectorAll('.npc').length).toBe(npcData.npcs.length);
   });
+  it('retains both research-based Kepler and Sylvain maps with active Mystery Clock navigation',()=>{
+    const window=openKeeperPage();
+    click(window,'Maps');
+    const maps=[...window.document.querySelectorAll('.map-card img')] as HTMLImageElement[];
+    expect(maps.length).toBe(2);
+    expect(maps[0].src).toContain('kepler.svg');
+    expect(maps[1].src).toContain('sylvain.svg');
+    expect(window.document.getElementById('main')?.textContent).toContain('Map of Kepler, West Virginia');
+    click(window,'Kepler');
+    expect(window.document.getElementById('main')?.textContent).toContain('Map of Kepler, West Virginia');
+    click(window,'Sylvain');
+    expect(window.document.getElementById('main')?.textContent).toContain("Map of Sylvain's capital");
+    window.close();
+  });
+
 });
