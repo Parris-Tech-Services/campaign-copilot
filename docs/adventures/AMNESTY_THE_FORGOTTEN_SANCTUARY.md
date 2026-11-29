@@ -1,73 +1,121 @@
-# Amnesty — The Forgotten Sanctuary and the Forgotten War
-Keeper planning, 29 November 2026. Public repository: spoilers, not access-controlled. The Keeper selected a combination of the three earlier proposals, especially the ancient neutral treaty, memory-eating creature and the idea that the Visitor's people and Clarissa's insectoid people have fought for generations and forgotten why. This is the preferred development direction, not a record of events already played. The ancient war's precise cause and other new details below are proposed for Keeper approval. Preserve [Session 01](AMNESTY_SESSION_01_2026-11-29.md), [writers' room alternatives](AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) and [gate rules](MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md).
+# The Forgotten Sanctuary
 
-## Continuity and terminology
-Dylan plays the Flake, Gilbert the Divine, Josh the Visitor. The Visitor's people and the enemy insectoid civilisation have no confirmed names. The Keeper now calls the alien bug lady Clarissa; the session debrief called an enemy alien disguised as a human Suzanne. Treat Clarissa as the likely same NPC for planning, pending confirmation of a rename, alias or separate character. Do not silently change actual-play record. The Beast was defeated; the nuclear catastrophe happened; the hunters are in the bunker. Exact occupants, in-world ending time and named NPC fates remain unresolved.
+Keeper preparation, 29 November 2026. Public repository: spoilers. The Keeper chose the neutral sanctuary, dimensional protection, memory-stealing monster and a war whose original cause neither civilisation remembers. The details below are proposed, not played events.
 
-## One coherent hidden truth
-Centuries ago representatives of several alien civilisations founded neutral asylum in the valley that became Kepler. Their treaty prohibited bringing their wars into the sanctuary, guaranteed asylum to people fleeing persecution, and denied exclusive ownership to any signatory. Not all modern governments honour it. An ancient living guardian beneath Mount Kepler maintains the refuge network; the existing Sylvain arch is one entrance. Amnesty Lodge inherits part of its purpose without necessarily knowing the whole history.
-The catastrophe activated the guardian's emergency refuge protocol, shifting most of Kepler briefly into a neighbouring realm. The industrial estate remained behind and was devastated; the Beast remains defeated. Most residents returned; some are stranded. Different elapsed intervals explain disagreeing clocks without rewriting history. The damaged network destabilises destinations when the arch is opened with genuine direct or reflected moonlight; no automatic full-moon activation. The protective event alerted distant factions. The guardian is strained, not the villain. Treaty = purpose; guardian = custodian; dimensional refuge = means; creature = unintended complication.
+Read the [session record](AMNESTY_SESSION_01_2026-11-29.md), [earlier alternatives](AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) and [gate rules](MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md).
 
-## The Forgotten War — preferred mythology, proposed precise origin
-Both civilisations have fought for generations. Neither knows the original cause with confidence. Each has ordinary families, refugees, veterans, hardliners, reformers and sincere defensive narratives; neither is inherently evil. Their historical accounts are incompatible, but modern injuries and grievances are real.
-Proposed hidden origin: they were once allies, trading, exploring and founding refuges together. An ancient infestation of the same kind of interdimensional memory-feeding creature now haunting Kepler consumed memories of mutual trust, reconciliation and shared experiences. Records survived in fragments but could not substitute for lived recollection. Local conflicts escalated as relationships failed and each side increasingly interpreted ambiguous events as hostile. Over generations institutions and generations inherited genuine grief, retaliations, propaganda and strategic interests. The original trigger was forgotten. The creature is a catalyst, not a moral excuse or a continuing mind-control mechanism. The war now sustains itself; killing today's Hollow cannot magically end it.
-The treaty is a surviving piece of their shared history: earlier joint founders foresaw that refugees might need protection from their own governments. The living guardian remembers some of the old cooperation but has incomplete access to its archive after the catastrophe. Some neutral custodians and third-party civilisations also have records; no single omniscient witness resolves the history. Do not establish dates, names or a first aggressor without Keeper choice.
-Alternative if the Keeper prefers no supernatural cause of the war: the allies fought over a disputed tragedy or collapsed alliance; documents and witnesses were lost to generations of war. The Hollow is a thematic mirror of that historical amnesia rather than its cause. Either interpretation preserves the Keeper's key idea that the origin has been forgotten.
-Theme: how can people remember shared humanity/personhood without denying actual injuries or being forced to forgive? Whom do we protect when loyalty and safety conflict?
+## What is settled
 
-## Episode 2: The People We Forgot
-Monster: The Hollow (also nicknamed the Borrower; one creature, not two antagonists). A predatory inhabitant of the neighbouring realm has slipped through the damaged refuge boundary. It wants to stay in the human world by becoming somebody who belongs there. It imitates a missing person's voice and appearance from consumed memories but cannot reconstruct an authentic shared experience from multiple living people's independent recollections. As it feeds, a victim loses specific memories of the person imitated. Photographs, records and objects remain. Missing residents need not be dead.
-Weakness: a genuine shared recollection freely offered by two people who experienced it, in its presence, exposes a contradiction and strips away its disguise, anchoring it in ordinary reality. Then an appropriate hunter action can banish or permanently defeat it. Paired genuine moonlit reflections can expose a false shape or support alternative magic, but do not automatically replace the established weakness. Do not demand players disclose personal real-world memories; use fictional memories and NPCs. Failed rolls create complications, not loss of all actionable clues.
-Suggested original Keeper stats (not official): Collector, motivation steal identities and belonging; 9 harm capacity; 0 armour normally, 1 armour while masked; memory snare (1-harm, intimate, supernatural; specific temporary memory distortion negotiated in fiction), echo lunge (2-harm, close); mimic voice, borrowed face, slip through damaged boundary. Weakness required for permanent defeat, not driving off. Adjust after checking hunter sheets; respect nanoblade and Divine powers. This is supernatural fiction, not a depiction of real dementia or mental illness.
+Dylan plays the Flake, Gilbert the Divine, Josh the Visitor. The Beast is dead. The hunters are in the bunker following the catastrophe. The Visitor has a nanoblade and an outstanding order to kill the enemy alien. The Keeper now calls the insectoid woman Clarissa; the original account calls her Suzanne. Confirm whether this is an alias, rename or separate character. The two species have no approved names. Confirm who else reached the bunker, character sheets, in-game time and NPC fates before play.
 
-### Opening situation
-Confirm bunker occupants and in-world time before play. A radio carries a familiar voice apparently from before the catastrophe, then a live voice answers an unexpected question. A familiar resident calls asking why nobody remembers them. When the fiction allows town exploration, show an intact familiar diner or lodge contrasting with devastated outskirts. No specific named death fixed. A resident has returned home but gets a shared memory wrong. Optional provisional NPC June finds her brother at home, but he cannot recall a ridiculous childhood song; another relative is forgetting he existed. His real voice arrives through a disconnected phone. Give radio, Mama, gate, missing-person leads; no forced path.
+## What protected Kepler
 
-### Redundant clues
-| Revelation | Three independent avenues |
+Several civilisations set aside the valley as neutral ground centuries before the present town existed. Their agreement guaranteed shelter to refugees, prohibited fighting within the refuge and barred any signatory from taking sole ownership. It applied to people escaping their own governments too.
+
+A living custodian beneath Mount Kepler maintains a nearby pocket of space where refugees can shelter. The Sylvain arch is connected to the same network; it still requires genuine direct or reflected moonlight to open. The Lodge inherited the practice of offering shelter. Mama need not know how the entire network works.
+
+The catastrophe forced the custodian to move the occupied refuge area out of ordinary space. The industrial estate lay beyond its protection and suffered permanent damage. Most of the protected area returned; some people did not. No history was reversed. Clocks carried through the displacement register different elapsed intervals. The damaged arch can occasionally open into the refuge rather than Sylvain. The emergency operation also alerted former signatories that the refuge is active.
+
+Rules for the Keeper:
+- Displacement requires the custodian and the established refuge boundary; it cannot be invoked at will to save any location.
+- The custodian has limited capacity and must close damaged passages or risk losing more occupants. Repair, evacuation or negotiation may change that choice.
+- Separate missing-person reports from confirmed deaths. The damage, the Beast's defeat and the hunters' decisions remain real.
+- No device restores an entire timeline or all lost memories.
+
+## The war nobody remembers starting
+
+The two peoples fought long enough for the question of who started the war to become politically dangerous. Both possess records of attacks and reprisals, but neither can reliably trace those records back to the first hostilities. Each can name recent losses, missing relatives and settlements that no longer exist. They have reasons to fear one another today, irrespective of the origin.
+
+The proposed history is that their predecessors cooperated in transport, trade and refugee protection. The Kepler agreement survives from that period. Some signatories disagreed even then. An old joint outpost was abandoned in circumstances neither archive explains. Each side's later history begins with a different account of an atrocity. Those accounts might be incomplete, mistaken or deliberately altered.
+
+**Do not settle the original cause yet.** The earlier suggestion that Hollow-like creatures erased memories of peace is one hypothesis. A failed evacuation, a disputed border incident or a collapse of a joint institution could also explain how the fighting began. Preserve evidence of cooperation without making that evidence proof of innocence. The Hollow in Kepler has its own immediate purpose; it does not need to be responsible for centuries of war.
+
+For a later mystery, place three documents in different hands: a transport ledger listing crews of both species; two incompatible accounts of an abandoned outpost; and a signed asylum agreement whose signatories include ancestors of both governments. None identifies a first aggressor. A witness or later discovery can distinguish the competing hypotheses if the Keeper chooses an answer. Do not improvise the answer merely to contradict a hunter's successful deduction.
+
+The war persists because of actual injuries, institutions, fear and material interests. Restoring a missing fact will not repair all of them. A local ceasefire or refugee rescue is a worthwhile outcome even if the war continues.
+
+## Next mystery: The People We Forgot
+
+### Opening
+
+Start in the bunker and establish who is present. When the hunters can safely investigate in the fiction, let them see a familiar place that survived and an ordinary consequence of the damaged town: a closed workplace, a missing relative, a queue for supplies. Do not narrate their escape or assign specific casualties.
+
+One possible case: June (provisional NPC) has her brother back. He knows where the clean cups go and that she hates instant coffee. He keeps calling the old dog by the wrong name. The dog's collar has the right name stamped on it. June's neighbour remembers the brother helping repair her fence last winter; June can't remember him doing it.
+
+A call reaches June's disconnected telephone. The voice says her brother is still somewhere else. It can answer a question that was never part of a recording. June wants someone to find out which brother she should let into her house.
+
+Other leads: Mama asks for help accounting for guests; a resident brings a clock that has lost hours; the arch behaves strangely when exposed to genuine moonlight. Let the hunters choose.
+
+### The Hollow
+
+A creature crossed into Kepler during the refuge's return. It imitates a missing person because it cannot maintain a body here without being recognised as somebody who belongs. Each stolen memory makes its imitation more convincing and deprives the original witness of a particular recollection. It can learn facts from conversation, but it cannot acquire the original relationship simply by repeating those facts.
+
+Photographs, letters, names on objects and independent memories survive. The victim is not necessarily dead. More than one Hollow may exist, but the initial case concerns one.
+
+Weakness: when two witnesses who genuinely shared an experience voluntarily recall it together in the creature's presence, the contradiction disrupts the false identity and makes the Hollow corporeal. It can then be defeated or banished by appropriate hunter action. A witness remembering a detail differently does not invalidate a genuine memory; agreement is about the shared event, not identical words. Mirrors can reveal its shifting outline under genuine moonlight, but cannot permanently defeat it on their own. Use fictional recollections, never demand real personal disclosures.
+
+Provisional MotW stats: Collector (motivation: steal an identity); 9 harm capacity; armour 1 while disguised, 0 when exposed; memory snare (1-harm intimate supernatural, a specific temporary memory distortion agreed in fiction); echo lunge (2-harm close). Moves: borrow a voice, wear a face, cross a damaged boundary. Check against actual hunter sheets. The nanoblade can hurt its exposed body. The Divine can attempt appropriate magic or protection without a scripted limitation. Driving it away buys time; permanent defeat requires exploiting a weakness or a comparably earned solution.
+
+### Clues
+
+| Necessary discovery | Independent routes (any one can open further investigation) |
 |---|---|
-| Refuge saved town through displacement | disagreeing clocks; witnesses recall strange landscape; damaged guardian record |
-| Missing people alive in refuge | interactive radio answers new question; personal belongings cross with new marks; Divine senses living presences or survivor returns |
-| False returnees are imitations | contradictory shared recollections; physical records conflict with memory; reflection shows different outline |
-| Shared memories expose Hollow | witnessed exposure during reunion; guardian record; consensual fictional test with two witnesses |
-| Neutral treaty exists | Mama's records; nanoblade inscription matches seal; Clarissa/Suzanne recognises passage record |
-| The species were allies | joint founder portrait/record in sanctuary; matching artefacts independently preserved by both peoples; neutral third-party witness/history |
-| Ancient loss of memories catalysed conflict (if selected) | dated logs describe forgetting friends before conflict escalated; archive records Hollow-like infestation; guardian recalls a joint reunion exposing a similar creature |
-Do not require all clues; deliver essential facts when fictional investigation supports them. Players may find other avenues.
+| Displacement occurred | Clocks disagree even after checking power loss; survivors independently describe the same unfamiliar landscape; damaged refuge records show a transfer. |
+| Missing people may still be alive | Caller answers a new question; a personal item returns with a newly written message; a returned survivor describes others or the Divine senses living presences. |
+| An impostor is present | Collar/name mismatch; different witnesses lose memories of the same person; genuine moonlit reflection shows an unstable outline. |
+| Shared recollection exposes it | Two neighbours recalling the fence incident cause its face to slip; a surviving refugee describes a similar encounter; a controlled in-fiction test with consenting witnesses works. |
+| Refuge treaty exists | A lodge record mentions the sanctuary rules; the custodian holds a copy; Clarissa recognises an old passage document. |
+| Former alliance | Mixed-crew transport ledger; independent matching records from both worlds; a neutral signatory's account. |
 
-### Countdown if unopposed (not times)
-Day: impossible calls from missing people.
-Shadows: a convincing returnee arrives; family begins forgetting.
-Sunset: another resident vanishes as imitation gains trust.
-Dusk: families have conflicting accounts; boundary weakens.
-Night: Hollow establishes a foothold near sanctuary and endangers more residents.
-Midnight: guardian closes damaged refuge for protection, stranding survivors unless another route is found.
-Alter/prevent beats according to play; never force outcomes.
+Give actionable evidence when the fiction supports it. A missed roll may cost time, trust or safety; it must not delete every route to a required truth. The war clues are for later use, not a required reveal in this case.
 
-## Factions and recurring characters
-- Clarissa/Suzanne (name pending): insectoid alien disguised as human; proposed refugee liaison, knows some treaty/refuge history but not necessarily the war's whole origin. She fears exposing vulnerable people or allowing either side to capture the guardian. Has personal grief and biases; not automatically innocent or omniscient.
-- Visitor's government: existing elimination directive remains unresolved. Proposed new order: retrieve the sanctuary archive and secure its controls, keep it out of enemy hands. Its leaders disagree: security hardliners fear enemy use, reformers want evidence, ordinary families want safety. No prescribed response by Josh.
-- Clarissa's civilisation: also divided. Some seek the archive to vindicate their history; others want neutral custody or concealment. Avoid insectoid species as a monolithic villain.
-- Federal investigators and Owens: investigate catastrophe, missing residents and survival anomaly; motives vary between safety, accountability, scepticism and secrecy. No fixed fate for Owens.
-- Mama and Amnesty Lodge: civilian sanctuary and trust, with incomplete knowledge of old treaty. Barclay and Jake retain established roles; Jake's friendship with dogs and Gilbert's rescue offer grounded callbacks.
-- Guardian: protects civilians, cannot freely reverse time or restore all memories, damaged by emergency displacement. Treaty is its purpose, not evidence of absolute moral authority.
-- Hollow: local threat, not the Beast resurrected and not a universal answer to every supernatural mystery.
+### Countdown if the hunters do nothing
 
-## Hunter opportunities and payoffs
-Flake: compare incompatible histories, interview witnesses, cross-check records, notice patterns. Divine: safeguard civilians, distinguish real people and imitations, understand guardian, mediate competing obligations. Visitor: recognise joint technology, confront inherited prejudices, choose how to respond to Clarissa and directives. Players decide whether to pursue diplomacy, rescue, exposure, retreat or other solutions.
-Dave the bouncer's phone number can deliver a strange voicemail; nanoblade can bear a shared maker's emblem; Pigeon's gold may carry an old mark or remain ordinary reward; mushrooms and rave are comic callbacks, not all clues; Jake's dogs may sense an impostor; Crazy Dave can identify old salvage. Keep names and character fates conditional. Do not make powerful equipment irrelevant arbitrarily.
+| Stage | Change |
+|---|---|
+| Day | June's brother returns; the real brother calls. |
+| Shadows | The imitation takes another memory from June. |
+| Sunset | It attempts to draw an isolated witness into the refuge to silence a contradiction. |
+| Dusk | Other residents begin accepting conflicting accounts; finding reliable witnesses gets harder. |
+| Night | It reaches the Lodge looking for another identity. |
+| Midnight | The custodian closes a damaged passage; people remain stranded unless another route is found. |
 
-## Flexible arc — each episode a separate playable mystery
-2. The People We Forgot — defeat Hollow, discover missing people alive.
-3. The Clock Thief — local temporal anomaly reveals different elapsed intervals and limits.
-4. Voices of the Missing — rescue attempts reveal guardian and damage.
-5. The Family That Never Existed — identity and asylum records reveal neutral treaty.
-6. The Alien Courier — competing directives and refugee protection.
-7. Sanctuary Under Siege — faction pressures and a local threat jeopardise neutrality.
-8. The War Before the War — joint founders, fractured history and potential memory infestation evidence.
-9. The Forgotten Sanctuary — choose custody/access, protect or relocate refugees, repair or release guardian, confront factions.
-These are modular ideas, not scripted future scenes. Resolve each local threat independently, introduce revelations as earned, adapt or discard episodes after player decisions. No forced reconciliation or predetermined end of war. Potential outcomes include protecting Kepler while the war continues, negotiated neutral access, disclosure of shared history with mixed reactions, local ceasefire, or closure of damaged refuge after rescue. Preserve actual consequences and agency.
+These are threat actions, not scheduled clock times. Alter, skip or stop them in response to play. Do not make the Hollow automatically succeed.
 
-## Why the combination works
-A single causal mechanism preserves coherence; the monster gives an immediate personal mystery; the treaty explains political stakes; the guardian provides emotional mythology; the old war mirrors the loss of shared memory. The catastrophe reveals rather than resets existing history. The three playbooks have different but overlapping stakes. Ordinary people and humour remain central. The campaign can explore reconciliation without pretending that learning a fact erases accumulated wrongdoing. The Hollow's defeat matters even if diplomacy fails.
-Research foundations and reusable prompt are in the [writers' room document](AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md). No live interface changes. No real-world blast modelling.
+## People with conflicting jobs
+
+- Clarissa (name pending): proposed refugee liaison. She recognises the emergency refuge arrangement and wants to prevent the disclosure of refugee identities. She may know people injured by the Visitor's civilisation. She has no complete explanation of the war.
+- The Visitor's government: the elimination order stands unless changed in play. A possible second order requests custody of the old records and the refuge controller. Its officers have different priorities. One wants strategic control; another wants to locate missing nationals. Josh decides his response.
+- Clarissa's government: some officials want the refuge's passenger list to locate missing citizens; others could use it to pursue deserters. Show individuals and concrete demands rather than making an entire species speak with one voice.
+- Owens and federal investigators: investigate the catastrophe, missing persons and the inexplicable survival. They may disagree about jurisdiction, disclosure or the supernatural explanation. Owens's fate remains open.
+- Mama: wants beds, food and a reliable list of everyone at the Lodge. She will not offer private guest records merely because an outsider asks.
+- Jake: checks on his friends and dogs. Gilbert's rescue matters to their relationship. He can remain a friend without being secretly essential to the mythology.
+- Custodian: prioritises the safety of occupants over satisfying either government. It has limited knowledge and capacity.
+
+### Keep the original town
+
+Dave the bouncer can call the Visitor because he is worried, or simply because he wants another date. Pigeon's gold can remain gold. The rave, mushrooms and dogs can be funny without concealing clues. Crazy Dave may have useful salvage, but no need to make him an ancient conspirator. The nanoblade remains valuable; a shared maker's mark is optional and should be corroborated if used.
+
+Distinct provisional voices, not recorded dialogue:
+- Mama: "I've got six people asking for beds and three beds left. Find me a list of who's missing."
+- Jake: "Has anyone checked on the dogs? Seriously. I'll go if nobody else will."
+- Clarissa: "I'll tell you where the passage is. I'm not giving you their names."
+
+The Flake can compare testimony and records; the Divine can protect residents or explore the refuge; the Visitor can recognise unfamiliar technology and decide how to deal with Clarissa. These are opportunities, not exclusive jobs or required reactions.
+
+## Later cases: a menu, not a season schedule
+
+| Possible case | Local problem |
+|---|---|
+| A clock that runs wrong | Someone's return from the refuge occurs at a different elapsed time; investigate whether they can reach their family. |
+| A voice from the refuge | A trapped resident asks for help; establish a route and a safe return. |
+| A disputed guest | Two parties claim authority over a person seeking shelter at the Lodge. |
+| The courier | An envoy delivers a demand; a creature or local threat complicates the handover. |
+| The old outpost | Contradictory records surface; the hunters choose whether and how to investigate. |
+| The sanctuary decision | Residents, refugees, custodian and governments make incompatible requests about continued access. |
+
+The Keeper can also run an unrelated hunt, let the group leave Kepler, or abandon these cases. Do not dictate a season finale. A rescued person, a safe Lodge or the defeat of one monster is enough for a session. Reveal the treaty and old alliance when discovered; never require the hunters to end an interstellar war.
+
+## Editing standard
+
+The [Lantern Road voice guide](https://github.com/Parris-Tech-Services/lantern-road/blob/main/docs/VOICE-BIBLE.md#7-slop-and-quality-rules) favours exact objects, distinguishable voices, concrete consequences, choices and human review. Keep the actual-play record separate. The original slop_lint scoring implementation has not been recovered, so do not report an official score. Check the exact banned list and review scenes for generic plot devices and excessive connections. The Keeper retains final authority.
