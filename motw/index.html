@@ -294,6 +294,13 @@ function npcFifthBlock(parent,p){
 function npcCard(parent,p){
  var item=add(parent,"article",undefined,"card npc"),head=add(item,"div",undefined,"chips");
  add(head,"span",p.role,"chip");add(head,"span",p.where,"chip");
+ var liveWhere="";
+ try {
+   var liveRaw=JSON.parse(localStorage.getItem("campaign-copilot-motw-live-keeper-v1")||"null");
+   var savedPlaces=liveRaw&&liveRaw.npcPlaces;
+   if(savedPlaces&&typeof savedPlaces[p.id]==="string")liveWhere=savedPlaces[p.id];
+ } catch(err) {}
+ if(liveWhere)add(head,"span","Current scene: "+liveWhere,"chip");
  var badges=add(item,"div",undefined,"chips");
  add(badges,"span",canonBadge[p.canon]||p.canon,"chip");add(badges,"span",spoilerBadge[p.spoiler]||p.spoiler,"chip");add(badges,"span",p.stage,"chip");
  add(item,"h3",p.name);add(item,"p",p.glance,"npc-glance");
@@ -328,12 +335,12 @@ function npcs(root){
   wider.setAttribute("aria-pressed",String(npcState.wider));
   var query=npcState.search.trim().toLowerCase(),shown=0;clean(grid);
   npcData.npcs.forEach(function(p){
-   if(!npcState.wider&&p.tier==="wider")return;
+   if(!npcState.wider&&p.tier==="wider"&&p.id!=="owens")return;
    if(npcState.group!=="All"&&p.group!==npcState.group)return;
    if(query&&npcSearchText(p).indexOf(query)===-1)return;
    npcCard(grid,p);shown++;
   });
-  count.textContent="Showing "+shown+" of "+npcData.npcs.length+" dossiers. The later-campaign cast stays hidden until you ask for it.";
+  count.textContent="Showing "+shown+" of "+npcData.npcs.length+" dossiers. The later-campaign cast stays hidden unless requested; Sheriff Owens is included for this table’s opening.";
   if(!shown)add(grid,"p","No dossier matches that filter. Try a place, a role or a clue.","muted");
  }
  refresh();
