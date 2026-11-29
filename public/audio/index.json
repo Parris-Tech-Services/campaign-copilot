@@ -1,7 +1,7 @@
 {
   "renders": [
     {
-      "file": "audio/story/long-way-home-ella.mp3",
+      "file": "public/audio/story/long-way-home-ella.mp3",
       "title": "The Long Way Home",
       "voice": "ella",
       "voiceLabel": "Ella - Caring Scout",
@@ -14,7 +14,7 @@
       "renderedAt": "2026-11-29T11:38:45.624Z"
     },
     {
-      "file": "audio/story/long-way-home-jacqueline.mp3",
+      "file": "public/audio/story/long-way-home-jacqueline.mp3",
       "title": "The Long Way Home",
       "voice": "jacqueline",
       "voiceLabel": "Jacqueline - Reassuring Agent",
@@ -27,7 +27,7 @@
       "renderedAt": "2026-11-29T11:39:10.809Z"
     },
     {
-      "file": "audio/story/one-more-pour-harlow.mp3",
+      "file": "public/audio/story/one-more-pour-harlow.mp3",
       "title": "One More Pour",
       "voice": "harlow",
       "voiceLabel": "Harlow - Warm Support",
@@ -40,7 +40,7 @@
       "renderedAt": "2026-11-29T11:41:57.850Z"
     },
     {
-      "file": "audio/story/one-more-pour-julia.mp3",
+      "file": "public/audio/story/one-more-pour-julia.mp3",
       "title": "One More Pour",
       "voice": "julia",
       "voiceLabel": "Julia - Gentle Guide",
@@ -53,7 +53,7 @@
       "renderedAt": "2026-11-29T11:42:38.746Z"
     },
     {
-      "file": "audio/story/one-more-pour-jade.mp3",
+      "file": "public/audio/story/one-more-pour-jade.mp3",
       "title": "One More Pour",
       "voice": "jade",
       "voiceLabel": "Jade - Steady Companion",
@@ -66,7 +66,7 @@
       "renderedAt": "2026-11-29T11:42:58.842Z"
     },
     {
-      "file": "audio/story/sample-harlow.mp3",
+      "file": "public/audio/story/sample-harlow.mp3",
       "title": "voice sample",
       "voice": "harlow",
       "voiceLabel": "Harlow - Warm Support",
@@ -79,7 +79,7 @@
       "renderedAt": "2026-11-29T11:45:20.739Z"
     },
     {
-      "file": "audio/story/sample-julia.mp3",
+      "file": "public/audio/story/sample-julia.mp3",
       "title": "voice sample",
       "voice": "julia",
       "voiceLabel": "Julia - Gentle Guide",
@@ -92,7 +92,7 @@
       "renderedAt": "2026-11-29T11:45:23.141Z"
     },
     {
-      "file": "audio/story/sample-jade.mp3",
+      "file": "public/audio/story/sample-jade.mp3",
       "title": "voice sample",
       "voice": "jade",
       "voiceLabel": "Jade - Steady Companion",
@@ -105,7 +105,7 @@
       "renderedAt": "2026-11-29T11:45:25.355Z"
     },
     {
-      "file": "audio/story/sample-jacqueline.mp3",
+      "file": "public/audio/story/sample-jacqueline.mp3",
       "title": "voice sample",
       "voice": "jacqueline",
       "voiceLabel": "Jacqueline - Reassuring Agent",
@@ -118,7 +118,7 @@
       "renderedAt": "2026-11-29T11:45:27.735Z"
     },
     {
-      "file": "audio/story/sample-linnea.mp3",
+      "file": "public/audio/story/sample-linnea.mp3",
       "title": "voice sample",
       "voice": "linnea",
       "voiceLabel": "Linnea - Courteous Attendant",
@@ -131,7 +131,7 @@
       "renderedAt": "2026-11-29T11:45:30.003Z"
     },
     {
-      "file": "audio/story/sample-paige.mp3",
+      "file": "public/audio/story/sample-paige.mp3",
       "title": "voice sample",
       "voice": "paige",
       "voiceLabel": "Paige - Frontline Navigator (Realistic)",
@@ -145,7 +145,7 @@
     },
     {
       "kind": "url",
-      "file": "audio/fetched/the-erotic-short-story-collection-by-tales-of-tea-at-inkitt-ella.mp3",
+      "file": "public/audio/fetched/the-erotic-short-story-collection-by-tales-of-tea-at-inkitt-ella.mp3",
       "title": "The Erotic Short Story Collection by Tales_of_tea at Inkitt",
       "source": "https://www.inkitt.com/stories/1199386/chapters/1",
       "voice": "ella",

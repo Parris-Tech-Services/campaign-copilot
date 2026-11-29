@@ -2,18 +2,18 @@
 /* Render a text file to narration audio with Cartesia and keep it in the repo.
  *
  *   export CARTESIA_API_KEY=...                       # environment only, never committed
- *   node tools/narrate.mjs --text audio/source/x.txt --voice ella --speed slow
- *   node tools/narrate.mjs --text a.txt --voice jacqueline --out audio/story/name.mp3
+ *   node tools/narrate.mjs --text public/audio/source/x.txt --voice ella --speed slow
+ *   node tools/narrate.mjs --text a.txt --voice jacqueline --out public/audio/story/name.mp3
  *   node tools/narrate.mjs --voices                    # list the configured voices
  *
- * Every run writes the audio under audio/ and appends a provenance line to
- * audio/index.json, so no file exists without a record of the voice, model,
+ * Every run writes the audio under public/audio/ and appends a provenance line to
+ * public/audio/index.json, so no file exists without a record of the voice, model,
  * speed, source text and byte size that produced it.
  *
  * Why this tool exists: Android routes audio from Termux processes nowhere on
  * this device (termux-media-player and mpv both report "playing" and stay
  * silent), while the browser plays normally. So renders are served over a
- * loopback HTTP server and opened in Chrome. See audio/README.md.
+ * loopback HTTP server and opened in Chrome. See public/audio/README.md.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, basename, join } from 'node:path';
@@ -21,9 +21,9 @@ import { createHash } from 'node:crypto';
 
 const API = 'https://api.cartesia.ai/tts/bytes';
 const VERSION = '2025-04-16';
-const VOICES = JSON.parse(readFileSync(new URL('../audio/voices.json', import.meta.url), 'utf8'));
-const INDEX = new URL('../audio/index.json', import.meta.url);
-const AUDIO_DIR = new URL('../audio/', import.meta.url);
+const VOICES = JSON.parse(readFileSync(new URL('../public/audio/voices.json', import.meta.url), 'utf8'));
+const INDEX = new URL('../public/audio/index.json', import.meta.url);
+const AUDIO_DIR = new URL('../public/audio/', import.meta.url);
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
@@ -78,13 +78,13 @@ const res = await fetch(API, {
 if (!res.ok) {
   const body = await res.text();
   console.error(`Cartesia returned HTTP ${res.status}: ${body.slice(0, 300)}`);
-  if (/sunsetted/i.test(body)) console.error('Note: sonic-2 is sunset. Keep audio/voices.json on sonic-3.');
+  if (/sunsetted/i.test(body)) console.error('Note: sonic-2 is sunset. Keep public/audio/voices.json on sonic-3.');
   process.exit(1);
 }
 
 const bytes = Buffer.from(await res.arrayBuffer());
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
-const outPath = args.out || join('audio', 'misc', `${slug(basename(args.text, '.txt'))}-${args.voice}.mp3`);
+const outPath = args.out || join('public/audio', 'misc', `${slug(basename(args.text, '.txt'))}-${args.voice}.mp3`);
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, bytes);
 

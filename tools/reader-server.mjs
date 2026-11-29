@@ -6,8 +6,8 @@
  *   READER_PORT=9000 node tools/reader-server.mjs
  *
  * Binds loopback only. The key is read from the environment and never written
- * to disk. Every render is saved under audio/fetched/ and recorded in
- * audio/index.json, together with the URL it came from.
+ * to disk. Every render is saved under public/audio/fetched/ and recorded in
+ * public/audio/index.json, together with the URL it came from.
  *
  * Why a browser: on this device Android routes audio from Termux processes
  * nowhere (termux-media-player and mpv report "playing" and stay silent).
@@ -22,7 +22,7 @@ import { dirname, join, resolve as resolvePath, sep } from 'node:path';
 import { extract, chunkText, slugify } from './readability.mjs';
 
 const ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), '..');
-const AUDIO = join(ROOT, 'audio');
+const AUDIO = join(ROOT, 'public', 'audio');
 const INDEX = join(AUDIO, 'index.json');
 const VOICES = JSON.parse(readFileSync(join(AUDIO, 'voices.json'), 'utf8'));
 const PORT = Number(process.env.READER_PORT || 8790);
@@ -330,5 +330,5 @@ const server = createServer(async (req, res) => {
 function cryptoId() { return Math.random().toString(36).slice(2, 10); }
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Reader ready: http://127.0.0.1:${PORT}/  (voice model ${VOICES.model}, saving to audio/fetched/)`);
+  console.log(`Reader ready: http://127.0.0.1:${PORT}/  (voice model ${VOICES.model}, saving to public/audio/fetched/)`);
 });

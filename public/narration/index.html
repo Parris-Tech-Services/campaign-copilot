@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15100c">
+<title>Narration</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0 auto;padding:18px;max-width:640px;background:#15100c;color:#f3e9df;font:16px/1.5 system-ui,-apple-system,sans-serif}
+h1{font-size:1.2rem;margin:0 0 4px}h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8d7663;margin:26px 0 10px}
+.sub{color:#b9a897;font-size:.85rem;margin:0 0 14px}
+.card{background:#241b14;border:1px solid #3a2c21;border-radius:12px;padding:14px;margin-bottom:12px}
+b{display:block;margin:0 0 2px}.m{color:#b9a897;font-size:.8rem;margin-bottom:10px}
+audio{width:100%}a{color:#e0a05c}
+#lock{position:fixed;inset:0;background:#15100c;display:flex;align-items:center;justify-content:center;padding:22px;z-index:9}
+#lock[hidden]{display:none}#lock .box{max-width:380px;width:100%}
+input{width:100%;background:#15100c;color:#f3e9df;border:1px solid #3a2c21;border-radius:9px;padding:11px;font:inherit}
+button{margin-top:12px;width:100%;background:#c9772b;color:#1b120b;border:0;border-radius:9px;padding:12px;font:inherit;font-weight:600}
+.note{font-size:.76rem;color:#8d7663;margin-top:8px}
+label.lb{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#8d7663;margin-bottom:6px}
+</style></head><body>
+<div id="lock"><div class="box">
+  <h1>Narration</h1>
+  <p class="sub">Cartesia sonic-3 recordings.</p>
+  <form id="lockform"><label class="lb" for="pass">Passcode</label>
+  <input id="pass" type="password" required autocomplete="current-password">
+  <button type="submit">Unlock</button>
+  <p class="note" id="lockmsg">A lock on the interface, not security: the page and the audio files are public. Keep the URL to yourself.</p></form>
+</div></div>
+
+<h1>Narration</h1>
+<p class="sub">Cartesia <code>sonic-3</code>, rendered from text written in this repository. <a href="../reader/">Reader</a> · <a href="../motw/">Keeper site</a></p>
+
+<h2>Voice samples — the same line, thirteen seconds</h2>
+<div class="card"><b>Harlow — Warm Support</b><div class="m">0:14 · slow</div><audio controls preload="none" src="../audio/story/sample-harlow.mp3"></audio></div>
+<div class="card"><b>Julia — Gentle Guide</b><div class="m">0:12 · slow</div><audio controls preload="none" src="../audio/story/sample-julia.mp3"></audio></div>
+<div class="card"><b>Jade — Steady Companion</b><div class="m">0:12 · slow</div><audio controls preload="none" src="../audio/story/sample-jade.mp3"></audio></div>
+<div class="card"><b>Jacqueline — Reassuring Agent</b><div class="m">0:13 · slow</div><audio controls preload="none" src="../audio/story/sample-jacqueline.mp3"></audio></div>
+<div class="card"><b>Linnea — Courteous Attendant</b><div class="m">0:13 · slow</div><audio controls preload="none" src="../audio/story/sample-linnea.mp3"></audio></div>
+<div class="card"><b>Paige — Frontline Navigator</b><div class="m">0:12 · slow</div><audio controls preload="none" src="../audio/story/sample-paige.mp3"></audio></div>
+
+<h2>One More Pour</h2>
+<div class="card"><b>Harlow — Warm Support</b><div class="m">3:09 · slow</div><audio controls preload="none" src="../audio/story/one-more-pour-harlow.mp3"></audio></div>
+<div class="card"><b>Julia — Gentle Guide</b><div class="m">3:04 · slow</div><audio controls preload="none" src="../audio/story/one-more-pour-julia.mp3"></audio></div>
+<div class="card"><b>Jade — Steady Companion</b><div class="m">2:40 · slow</div><audio controls preload="none" src="../audio/story/one-more-pour-jade.mp3"></audio></div>
+
+<h2>The Long Way Home</h2>
+<div class="card"><b>Ella — Caring Scout</b><div class="m">3:18 · slow</div><audio controls preload="none" src="../audio/story/long-way-home-ella.mp3"></audio></div>
+<div class="card"><b>Jacqueline — Reassuring Agent</b><div class="m">3:30 · slow</div><audio controls preload="none" src="../audio/story/long-way-home-jacqueline.mp3"></audio></div>
+
+<h2>Slop index summary</h2>
+<div class="card"><b>Clive — Measured Expert</b><div class="m">2:20</div><audio controls preload="none" src="../audio/summary/slop-index-summary-clive.mp3"></audio></div>
+<div class="card"><b>Ella — Caring Scout</b><div class="m">2:35</div><audio controls preload="none" src="../audio/summary/slop-index-summary-ella.mp3"></audio></div>
+
+<p class="note">The audio and the text behind each recording live in <a href="../audio/README.md">public/audio</a>. Re-render anything with <code>node tools/narrate.mjs</code>. Pages fetched with the reader stay in <code>public/audio/fetched/</code> and are deliberately not listed here.</p>
+
+<script>
+const GATE = 'c440f084739284a4';
+const $ = (id) => document.getElementById(id);
+if (sessionStorage.getItem('narration-unlocked') === '1') $('lock').hidden = true;
+$('lockform').onsubmit = async (e) => {
+  e.preventDefault();
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode($('pass').value));
+  const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  if (hex === GATE) { sessionStorage.setItem('narration-unlocked', '1'); $('lock').hidden = true; }
+  else $('lockmsg').textContent = 'Wrong passcode.';
+};
+</script></body></html>

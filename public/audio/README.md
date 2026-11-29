@@ -4,10 +4,10 @@ Rendered audio kept here for reuse. Source text for each file is in `source/`; v
 
 ```bash
 export CARTESIA_API_KEY=...            # never commit the key
-node tools/narrate.mjs --text audio/source/long-way-home.txt --voice ella --speed slow
+node tools/narrate.mjs --text public/audio/source/long-way-home.txt --voice ella --speed slow
 ```
 
-Every render writes into `audio/<folder>/` and appends a line to `index.json`, so a file is never produced without a record of how it was made.
+Every render writes into `public/audio/<folder>/` in this repository and appends a line to `index.json`, so a file is never produced without a record of how it was made.
 
 | File | Voice | Model | Length |
 |---|---|---|---|
