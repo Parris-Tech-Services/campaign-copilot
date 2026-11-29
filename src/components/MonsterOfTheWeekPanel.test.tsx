@@ -14,7 +14,7 @@ describe('Monster of the Week Keeper workspace', () => {
     expect(page).toContain('Gilbert');
     expect(page).toContain('Josh');
     expect(page).toContain('not');
-    expect(page).toContain('Read');
+    expect(page).toContain('Start all three hunters together');
   });
 
   it('survives a malformed saved session without crashing', () => {
