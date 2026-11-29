@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var START=Date.UTC(2018,7,24,4,0); // Friday midnight EDT in UTC
+  var CIVIL=Date.UTC(2018,7,24,0,0); // local civil date/time encoded without UTC offset
   var FULL=Date.UTC(2018,7,26,11,56); // 2018-08-26 07:56 EDT, verified full moon
   var CYCLE=29.530588853*86400000;
   var MAX_TIME=60*1440; // first 60 days; all remain EDT in 2018
@@ -21,7 +22,7 @@
   var VALID_DAYLIGHT=['unrecorded','daylight','dusk / twilight','nighttime'];
   function str(v,max){return String(v==null?'':v).slice(0,max||400);}
   function num(v,lo,hi,fallback){var n=Number(v);return Number.isFinite(n)?Math.max(lo,Math.min(hi,Math.round(n))):fallback;}
-  function atToDate(n) {return new Date(Date.UTC(2018,7,24)+num(n,0,MAX_TIME,0)*60000);}
+  function atToDate(n) {return new Date(CIVIL+num(n,0,MAX_TIME,0)*60000);}
   function clockDate(d) {
     var weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
     var h=d.getUTCHours(),min=String(d.getUTCMinutes()).padStart(2,'0');
@@ -136,7 +137,7 @@
     B(row,'Apply time',function(){
       var iso=date.value+'T'+time.value+':00Z';
       var t=Date.parse(iso);
-      var n=Math.round((t-START)/60000);
+      var n=Math.round((t-CIVIL)/60000);
       if(!Number.isFinite(t)||n<0||n>MAX_TIME){window.alert('Choose a valid date between 24 August and 23 October 2018 (EDT).');return;}
       apply(n);
     });
@@ -177,6 +178,7 @@
     E(chips,'span','Moonlight: '+m.moonlight,'live-chip');
     E(chips,'span','Observed light: '+m.daylight,'live-chip');
     var due=events(m,state.time,state.planChanged).filter(function(item){return item.needsReview;});
+    if(state.planChanged) E(panel,'p','Hunters have intervened: review or prevent the remaining proposed events.','live-warning');
     var upcoming=events(m,state.time,state.planChanged).find(function(item){return item.status==='planned'&&item.at>state.time;});
     if(due.length) E(panel,'p',due.length+' planned incident'+(due.length===1?' needs':'s need')+' Keeper review — never auto-resolved.','live-warning');
     if(upcoming) E(panel,'p','Next proposed: '+clock(upcoming.at)+' — '+upcoming.title,'small muted');
@@ -218,7 +220,7 @@
 
     var gate=card(parent,'Gate activation log — no fabricated last or next opening');
     var last=m.gateHistory.length?m.gateHistory[m.gateHistory.length-1]:null;
-    E(gate,'p','Last confirmed opening: '+(last?clock(last.at)+' ('+last.source+')':'Unknown / not recorded in this campaign.'),'mystery-highlight');
+    E(gate,'p','Last confirmed opening: '+(last?clock(last.at)+' ('+last.source[0].toUpperCase()+last.source.slice(1)+')':'Unknown / not recorded in this campaign.'),'mystery-highlight');
     E(gate,'p','Next opening: not predetermined. Once actual moonlight reaches the stones, the Keeper may confirm activation; a full moon or elapsed 24 hours is not required.','small muted');
     var switcher=E(gate,'div',undefined,'live-actions');
     B(switcher,'Record gate OPEN',function(){
@@ -290,7 +292,7 @@
     B(newPanel,'Add provisional event',function(){
       var name=eventTitle.value.trim();
       var moment=Date.parse(dt.value+'T'+tt.value+':00Z');
-      var minutes=Math.round((moment-START)/60000);
+      var minutes=Math.round((moment-CIVIL)/60000);
       if(!name||!Number.isFinite(moment)||minutes<0||minutes>MAX_TIME){
         window.alert('Enter an event title and valid date/time within the campaign range.');return;
       }
