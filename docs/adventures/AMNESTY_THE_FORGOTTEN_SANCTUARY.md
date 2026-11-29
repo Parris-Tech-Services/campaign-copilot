@@ -30,7 +30,7 @@ The proposed history is that their predecessors cooperated in transport, trade a
 
 **Do not settle the original cause yet.** The earlier suggestion that Hollow-like creatures erased memories of peace is one hypothesis. A failed evacuation, a disputed border incident or a collapse of a joint institution could also explain how the fighting began. Preserve evidence of cooperation without making that evidence proof of innocence. The Hollow in Kepler has its own immediate purpose; it does not need to be responsible for centuries of war.
 
-For a later mystery, place three documents in different hands: a transport ledger listing crews of both species; two incompatible accounts of an abandoned outpost; and a signed asylum agreement whose signatories include ancestors of both governments. None identifies a first aggressor. A witness or later discovery can distinguish the competing hypotheses if the Keeper chooses an answer. Do not improvise the answer merely to contradict a hunter's successful deduction.
+For a later mystery, place three documents in different hands: a transport manifest listing crews of both species; two incompatible accounts of an abandoned outpost; and a signed asylum agreement whose signatories include ancestors of both governments. None identifies a first aggressor. A witness or later discovery can distinguish the competing hypotheses if the Keeper chooses an answer. Do not improvise the answer merely to contradict a hunter's successful deduction.
 
 The war persists because of actual injuries, institutions, fear and material interests. Restoring a missing fact will not repair all of them. A local ceasefire or refugee rescue is a worthwhile outcome even if the war continues.
 
@@ -65,7 +65,7 @@ Provisional MotW stats: Collector (motivation: steal an identity); 9 harm capaci
 | An impostor is present | Collar/name mismatch; different witnesses lose memories of the same person; genuine moonlit reflection shows an unstable outline. |
 | Shared recollection exposes it | Two neighbours recalling the fence incident cause its face to slip; a surviving refugee describes a similar encounter; a controlled in-fiction test with consenting witnesses works. |
 | Refuge treaty exists | A lodge record mentions the sanctuary rules; the custodian holds a copy; Clarissa recognises an old passage document. |
-| Former alliance | Mixed-crew transport ledger; independent matching records from both worlds; a neutral signatory's account. |
+| Former alliance | Mixed-crew transport manifest; independent matching records from both worlds; a neutral signatory's account. |
 
 Give actionable evidence when the fiction supports it. A missed roll may cost time, trust or safety; it must not delete every route to a required truth. The war clues are for later use, not a required reveal in this case.
 

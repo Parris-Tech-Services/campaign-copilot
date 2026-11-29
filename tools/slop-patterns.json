@@ -1,5 +1,5 @@
 {
-  "_note": "Tunable patterns for tools/slop-index.mjs. Sources: research-originality/ANTISLOP.md and ORIGINALITY.md (Kobak 2024 excess-word study, Antislop ICLR 2026, Wikipedia 'Signs of AI writing', slop-score). Deliberately EXCLUDED: epistemic hedges ('may', 'not necessarily', 'unconfirmed') because the Keeper documents use them honestly to mark evidence boundaries, and scoring them would push the writing away from accuracy. rule_of_three is down-weighted to 0.25: in Keeper reference documentation a three-item list (\"trails, campgrounds, tree resources\") is usually load-bearing content, not a rhetorical tic. sentence boundaries also end at line breaks, so fields on separate lines are never joined into fake repetition.",
+  "_note": "Tunable patterns for tools/slop-index.mjs. Sources: research-originality/ANTISLOP.md and ORIGINALITY.md (Kobak 2024 excess-word study, Antislop ICLR 2026, Wikipedia 'Signs of AI writing', slop-score). Deliberately EXCLUDED: epistemic hedges ('may', 'not necessarily', 'unconfirmed') because the Keeper documents use them honestly to mark evidence boundaries, and scoring them would push the writing away from accuracy. rule_of_three is down-weighted to 0.25: in Keeper reference documentation a three-item list (\"trails, campgrounds, tree resources\") is usually load-bearing content, not a rhetorical tic. sentence boundaries also end at line breaks, so fields on separate lines are never joined into fake repetition. 'ledger' is included (abstract accounting vocabulary, and on the research motif list with 25 repos). 'lantern' and 'ember' are NOT included despite being on that list: in this corpus they are physical objects the hunters carry and a canon venue name (Wolf Ember Grill), so the concrete word is the better word. Headings ARE now scored for stock words (heading_slop): a section called 'Evidence Ledger' is the tell, and blanking headings hid it.",
   "words": [
     "delve",
     "delves",
@@ -53,7 +53,14 @@
     "seamlessly",
     "seamless",
     "robust",
-    "holistic"
+    "holistic",
+    "ledger",
+    "ledgers",
+    "ozone",
+    "locket",
+    "lockets",
+    "amulet",
+    "amulets"
   ],
   "phrases": {
     "a testament to": "\\ba testament to\\b",
@@ -122,6 +129,7 @@
     "repeated_openers": 2.0,
     "repeated_trigrams": 1.5,
     "corpus_boilerplate": 2.0,
-    "dash_cluster": 3.0
+    "dash_cluster": 3.0,
+    "heading_slop": 2.0
   }
 }

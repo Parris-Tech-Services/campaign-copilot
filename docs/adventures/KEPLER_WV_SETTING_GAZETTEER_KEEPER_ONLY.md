@@ -19,7 +19,7 @@
 - **[H] House material** — original setting detail, dialogue, plausible route, improvisation, scene framing or game mechanic introduced for your table.
 - **[U] Unresolved** — disputed spelling, map location, exact date or an assertion not verified from primary material.
 
-**Episode windows:** **EARLY** means established or foreshadowed in episodes 1–5; **LATER** means chiefly episodes 6–36 and may reveal surprises. A fact's location in this report does not itself mean the hunters know it. Sources are cited as [S01] etc. in the final ledger. References are clickable in the source Markdown.
+**Episode windows:** **EARLY** means established or foreshadowed in episodes 1–5; **LATER** means chiefly episodes 6–36 and may reveal surprises. A fact's location in this report does not itself mean the hunters know it. Sources are cited as [S01] etc. in the final source list. References are clickable in the source Markdown.
 
 # PART I — A REAL TOWN THAT DOES NOT EXIST
 
@@ -180,7 +180,7 @@ The relationships below are derived from described journeys. This is an **origin
 
 ### Using an ordinary business well [H]
 
-A location does not need to hold a supernatural clue to matter. Let the small pizza shop's staff be worried about a missing delivery driver. Let the winter sports shop sell robust head torches. Let the arcade owner know that animals have been rattling the bins. Let Leo refuse a purchase until someone can vouch for the buyer. A player who builds a relationship can gain information later. When a character asks for a business not named above, add one provisionally and note **HOME EXPANSION** in your session log.
+A location does not need to hold a supernatural clue to matter. Let the small pizza shop's staff be worried about a missing delivery driver. Let the winter sports shop sell hard-wearing head torches. Let the arcade owner know that animals have been rattling the bins. Let Leo refuse a purchase until someone can vouch for the buyer. A player who builds a relationship can gain information later. When a character asks for a business not named above, add one provisionally and note **HOME EXPANSION** in your session log.
 
 ## 9. Institutions and public life
 
@@ -659,7 +659,7 @@ The following is **original** one-shot preparation, not a documented Griffin not
 | First hunt's original numeric monster stats? | Not verified. | **Open**: don't call 10-harm/1-armour 'canon'. |
 | Every NPC face/voice? | Roles and some mannerisms known; exact appearance only for subset. | **Open**: new dialogue and descriptions explicitly [H]. |
 | Exact local weather pattern? | Summer opening and later snowy winter. | **Partial**; avoid made-up climatological averages for Kepler. |
-| Complete 36-episode fact ledger? | Key official pages, excerpts and wiki checked. | **Incomplete**: requires a full transcript audit with timecodes. |
+| Complete 36-episode fact check? | Key official pages, excerpts and wiki checked. | **Incomplete**: requires a full transcript audit with timecodes. |
 
 ## 23. Corrections against the previously produced adventure files
 
@@ -682,7 +682,7 @@ The conversation's old **22-page expanded Keeper edition**, later **38-page** ed
 
 **Not completed:** full manual reading of every transcript; exact quote/timecode audit for each fan-indexed shop/water park; a creator-verified, scale-accurate Kepler street map; a comprehensive canon character genealogy; the original unpublished Beast stat block. Site/crawler restrictions and the fact the town is deliberately player-extensible limit claims of exhaustive detail. The accompanying research prompt is designed to continue this work without substituting invention for evidence.
 
-## 25. Research source ledger
+## 25. Research sources
 
 **Primary podcast / creator**
 

@@ -1,5 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 interface Doc { file: string; score: number; verdict: string; waived: { cat: string; reason: string }[] }
@@ -35,6 +37,23 @@ describe('slop index for the Keeper writing', () => {
     for (const a of allow.allow) expect(a.reason.length).toBeGreaterThan(40);
     const waived = report().documents.flatMap(d => d.waived || []);
     expect(waived.length).toBeGreaterThan(0);
+  });
+
+  it('catches stock words in headings, which the prose scan masks', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'slop-'));
+    const body = Array.from({ length: 20 }, (_, i) =>
+      `The hunters walk the north trail on day ${i} and check the culvert for tracks.`).join(' ');
+    writeFileSync(join(dir, 'fixture.md'), `## Evidence Ledger\n\n${body}\n`);
+    const r = spawnSync('node', ['tools/slop-index.mjs', dir, '--json'], { encoding: 'utf8' });
+    const doc = (JSON.parse(r.stdout) as Report).documents[0] as unknown as { counts: Record<string, number> };
+    expect(doc.counts.heading_slop).toBe(1);
+  });
+
+  it('waives a canonical proper noun by label, corpus-wide', () => {
+    const waived = report().documents.flatMap(d => (d.waived || []) as { cat: string; label?: string; hits?: number }[]);
+    const beacon = waived.find(w => w.label === 'beacon');
+    expect(beacon).toBeTruthy();
+    expect(beacon!.hits).toBeGreaterThan(0);
   });
 
   it('does not count documentation conventions as prose slop', () => {

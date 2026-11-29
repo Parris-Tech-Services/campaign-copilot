@@ -1,20 +1,20 @@
 {
-  "_note": "Deliberate exceptions for tools/slop-index.mjs. Every entry needs a reason. Waived hits are subtracted before the score is computed and printed in the report, so the exception stays visible instead of disappearing.",
+  "_note": "Deliberate exceptions. A waiver may name a file, a category, and optionally a label (the matched word or phrase); label-only waivers apply everywhere. Waived hits are subtracted before scoring and printed in the report, so an exception stays visible.",
   "allow": [
+    {
+      "cat": "words",
+      "label": "beacon",
+      "reason": "Duck Newton's talking sword: canonical proper noun from the source material, not stock diction. Case-insensitive matching makes it unavoidable here."
+    },
+    {
+      "cat": "words",
+      "label": "whispers",
+      "reason": "Pete's dossier uses it literally: he is hiding and whispering. The stock use is metaphorical ('whispers of something ancient'); this is not that."
+    },
     {
       "file": "src/data/amnestyNpcs.json :: Moira",
       "cat": "negative_parallelism",
       "reason": "Moira's spoken line 'That is not the patch I meant - but it is a start' is dialogue in her voice, not narration. Rewriting it to satisfy a heuristic would flatten a character who speaks in deflections."
-    },
-    {
-      "file": "docs/adventures/KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md",
-      "cat": "words",
-      "reason": "Beacon is a proper noun: Duck Newton's talking sword, established in the source material. It is canon vocabulary, not stock diction."
-    },
-    {
-      "file": "docs/adventures/AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md",
-      "cat": "words",
-      "reason": "Minerva and Beacon name canonical NPC material; the fan-run sheet lists them as optional lore."
     }
   ]
 }

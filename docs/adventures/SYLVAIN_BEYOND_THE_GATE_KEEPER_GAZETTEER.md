@@ -51,7 +51,7 @@ The first Hunt for the Beast needs only **the existence of another world, its ga
 | Spoiler tier | Confirmed context | Suggested reveal threshold |
 |---|---|---|
 | Hunt, Episodes 1–5 | Kepler arch, moonlight crossing; Vincent; Sylvan garment protects humans; uneasy truce, Lodge, Sylphs; unexplained abominations. | When hunters investigate or cross, without insisting they visit the city. |
-| Early, Episodes 6–12 | Refugee life support and hot springs; Moira's ghost/exile; bustling Sylvain city; Enchanter, castle, ministers, life-rationing Heart; history of human attacks. | If the group independently arranges an expedition or earns local confidence. |
+| Early, Episodes 6–12 | Refugee life support and hot springs; Moira's ghost/exile; busy Sylvain city; Enchanter, castle, ministers, life-rationing Heart; history of human attacks. | If the group independently arranges an expedition or earns local confidence. |
 | Middle, Episodes 13–29 | Magics are requests of a living planet; beast-folk origins; dark land beyond walls; damaged Heart and Quell; severe political danger, Indrid/Thacker history. | Reveal in proportion to time spent, relationships, dangerous discoveries. |
 | Finale, Episodes 30–36 | Heart/Quell resolution, Aubrey's deeper relationship to Sylvain, third civilisation Locus Prime and Reconciliation; engineered conflict. | Keeper background and later-campaign play, not first-night explanatory monologue. |
 
@@ -88,7 +88,7 @@ The arriving hunters stand in a **large circular pavilion** with a solid stone r
 
 ## Returning to Earth [E; Early]
 
-Vincent accompanies the hunters back to the pavilion after a visit; a guard uses a shield to reflect moonlight onto the gate, lighting it again [S06]. That makes reflected moonlight a **two-sided** practical detail in the recorded scene. It does **not** prove the exact orbital positions of Earth and Sylvain's respective moons, whether both worlds' nights synchronise, or whether the source is Earth moonlight transmitted across worlds. Keep such physics questions in the research gap ledger.
+Vincent accompanies the hunters back to the pavilion after a visit; a guard uses a shield to reflect moonlight onto the gate, lighting it again [S06]. That makes reflected moonlight a **two-sided** practical detail in the recorded scene. It does **not** prove the exact orbital positions of Earth and Sylvain's respective moons, whether both worlds' nights synchronise, or whether the source is Earth moonlight transmitted across worlds. Keep such physics questions in the research gap list.
 
 # 4. The Capital of Sylvain: A Canon-Based Walking Map
 
@@ -192,7 +192,7 @@ Before the castle stands an enormous orange-glowing crystal, **approximately 15 
 At the foot of the east residential hillside is a large round stone door. Vincent opens it and lights a torch before leading the party down several flights of stairs. The catacombs give access to a chamber of astonishing scale beneath the city [S05,S06]. The exact tunnel network, number of rooms and a complete underground map are not provided in the cited material.
 
 > **READ ALOUD — ORIGINAL**  
-> The round stone door moves with a rumble that you feel through your shoes. Beneath it, stairs spiral away from the bustling hill. The city sounds fade. Something down here exhales, low and steady, like a draught moving through a pipe wider than a river. Your light catches shelves, worn steps and the edge of a darkness that has room for things much larger than you.
+> The round stone door moves with a rumble that you feel through your shoes. Beneath it, stairs spiral away from the crowded hill. The city sounds fade. Something down here exhales, low and steady, like a draught moving through a pipe wider than a river. Your light catches shelves, worn steps and the edge of a darkness that has room for things much larger than you.
 
 ## Heathcliff, the Enchanter [E]
 
@@ -604,7 +604,7 @@ If the group returns in a future session, a new independent mystery can explore 
 | “What language do they speak?” | Characters converse with Earthlings; a universal translation mechanism and full linguistic system were not established in the cited passages. |
 | “What happens to our phones?” | No universal electronics rule; decide in play after honest tests. |
 
-# 19. Evidence Ledger, Claims We Can Trust, and Remaining Gaps
+# 19. Evidence, Claims We Can Trust, and Remaining Gaps
 
 This table emphasises the difference between a confidently observed narrative event and a plausible extrapolation. The research methodology did **not** entail a full independent viewing of every campaign minute.
 

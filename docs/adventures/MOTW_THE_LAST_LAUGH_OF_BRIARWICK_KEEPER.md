@@ -165,7 +165,7 @@ The hunters can freely travel, split up or go directly to the theatre. Each loca
 **Weakness:** Both anchors — **silent organ + true public acknowledgement of Mara's rescue before at least 3 living witnesses** — must be broken to allow permanent banishment or destruction. Prior damage can force retreat but not permanently end the threat.  
 **Fair Keeper moves:** target an NPC, split a party, seize a clue, drag a shadow toward the organ, impose a hard choice, escape through stage drapes, interrupt a speech with terrifying applause.
 
-**Possible bargain:** It may offer to return stolen shadows if **someone** performs for it forever. Make it a genuine moral choice rather than requiring sacrifice; hunters can negotiate a different way (a memory kept, a stage closed, the true tale performed each year) and the monster's acceptance should depend on believable leverage. **If a hunter offers themself, discuss consent and consequences at the table; avoid surprise forced character retirement.**
+**Possible bargain:** It may offer to return stolen shadows if **someone** performs for it forever. Make it a genuine moral choice rather than requiring sacrifice; hunters can negotiate a different way (a memory kept, a stage closed, the true tale performed each year) and the monster's acceptance should depend on believable advantage. **If a hunter offers themself, discuss consent and consequences at the table; avoid surprise forced character retirement.**
 
 ### Thread-Dolls
 **Minion type:** Guardians — to guard the organ and carry stolen shadows.  

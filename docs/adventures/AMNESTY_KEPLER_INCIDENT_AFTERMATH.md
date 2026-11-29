@@ -26,7 +26,7 @@ These are successive aspects of the same cause, not three mutually exclusive exp
 | Industrial estate | Devastated; unsafe ruins and responders; no quantified footprint | A missing-person report contradicts an eyewitness account |
 | Kepler centre | Much of the built environment remains, but people grieve; disrupted utilities and ordinary life | A shopkeeper's clock and personal memory disagree |
 | Amnesty Lodge | Survives; shelter for displaced humans and Sylphs; resources and trust under strain | Mama asks for help reconciling conflicting missing-person lists |
-| Forest and stone arch | Standing but anomalous; intermittent connection, impossible sounds and temporal echoes | A familiar voice calls from beyond a dark arch |
+| Forest and stone arch | Standing but anomalous; intermittent connection, impossible sounds and repeating moments | A familiar voice calls from beyond a dark arch |
 | Bunker | Hunters' refuge; supplies, guilt, uncertainty and conflicting broadcasts | Ask each hunter what they fear finding outside |
 | Sylvain capital | Physically intact in this adaptation; worried citizens, irregular Heart activity | Vincent seeks contact and Janelle studies the disturbances |
 | Between worlds | Fragmentary spaces and stranded people; alien network traces | A missing person can be heard but not yet reached |
@@ -79,7 +79,7 @@ Assuming the detonation happened on the locked hunt date, and the Keeper chooses
 | 26–27 Aug | Impossible survival patterns and conflicting clocks emerge |
 | 28–30 Aug | Investigators notice anomalies; Lodge shelters survivors |
 | 31 Aug–2 Sep | Some missing people apparently return; others remain missing |
-| 3–6 Sep | Temporal echoes intensify; unfamiliar observer sightings |
+| 3–6 Sep | Temporal residue intensifies; unfamiliar observer sightings |
 | 7 Sep | Optional bunker emergence and next session, subject to Keeper-confirmed safety/access |
 The fourteen days are a dramatic time skip, not real-world advice about fallout or bunker safety. No background development occurs automatically if play contradicts it. If hunters emerge earlier, move the hooks accordingly.
 
@@ -106,7 +106,7 @@ Run the situations, not the script. Each has a local monster, human stake, indep
 **Hook:** Several people lose the same stretch of time. A survivor appears in a reflection where no person stands.
 **Monster:** The Interval, a homebrew entity drawn to the interstitial rupture, feeding on the temporal continuity of stranded people.
 **Type/motivation:** Devourer; consume displaced time.
-**Suggested stats:** 10 harm capacity, 1 armour; temporal lash 2-harm close, disorienting; powers: echoes, split perceptions, temporary time displacement; weakness: a stable fictional anchor built from consistent shared memories and a restored connection, which makes it vulnerable. No real engineering recipe.
+**Suggested stats:** 10 harm capacity, 1 armour; temporal lash 2-harm close, disorienting; powers: repetition, split perceptions, temporary time displacement; weakness: a stable fictional anchor built from consistent shared memories and a restored connection, which makes it vulnerable. No real engineering recipe.
 **Bystanders:** stranded resident (victim), Janelle (helper), worried relative (witness), gate custodian (guardian).
 **Clues:** repeated identical moments, clocks with conflicting sequences, original missing people who can describe the anomaly, gate logs matching disturbances, network containment message. Discover via interviews, gate study, magic or the Visitor.
 **Countdown**
@@ -159,7 +159,7 @@ Ask what each hunter feels, whom they look for, and what they do. If the players
 - [ ] Update live dashboard only with confirmed play outcomes; keep proposed clues/countdowns editable.
 
 ## 11. Research and limitations
-Existing repository gazetteers contain detailed evidence ledgers. Primary podcast reference points:
+Existing repository gazetteers contain detailed evidence tables. Primary podcast reference points:
 - [Episode 2 transcript](https://maximumfun.org/transcripts/adventure-zone/amnesty-episode-2-transcript/). Original gate.
 - [Episode 8 transcript](https://maximumfun.org/transcripts/adventure-zone/amnesty-episode-8-transcript/) and [Episode 9 transcript](https://maximumfun.org/transcripts/adventure-zone/amnesty-episode-9-transcript/) — Sylvain, moonlight reflection, protection and Heart.
 - [Episode 16 transcript](https://maximumfun.org/transcripts/adventure-zone/amnesty-episode-16-transcript/) and [Episode 20 transcript](https://maximumfun.org/transcripts/adventure-zone/amnesty-episode-20-transcript/) — magic, Quell, damaged Heart and interworld conflict.

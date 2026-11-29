@@ -17,12 +17,14 @@ Measured with the same tool before and after this pass, over the same 35 documen
 
 | | Before | After |
 |---|---|---|
-| Documents | 35 | 35 |
-| Words | 52,315 | 52,305 |
-| Mean score | **3.60** | **1.80** |
-| Worst document | **17.31** (*revise*) | **5.22** (*watch*) |
+| Documents | 35 | 36 (one added upstream during the work) |
+| Words | 52,315 | 53,838 |
+| Mean score | **3.35** | **1.58** |
+| Worst document | **16.87** (*revise*) | **5.03** (*watch*) |
 | Documents in *revise* (>15) | 1 | **0** |
 | Documents in *watch* (5–15) | 4 | 1 |
+
+Both columns are measured with the final tool, including the words and the heading scan added late (see §4). The remaining *watch* is the session 01 debrief, left deliberately (§5).
 
 Bands are the research suite's heuristic thresholds (ok ≤5, watch ≤15, revise >15). They are not validated; they are tuned for narrative prose, and this corpus is reference documentation, so treat the number as a prompt for editing rather than a verdict.
 
@@ -42,6 +44,7 @@ Weighted hits per 1,000 words, from the same model as `slop_lint.py`:
 | `em_dash_excess` | 1.0 | Em-dash rate above 3 per 1,000 words |
 | `repeated_openers`, `repeated_trigrams` | 2.0 / 1.5 | Consecutive sentences starting the same way; phrases repeating 6+ times |
 | `rule_of_three` | **0.25** | Triplets — heavily down-weighted here (see §4) |
+| `heading_slop` | 2.0 | Stock words in a section heading — a section called "Evidence Ledger" is the tell |
 | `corpus_boilerplate` | 2.0 | Sentences repeated verbatim across three or more documents |
 
 ## 3. What the first run actually found
@@ -62,14 +65,18 @@ A metric that punishes documentation conventions produces busywork, so four thin
 - **Structural dashes are not.** Link titles (`[Session 01 debrief — recorded actual play](…)`), bold labels (`**READ ALOUD — ORIGINAL TABLE TEXT**`), labelled bullets (`- **5:15 pm** — Pigeon…`) and stat lines (`Crushing claws — 3-harm, hand`) are formatting, not prose. Only running-prose dashes count.
 - **Sentences end at a line break.** Otherwise joining JSON fields invents "repetition" nobody wrote, which is exactly how the first run scored Janelle at 19.
 - **Triplets are worth 0.25, not 0.5.** "trails, campgrounds, tree resources" and "Minister of the Arcane, researcher and later magic teacher" are content, not a rhetorical tic. Reference documentation enumerates.
+- **Headings are scanned for stock words only.** They are masked out of the prose scan because they are labels, but a stock word in a heading is exactly the tell, so `heading_slop` catches it separately.
+- **`ledger` is a slop word; `lantern` and `ember` are not.** *Ledger* is abstract accounting vocabulary, and it was on the research motif list (25 repos) while missing from the first pattern file. In this corpus it was doing two jobs: research-administration jargon ("evidence ledger", "research gap ledger", "fact ledger") and one literal prop. *Lantern* and *ember* stay off the list: here they name a physical object the hunters carry and a canon venue (Wolf Ember Grill), so the concrete word is the better word.
 - **Epistemic hedges are excluded entirely.** *May*, *not necessarily* and *unconfirmed* are how these documents mark evidence boundaries. Scoring them would push the Keeper writing away from accuracy and into confident nonsense — the opposite of the goal.
 
-**Deliberate exceptions** live in `tools/slop-allow.json` with a reason each, and are subtracted and printed rather than ignored. At present: one line of Moira's dialogue, and *Beacon/Minerva* as canonical proper nouns.
+**Deliberate exceptions** live in `tools/slop-allow.json` with a reason each, and are subtracted and printed rather than ignored. A waiver can name a file, a category and optionally the exact word, so a canonical proper noun can stay everywhere without blanking a whole document. At present: *Beacon* (Duck Newton's sword) corpus-wide, *whispers* in Pete's dossier where he is literally whispering, and one line of Moira's dialogue.
 
 ## 5. What was edited
 
 - **Dash reduction**, sentence by sentence, in the session 02 prep, the Kepler Incident aftermath, the live Keeper guide and one paragraph of the Sylvain gazetteer. Clause-bracketing dashes became commas, full stops or brackets.
 - **Role disclaimers rewritten** as descriptions: the Interpreter now "has a job, and it is enormous"; Janelle's knowledge "comes from her by degrees, never on demand".
+- **"Ledger" removed** everywhere it was research jargon: *evidence ledger* → *evidence*, *research gap ledger* → *research gap list*, *research source ledger* → *research sources*, *fact ledger* → *fact check*, *event ledger* → *event list*, *evidence ledgers* → *evidence tables*. The one literal use became *transport manifest*, which is a better word anyway. Two section headings lost the word.
+- **Other stock words replaced**: *bustling* → *busy* / *crowded*, *realm* → *place*, *leverage* → *advantage*, *robust* → *hard-wearing*, *echoes* → *repeating moments* / *residue* / *repetition*.
 - **Stock diction replaced**: *crucial* → *the weakness that matters*; *serves as* → *is*; *a sense of normalcy* → *get back to an ordinary week*; *additionally suggests* → *also suggests*.
 - **Three inline countdowns restructured** into lists, which is a readability improvement first and a metric improvement second.
 - **Two negation frames in the Sylvain gazetteer** rewritten (the Quell "was never a king"; a photograph "can work normally").
@@ -90,5 +97,6 @@ The loop that matters is step 2: the tool is external feedback for an editing pa
 - **This is a quality check, not an AI detector.** Detectors of this kind misfire badly, including on non-native English.
 - **Per-1,000-word scoring amplifies short documents.** One flagged sentence in a 250-word dossier scores like nine in a 2,000-word guide.
 - **The corpus is documentation.** Keeper reference prose repeats proper nouns and enumerates by design; the fiction-shaped weights had to be loosened to fit, and the resulting number is therefore softer than it would be on story text.
+- **The first version of this tool was blind to headings**, so it scored "Evidence Ledger" and "Research source ledger" as clean. That is a good argument for running a metric past a human who reads the documents.
 - **Two remaining sources of noise**: `rule_of_three` still fires on ordinary lists, and `repeated_trigrams` fires on the campaign's own subject phrases. Both are down-weighted rather than fixed.
 - **No player testing.** Whether tighter prose is more *fun* at the table is not answered here.

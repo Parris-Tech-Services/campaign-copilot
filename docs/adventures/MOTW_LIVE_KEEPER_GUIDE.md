@@ -39,7 +39,7 @@ The date is **Friday 24 August 2018**, moon **waxing gibbous ~96–98%**, with a
 
 ### 1. Keep the clock truthful
 
-Press **+5m**, **+15m**, **+30m** or **+60m** only when time genuinely passes. Use **Set exact time** for larger jumps or corrections. This screen now supports 60 days from 24 August 2018 (through 23 October, entirely in EDT). **Mystery Clock** provides the evolving event ledger, lunar phase estimate, manually observed light and actual gate activation log; see the [Priority 4 operator guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md). The moon phase does not automatically open the gate.
+Press **+5m**, **+15m**, **+30m** or **+60m** only when time genuinely passes. Use **Set exact time** for larger jumps or corrections. This screen now supports 60 days from 24 August 2018 (through 23 October, entirely in EDT). **Mystery Clock** provides the evolving event list, lunar phase estimate, manually observed light and actual gate activation log; see the [Priority 4 operator guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md). The moon phase does not automatically open the gate.
 
 ### 2. Maintain the current scene
 

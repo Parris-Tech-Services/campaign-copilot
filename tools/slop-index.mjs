@@ -77,7 +77,11 @@ function maskMarkdown(src) {
   mark(/\[[^\]\n]{0,90}\]\([^)\n]{0,200}\)/);           // markdown links (text and destination)
   mark(/\*\*[^*\n]{1,70}\*\*/);                            // bold labels
   mark(/(?:^|\n)[ \t]*(?:[-*+]\s*)?(?:\d+\.\s*)?(?:\*\*)?[A-Z0-9][^—–\n|]{0,40}[ \t]*[—–][ \t]/);   // "Label — content" separators, including bold or bulleted labels
-  return { masked: out, structural };
+  const headings = [];
+  for (const hm of src.matchAll(/^(?:#{1,6})\s+(.+)$/gm)) {
+    headings.push({ text: hm[1], line: src.slice(0, hm.index).split('\n').length });
+  }
+  return { masked: out, structural, headings };
 }
 
 function maskJsonStrings(text) {
@@ -138,6 +142,15 @@ function scoreText(raw, patterns, wordFilter) {
   for (const [label, rx] of patterns.phrases) for (const m of body.matchAll(rx)) { bump('phrases'); push('phrases', label, m.index, body.slice(Math.max(0, m.index - 25), m.index + m[0].length + 25)); }
   for (const [cat, s] of patterns.structures) for (const m of body.matchAll(s.rx)) { bump(cat); push(cat, s.label, m.index, body.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30)); }
 
+  if (raw.headings && patterns.wordRe) {
+    for (const h of raw.headings) {
+      for (const hm of h.text.matchAll(patterns.wordRe)) {
+        bump('heading_slop');
+        findings.push({ cat: 'heading_slop', label: hm[1].toLowerCase() + ' in a heading', line: h.line, path: null,
+                        snippet: h.text.trim() });
+      }
+    }
+  }
   const structural = raw.structural || new Set();
   let em = 0;
   for (let i = 0; i < body.length; i++) if (body[i] === '—' && !structural.has(i)) em++;
@@ -210,7 +223,7 @@ function collect(targets) {
         if (mirrored) { docs.push({ file: f, mirrorOf: mirrored }); continue; }
         seen.set(src, f);
         const m2 = maskMarkdown(src);
-        docs.push({ file: f, src, masked: m2.masked, structural: m2.structural });
+        docs.push({ file: f, src, masked: m2.masked, structural: m2.structural, headings: m2.headings });
       } else if (ext === '.json') {
         const data = JSON.parse(readFileSync(f, 'utf8'));
         if (Array.isArray(data?.npcs)) {
@@ -273,11 +286,13 @@ for (const r of scored) {
   // deliberate exceptions are subtracted, counted and shown (never silently ignored)
   r.waived = [];
   for (const w of ALLOW) {
-    if (w.file !== r.raw.file) continue;
-    const have = r.counts[w.cat] || 0;
-    if (!have) continue;
-    r.counts[w.cat] = have - 1 === 0 ? 0 : have - 1;
-    r.waived.push({ cat: w.cat, reason: w.reason });
+    if (w.file && w.file !== r.raw.file) continue;
+    if (!(r.counts[w.cat] > 0)) continue;
+    const matching = r.findings.filter(f => f.cat === w.cat && (!w.label || f.label === w.label)).length;
+    const n = w.label ? matching : 1;
+    if (!n) continue;
+    r.counts[w.cat] = Math.max(0, r.counts[w.cat] - n);
+    r.waived.push({ cat: w.cat, label: w.label || null, reason: w.reason, hits: n });
   }
   const bp = bpByFile.get(r.raw.file) || 0;
   if (bp) r.counts.corpus_boilerplate = bp;
