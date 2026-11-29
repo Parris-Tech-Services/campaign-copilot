@@ -114,6 +114,8 @@ export function MonsterOfTheWeekPanel() {
   const [search, setSearch] = useState('');
   const [showSpoilers, setShowSpoilers] = useState(false);
   const [notice, setNotice] = useState('');
+  const [openDoc, setOpenDoc] = useState<string | null>(null);
+  const [docText, setDocText] = useState('');
 
   useEffect(() => {
     try {
@@ -122,6 +124,22 @@ export function MonsterOfTheWeekPanel() {
       setNotice('Browser storage is unavailable. Export your tracker to save it.');
     }
   }, [state]);
+
+  useEffect(() => {
+    if (!openDoc) return;
+    const controller = new AbortController();
+    fetch(import.meta.env.BASE_URL + 'research/' + openDoc, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('The research document is not yet available on this deployment.');
+        return response.text();
+      })
+      .then(text => setDocText(text))
+      .catch(error => {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        setDocText(error instanceof Error ? error.message : 'Unable to read document.');
+      });
+    return () => controller.abort();
+  }, [openDoc]);
 
   const discovered = state.discovered.length;
   const toggleClue = (id: string) => setState(prev => ({
@@ -337,7 +355,20 @@ export function MonsterOfTheWeekPanel() {
           {DOCUMENTS.map(d => <div key={d.file} className={card}>
             <h3 className="font-semibold">{d.title}</h3>
             <p className="mt-1 text-sm text-slate-300">{d.summary}</p>
-            <a href={ROOT + d.file} target="_blank" rel="noreferrer" className="mt-3 inline-block text-emerald-300 underline underline-offset-4">Open full document ↗</a>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => { setOpenDoc(openDoc === d.file ? null : d.file); setDocText('Loading document…'); }}
+                aria-expanded={openDoc === d.file} className={action}>
+                {openDoc === d.file ? 'Close reader' : 'Read inside the app'}
+              </button>
+              <a href={import.meta.env.BASE_URL + 'research/' + d.file} target="_blank" rel="noreferrer" className="text-sm text-emerald-300 underline underline-offset-4">Open complete Markdown ↗</a>
+              <a href={ROOT + d.file} target="_blank" rel="noreferrer" className="text-sm text-gray-300 underline underline-offset-4">View on GitHub ↗</a>
+            </div>
+            {openDoc === d.file && (
+              <div className="mt-4 rounded-lg border border-slate-600 bg-slate-950 p-4">
+                <p className="mb-2 text-xs text-emerald-300">Full source document • searchable using your browser's Find function</p>
+                <pre className="max-h-[65vh] overflow-auto whitespace-pre-wrap break-words font-sans text-sm leading-6 text-slate-200" tabIndex={0}>{docText}</pre>
+              </div>
+            )}
           </div>)}
           <div className={card}>
             <h3 className="font-semibold">Official playbooks and original episodes</h3>
