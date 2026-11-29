@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+<title id="title">The Shape of Kepler — schematic location map</title>
+<desc id="desc">Conceptual non-scale layout from the Kepler Keeper Gazetteer: Mount Kepler ski slopes lead toward Topside and a funicular, then Riverside with shops and city hall. The Lodge connects into forest trails toward the three-stone gate, and the H2Whoa water park is shown as a later story location. Connections indicate narrative relationships, not actual roads or distances.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7f1dd"/><stop offset="1" stop-color="#e5ecd9"/></linearGradient>
+<pattern id="paper" width="33" height="33" patternUnits="userSpaceOnUse"><circle cx="5" cy="10" r="1" fill="#627b5f" opacity=".09"/><circle cx="19" cy="28" r=".8" fill="#816f54" opacity=".09"/></pattern>
+<filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".13"/></filter>
+<style>.headline{font:700 37px Georgia,serif;fill:#214b3d}.subtitle{font:15px system-ui, sans-serif;fill:#456357}.place{font:700 18px system-ui,sans-serif;fill:#214b3d}.small{font:14px system-ui,sans-serif;fill:#315b4d}.tiny{font:12px system-ui,sans-serif;fill:#607c72}.link{fill:none;stroke:#b59167;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.site{stroke:#2b6650;stroke-width:2.5;fill:#f3f0dd;filter:url(#shadow)}.special{stroke:#a45443;fill:#fbede2}.water{fill:none;stroke:#9bbdbc;stroke-width:21;stroke-linecap:round;opacity:.9}</style>
+</defs>
+<rect width="1120" height="680" rx="20" fill="url(#bg)"/><rect width="1120" height="680" rx="20" fill="url(#paper)"/>
+<path d="M22 196 Q180 86 327 153 Q474 96 570 153 Q740 52 907 131 Q1020 98 1098 154" fill="none" stroke="#d7d6b8" stroke-width="30"/>
+<path d="M13 567 Q191 519 357 547 T689 557 T1100 555" class="water"/>
+<path d="M300 242 L453 329 L313 459" class="link"/><path d="M535 360 L636 323 L801 397" class="link"/><path d="M728 280 L897 223" class="link"/><path d="M570 415 L680 532" class="link"/>
+<text x="48" y="62" class="headline">The Shape of Kepler</text>
+<text x="48" y="92" class="subtitle">Original Keeper schematic · based on described journeys · not an official or scale-accurate map</text>
+<g><rect x="98" y="137" width="302" height="112" rx="12" class="site"/><text x="249" y="170" text-anchor="middle" class="place">MOUNT KEPLER</text><text x="249" y="198" text-anchor="middle" class="small">Ski slopes · chalets</text><text x="249" y="220" text-anchor="middle" class="small">Wolf Ember Grill (later)</text></g>
+<g><rect x="365" y="318" width="180" height="104" rx="12" class="site"/><text x="455" y="348" text-anchor="middle" class="place">TOPSIDE</text><text x="455" y="376" text-anchor="middle" class="small">Ski landing</text><text x="455" y="398" text-anchor="middle" class="small">Funicular</text></g>
+<g><rect x="55" y="420" width="315" height="126" rx="12" class="site"/><text x="212" y="450" text-anchor="middle" class="place">RIVERSIDE</text><text x="212" y="480" text-anchor="middle" class="small">Shops · Cryptonomica</text><text x="212" y="502" text-anchor="middle" class="small">City Hall · civic centre</text><text x="212" y="524" text-anchor="middle" class="small">Greenbrier River · highway</text></g>
+<g><rect x="582" y="257" width="204" height="118" rx="12" class="site"/><text x="684" y="290" text-anchor="middle" class="place">AMNESTY LODGE</text><text x="684" y="320" text-anchor="middle" class="small">Gardens · wings</text><text x="684" y="343" text-anchor="middle" class="small">Hot springs (later)</text></g>
+<g><rect x="839" y="141" width="206" height="126" rx="12" class="site"/><text x="942" y="173" text-anchor="middle" class="place">FOREST</text><text x="942" y="202" text-anchor="middle" class="small">Campground · trails</text><text x="942" y="225" text-anchor="middle" class="small">Ranger station</text><text x="942" y="247" text-anchor="middle" class="tiny">Gate location unmeasured</text></g>
+<g><rect x="821" y="376" width="228" height="116" rx="12" class="site special"/><text x="935" y="410" text-anchor="middle" class="place">THE GATE</text><text x="935" y="442" text-anchor="middle" class="small">Three-stone arch</text><text x="935" y="466" text-anchor="middle" class="small">Passage → Sylvain</text></g>
+<g><rect x="538" y="519" width="277" height="100" rx="12" class="site" style="fill:#dceae5;stroke:#397c80"/><text x="676" y="552" text-anchor="middle" class="place">H2WHOA</text><text x="676" y="583" text-anchor="middle" class="small">Later water-park storyline</text></g>
+<text x="50" y="651" class="tiny">Connections are not guaranteed roads. Lodge–gate, campsite–cave distances and walking times are unconfirmed.</text>
+</svg>
