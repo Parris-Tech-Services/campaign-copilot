@@ -55,3 +55,22 @@
  .live-inputrow>.live-field {flex:1 1 130px}
 }
 @media(prefers-reduced-motion:reduce){.live-hero,.live-panel {scroll-behavior:auto}}
+
+/* Priority 4: the timeline is a Keeper overlay, not a scripted encounter engine. */
+.mystery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.mystery-panel{margin-top:14px;min-width:0}
+.mystery-grid .mystery-panel{margin-top:0}
+.mystery-highlight{color:#efddae;font-size:18px;font-weight:750;line-height:1.45;margin:6px 0 10px}
+.mystery-note{border-left:4px solid #d6a262;background:#3e342c;border-radius:5px;padding:12px;color:#f2dfc0;font-size:14px}
+.mystery-beat{border:1px solid #536a66;border-radius:12px;background:#192629;padding:14px;margin:13px 0}
+.mystery-beat .live-chip{font-size:11px}
+.mystery-beat .live-actions button[aria-pressed=true]{background:#86603a;border-color:#d7b374}
+.mystery-beat .live-actions{margin:10px 0}
+.mystery-beat .live-field textarea{resize:vertical;min-height:64px}
+.mystery-review{font-size:13px;color:#ffe4be;border-left:3px solid #ddab60;padding:8px 10px;background:#423422}
+.mystery-replan{margin-top:12px;border-top:1px dashed #69746e;padding-top:12px}
+.mystery-replan summary{cursor:pointer;color:#e5cd9f;font-weight:650}
+.mystery-replan .live-inputrow{align-items:end}
+.mystery-log{padding:10px;border-left:3px solid #648579;background:#23333a;margin:8px 0;border-radius:5px}
+.mystery-log p{margin:4px 0;overflow-wrap:anywhere}
+@media(max-width:850px){.mystery-grid{grid-template-columns:minmax(0,1fr)}}
