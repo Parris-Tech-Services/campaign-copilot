@@ -100,14 +100,19 @@ jobs:
           base='https://parris-tech-services.github.io/campaign-copilot'
           check_dom() {
             local url="$1" pattern="$2" outfile="$3"
-            timeout 55 "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --window-size=390,844 --virtual-time-budget=7000 --dump-dom "$url" > "$outfile" 2>/tmp/browser.stderr || {
-              tail -n 35 /tmp/browser.stderr;exit 1;
-            }
-            if ! grep -q "$pattern" "$outfile"; then
-              echo "::error::Live browser page missing: $pattern ($url)"
-              tail -c 1500 "$outfile"
-              exit 1
-            fi
+            local attempt profile
+            for attempt in 1 2 3; do
+              profile=$(mktemp -d /tmp/motw-chrome-XXXXXXXX)
+              timeout 55 "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --user-data-dir="$profile" --window-size=390,844 --virtual-time-budget=8000 --dump-dom "$url" > "$outfile" 2>/tmp/browser.stderr || true
+              rm -rf "$profile"
+              if grep -q "$pattern" "$outfile"; then return 0; fi
+              echo "::warning::Browser attempt $attempt did not return expected content for $url"
+              sleep 3
+            done
+            echo "::error::Live browser page missing: $pattern ($url)"
+            tail -c 1800 "$outfile"
+            tail -n 20 /tmp/browser.stderr
+            return 1
           }
           check_dom "$base/?view=motw" 'Amnesty: Hunt for the Beast' /tmp/redirect.html
           check_dom "$base/motw/" 'Live Keeper Dashboard' /tmp/live-screen.html
