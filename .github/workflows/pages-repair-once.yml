@@ -29,6 +29,13 @@ jobs:
               grep -q 'Amnesty: Hunt for the Beast' /tmp/home.html &&
               grep -q 'mapGallery(root,false)' /tmp/home.html &&
               grep -q 'function beastPage(root)' /tmp/home.html &&
+              grep -q 'live-keeper.js?v=1' /tmp/home.html &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.js?v=1" -o /tmp/live.js &&
+              grep -q 'function makeEngine(bridge)' /tmp/live.js &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.css?v=1" -o /tmp/live.css &&
+              grep -q '.live-columns' /tmp/live.css &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/sw.js" -o /tmp/sw.js &&
+              grep -q 'motw-keeper-shell-v1' /tmp/sw.js &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
               grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
@@ -65,6 +72,13 @@ jobs:
             fi
           }
           check_dom "$base/?view=motw" 'Amnesty: Hunt for the Beast' /tmp/redirect.html
+          check_dom "$base/motw/" 'Live Keeper Dashboard' /tmp/live-screen.html
+          grep -q 'In-game clock' /tmp/live-screen.html
+          grep -q 'Sheriff Owens' /tmp/live-screen.html
+          grep -q 'The Beast and other threats' /tmp/live-screen.html
+          grep -q 'Danger countdown' /tmp/live-screen.html
+          grep -q 'Dylan' /tmp/live-screen.html
+          check_dom "$base/motw/?tab=live" 'Live Keeper Dashboard' /tmp/live-deep-link.html
           check_dom "$base/motw/?tab=maps" 'Map of Kepler, West Virginia' /tmp/maps.html
           grep -q 'maps/kepler.svg' /tmp/maps.html
           grep -q 'maps/sylvain.svg' /tmp/maps.html
