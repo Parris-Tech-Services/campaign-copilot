@@ -27,6 +27,7 @@ jobs:
           for attempt in $(seq 1 16); do
             if curl --fail --location --silent --show-error --max-time 15 "$base/motw/" -o /tmp/home.html &&
               grep -q 'Amnesty: Hunt for the Beast' /tmp/home.html &&
+              grep -q 'mapGallery(root,false)' /tmp/home.html &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
               grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
