@@ -60,7 +60,7 @@ jobs:
           node --check motw/mystery-clock.js
           node --check motw/live-keeper.js
           grep -q 'Live Keeper Dashboard' motw/live-keeper.js
-          grep -q 'mystery-clock.js?v=1' motw/index.html
+          grep -q 'mystery-clock.js?v=2' motw/index.html
           grep -q 'live-keeper.js?v=3' motw/index.html
 
       - name: Build
