@@ -1,0 +1,57 @@
+
+/* Keeper workspace: all selectors scoped to .live-* to protect original D&D and other tabs. */
+.live-hero { border-color:#9b7143; background:linear-gradient(120deg,#44372b,#182b29 72%); }
+.live-hero h2 { font-size:clamp(26px,4vw,40px); margin:5px 0; }
+.live-metrics,.live-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+.live-chip { display:inline-block; padding:6px 10px; border:1px solid #668477; border-radius:999px; color:#dcf5e4; background:#162e29; font-size:12px; font-weight:650; }
+.live-hero button,.live-panel button { cursor:pointer; border:1px solid #86948d; border-radius:8px; background:#22333a; color:#f5f0e8; padding:9px 12px; min-height:43px; font:600 14px/1.2 system-ui,sans-serif; }
+.live-hero button:hover,.live-panel button:hover { background:#36534b; border-color:#d1a76d; }
+.live-hero button:focus-visible,.live-panel button:focus-visible,.live-panel input:focus-visible,.live-panel textarea:focus-visible,.live-panel select:focus-visible {outline:3px solid #eed18a;outline-offset:2px}
+.live-hero button:disabled,.live-panel button:disabled {opacity:.45;cursor:not-allowed}
+.live-primary,.live-panel button.live-primary {background:#73603e;border-color:#e0b56e}
+.live-warning {padding:10px 14px;background:#653b33;border:1px solid #e5a19a;border-radius:8px;color:#ffe5dc}
+.live-caution {font-size:12px;line-height:1.5;color:#f1d1bc;margin-top:13px}
+.live-columns { display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:14px; margin-top:15px;align-items:start }
+.live-stack {display:flex;flex-direction:column;gap:14px;min-width:0}
+.live-panel {min-width:0}
+.live-panel h3 {font-family:Georgia,serif; font-size:21px;margin:0 0 9px;color:#f6d19a}
+.live-panel .muted {margin:7px 0}
+.live-panel p {line-height:1.5}
+.live-inputrow {display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:11px 0}
+.live-field {display:flex;flex-direction:column;gap:4px;font-size:13px;color:#bcd0c8;margin:10px 0}
+.live-field>span {font-size:13px}
+.live-field input,.live-field select,.live-panel textarea {
+ color:#f7f7f2;background:#121d25;border:1px solid #778c89;border-radius:8px;
+ padding:11px 10px;min-height:43px;width:100%;max-width:100%;font:14px/1.5 system-ui,sans-serif;
+}
+.live-field input[type=date] {min-width:155px}.live-field input[type=time]{min-width:125px}
+.live-inputrow>.live-field{flex:1 1 135px;margin:0}
+.live-form{display:flex;flex-direction:column;gap:8px}
+.live-form-label{font-size:13px;color:#bcd0c8}
+.live-form textarea {min-height:76px;resize:vertical}
+.live-form button {align-self:flex-start}
+.live-between {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.live-between h3 {margin:0}
+.live-hunter,.live-npc,.live-stat,.live-entry {border-top:1px solid #4f625e;padding-top:12px;margin-top:12px}
+.live-hunter .live-actions {margin-top:6px}
+.live-clue {display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid #415655;cursor:pointer;line-height:1.4}
+.live-clue input {width:21px;height:21px;flex-shrink:0;accent-color:#d3a66a;margin:1px 0}
+.live-clue:has(input:checked) {color:#b3ecd0}
+.live-stage-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+.live-stage-list button {min-height:45px;font-size:12px;padding:8px 4px}
+.live-stage-list button[aria-pressed=true] {background:#86603a;border-color:#e7ba76}
+.live-event {padding:10px 13px;background:#273d39;border-left:3px solid #bba374;border-radius:6px;margin:12px 0}
+.live-journal {margin-top:15px}
+.live-entry p {margin:4px 0;color:#dbe5e0}
+.live-entry small {color:#b5cac4}
+.live-journal pre {white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px) {.live-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px) {
+ .live-hero,.live-panel {padding:14px}
+ .live-metrics .live-chip{max-width:100%}
+ .live-actions button {flex:1 1 auto}
+ .live-stage-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .live-stage-list button {font-size:11px}
+ .live-inputrow>.live-field {flex:1 1 130px}
+}
+@media(prefers-reduced-motion:reduce){.live-hero,.live-panel {scroll-behavior:auto}}
