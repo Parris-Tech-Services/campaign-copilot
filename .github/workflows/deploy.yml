@@ -63,9 +63,10 @@ jobs:
           node --check motw/live-keeper.js
           grep -q 'Live Keeper Dashboard' motw/live-keeper.js
           grep -Eq 'mystery-clock\.js\?v=[0-9]+' motw/index.html
+          grep -q 'live-keeper.js?v=3' motw/index.html
+
       - name: Hold the slop index ratchet
         run: npm run slop:check
-          grep -q 'live-keeper.js?v=3' motw/index.html
 
       - name: Build
         run: npm run build
