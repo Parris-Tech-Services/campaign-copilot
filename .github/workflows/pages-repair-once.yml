@@ -65,15 +65,15 @@ jobs:
               grep -q 'mapGallery(root,false)' /tmp/home.html &&
               grep -q 'function beastPage(root)' /tmp/home.html &&
               grep -q 'live-keeper.js?v=3' /tmp/home.html &&
-              grep -q 'mystery-clock.js?v=1' /tmp/home.html &&
-              curl --fail --location --silent --show-error --max-time 15 "$base/motw/mystery-clock.js?v=1" -o /tmp/mystery.js &&
+              grep -q 'mystery-clock.js?v=2' /tmp/home.html &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/mystery-clock.js?v=2" -o /tmp/mystery.js &&
               grep -q 'function normalize(raw)' /tmp/mystery.js &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.js?v=3" -o /tmp/live.js &&
               grep -q 'function makeEngine(bridge)' /tmp/live.js &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.css?v=3" -o /tmp/live.css &&
               grep -q '.live-columns' /tmp/live.css &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/sw.js" -o /tmp/sw.js &&
-              grep -q 'motw-keeper-shell-v3' /tmp/sw.js &&
+              grep -q 'motw-keeper-shell-v4' /tmp/sw.js &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
               grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
@@ -120,7 +120,9 @@ jobs:
           check_dom "$base/motw/?tab=mystery" 'Mystery Timeline &amp; Moon/Gate Clock' /tmp/mystery.html
           grep -q 'Gate activation log' /tmp/mystery.html
           grep -q 'Sheriff Owens' /tmp/mystery.html
-          grep -q 'Full moon' /tmp/mystery.html
+          grep -qi 'full moon' /tmp/mystery.html
+          check_dom "$base/motw/?tab=mysteryguide" 'Mystery Clock guide' /tmp/mystery-manual.html
+          grep -q 'Search the guide' /tmp/mystery-manual.html
           check_dom "$base/motw/?tab=liveguide" 'Live Desk Manual' /tmp/live-manual.html
           grep -q 'Search the guide' /tmp/live-manual.html
           check_dom "$base/motw/?tab=maps" 'Map of Kepler, West Virginia' /tmp/maps.html
