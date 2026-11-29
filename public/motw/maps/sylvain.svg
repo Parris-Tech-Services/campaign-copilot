@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+<title id="title">The Shape of Sylvain's Capital — conceptual walking map</title>
+<desc id="desc">Non-scale layout from the Sylvain Keeper Gazetteer: a stone arrival pavilion opens onto a main avenue. Western civic buildings and eastern hillside homes border it. The catacombs entrance sits beneath the hill; a river bridge leads toward the castle, orange Heart courtyard and walls. Streets and precise positions are only schematic.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7f1dd"/><stop offset="1" stop-color="#e5ecd9"/></linearGradient>
+<pattern id="paper" width="33" height="33" patternUnits="userSpaceOnUse"><circle cx="5" cy="10" r="1" fill="#627b5f" opacity=".09"/><circle cx="19" cy="28" r=".8" fill="#816f54" opacity=".09"/></pattern>
+<filter id="shadow"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".13"/></filter>
+<style>.headline{font:700 37px Georgia,serif;fill:#214b3d}.subtitle{font:15px system-ui, sans-serif;fill:#456357}.place{font:700 18px system-ui,sans-serif;fill:#214b3d}.small{font:14px system-ui,sans-serif;fill:#315b4d}.tiny{font:12px system-ui,sans-serif;fill:#607c72}.link{fill:none;stroke:#b59167;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.site{stroke:#2b6650;stroke-width:2.5;fill:#f3f0dd;filter:url(#shadow)}.special{stroke:#a45443;fill:#fbede2}.water{fill:none;stroke:#9bbdbc;stroke-width:21;stroke-linecap:round;opacity:.9}</style>
+</defs>
+<rect width="1120" height="680" rx="20" fill="url(#bg)"/><rect width="1120" height="680" rx="20" fill="url(#paper)"/>
+<path d="M78 374 Q230 330 374 371 Q509 416 628 371 T924 381" class="water"/>
+<path d="M240 499 L405 398 L615 420 L754 341 L920 333" class="link"/>
+<path d="M456 293 L550 377" class="link"/>
+<path d="M763 295 L743 360" class="link"/>
+<text x="48" y="62" class="headline">The Shape of Sylvain’s Capital</text>
+<text x="48" y="94" class="subtitle">Conceptual walking map · Episode 8–9 descriptions · later-series Keeper spoilers</text>
+<g><rect x="57" y="155" width="228" height="135" rx="12" class="site"/><text x="171" y="188" text-anchor="middle" class="place">WEST CIVIC</text><text x="171" y="216" text-anchor="middle" class="small">School · library</text><text x="171" y="240" text-anchor="middle" class="small">Medical building</text><text x="171" y="262" text-anchor="middle" class="small">Other institutions</text></g>
+<g><rect x="308" y="138" width="242" height="157" rx="12" class="site"/><text x="429" y="172" text-anchor="middle" class="place">EAST HILL</text><text x="429" y="204" text-anchor="middle" class="small">Colourful curved homes</text><text x="429" y="230" text-anchor="middle" class="small">Park on summit</text><text x="429" y="253" text-anchor="middle" class="small">Catacomb door at foot</text></g>
+<g><rect x="574" y="151" width="202" height="140" rx="12" class="site" style="fill:#e2e4d8;stroke:#786a50"/><text x="675" y="183" text-anchor="middle" class="place">CATACOMBS</text><text x="675" y="213" text-anchor="middle" class="small">Round door by hill</text><text x="675" y="238" text-anchor="middle" class="small">Heathcliff beneath</text><text x="675" y="261" text-anchor="middle" class="small">the city</text></g>
+<g><rect x="833" y="172" width="236" height="146" rx="12" class="site" style="fill:#eee1c6;stroke:#7b6b44"/><text x="951" y="203" text-anchor="middle" class="place">CASTLE</text><text x="951" y="234" text-anchor="middle" class="small">Heart courtyard</text><text x="951" y="258" text-anchor="middle" class="small">Ministers · Interpreter</text><text x="951" y="282" text-anchor="middle" class="small">Gardens · orange crystal</text></g>
+<g><rect x="54" y="444" width="238" height="152" rx="12" class="site"/><text x="173" y="478" text-anchor="middle" class="place">ARRIVAL</text><text x="173" y="511" text-anchor="middle" class="small">Circular pavilion</text><text x="173" y="537" text-anchor="middle" class="small">Stone gate · guards</text><text x="173" y="563" text-anchor="middle" class="small">Reflected moonlight</text></g>
+<g><rect x="317" y="457" width="280" height="136" rx="12" class="site"/><text x="457" y="490" text-anchor="middle" class="place">MAIN AVENUE</text><text x="457" y="523" text-anchor="middle" class="small">Shops · restaurants</text><text x="457" y="547" text-anchor="middle" class="small">Curved architecture</text><text x="457" y="570" text-anchor="middle" class="small">Singing busker</text></g>
+<g><rect x="625" y="455" width="202" height="123" rx="12" class="site special"/><text x="726" y="489" text-anchor="middle" class="place">RIVER</text><text x="726" y="521" text-anchor="middle" class="small">Bridge crossing</text><text x="726" y="546" text-anchor="middle" class="small">Towards castle</text></g>
+<g><rect x="846" y="448" width="212" height="130" rx="12" class="site" style="fill:#e4e1e1;stroke:#965b68"/><text x="952" y="484" text-anchor="middle" class="place">CITY WALLS</text><text x="952" y="520" text-anchor="middle" class="small">Quell beyond</text><text x="952" y="548" text-anchor="middle" class="tiny">Later story spoilers</text></g>
+<text x="50" y="641" class="tiny">Narrated spatial relationships only. Streets, distances, scale and exact bearings are not established in the podcast.</text>
+</svg>
