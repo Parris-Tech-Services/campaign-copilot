@@ -192,6 +192,10 @@ Pages that only build their text in JavaScript (most web apps) come back nearly 
       <option value="slow" selected>slow</option><option value="normal">normal</option><option value="fast">fast</option>
     </select></div>
   </div>
+  <div class="row" style="margin-top:10px">
+    <div><label for="pass">Passcode</label>
+      <input id="pass" type="password" placeholder="needed only when the server is gated"></div>
+  </div>
   <button id="go" type="submit">Read it</button>
   <div id="status"></div><div id="bar"><div id="fill"></div></div>
   <div id="out"></div>
@@ -205,14 +209,15 @@ let pass = localStorage.getItem('reader-pass') || '';
 function headers(extra) {
   return Object.assign({ 'x-passcode': pass }, extra || {});
 }
-function askPass() {
-  const p = prompt('Passcode');
-  if (p) { pass = p; localStorage.setItem('reader-pass', p); }
-  return p;
-}
 (async () => {
+  $('pass').value = pass;
+  $('pass').oninput = () => { pass = $('pass').value; localStorage.setItem('reader-pass', pass); };
   let vr = await fetch('/api/voices', { headers: headers() });
-  if (vr.status === 401) { askPass(); vr = await fetch('/api/voices', { headers: headers() }); }
+  if (vr.status === 401) {
+    $('status').textContent = 'passcode needed';
+    $('recent').innerHTML = '<span class="sub">enter the passcode above, then press Read it</span>';
+    return;
+  }
   const v = await vr.json();
   voices = v.voices || {};
   $('voice').innerHTML = Object.entries(voices).map(([k, v]) =>
@@ -220,22 +225,28 @@ function askPass() {
   loadRecent();
 })();
 async function loadRecent() {
-  const r = await fetch('/api/recent', { headers: headers() });
-  if (r.status === 401) { askPass(); return loadRecent(); }
-  const rj = await r.json();
-  $('recent').innerHTML = rj.renders.length ? r.renders.map(x =>
-    '<div class="item"><b>' + (x.title || x.file) + '</b>' +
-    '<div class="m">' + (x.voiceLabel || x.voice) + ' · ' + x.speed + (x.source ? ' · ' + x.source : '') + '</div>' +
-    '<audio controls preload="none" src="/media/' + encodeURIComponent(x.file) + '?passcode=' + encodeURIComponent(pass) + '"></audio></div>').join('')
-    : '<span class="sub">nothing yet</span>';
+  try {
+    const r = await fetch('/api/recent', { headers: headers() });
+    if (r.status === 401) { $('recent').innerHTML = '<span class="sub">enter the passcode above, then press Read it</span>'; return; }
+    const rj = await r.json();
+    if (!rj.renders || !rj.renders.length) { $('recent').innerHTML = '<span class="sub">nothing yet</span>'; return; }
+    $('recent').innerHTML = rj.renders.map(x =>
+      '<div class="item"><b>' + (x.title || x.file) + '</b>' +
+      '<div class="m">' + (x.voiceLabel || x.voice) + ' · ' + x.speed + (x.source ? ' · ' + x.source : '') + '</div>' +
+      '<audio controls preload="none" src="/media/' + encodeURIComponent(x.file) + '?passcode=' + encodeURIComponent(pass) + '"></audio></div>').join('');
+  } catch (err) {
+    $('recent').innerHTML = '<span class="sub">could not load the list: ' + err.message + '</span>';
+  }
 }
 $('f').onsubmit = async (e) => {
   e.preventDefault();
   $('go').disabled = true; $('fill').style.width = '0%'; $('status').textContent = 'starting…';
   try {
-    let res = await fetch('/api/read', { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+    pass = $('pass').value || pass;
+    localStorage.setItem('reader-pass', pass);
+    const res = await fetch('/api/read', { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ url: $('url').value, voice: $('voice').value, speed: $('speed').value, passcode: pass }) });
-    if (res.status === 401) { askPass(); throw new Error('passcode needed — press Read it again'); }
+    if (res.status === 401) throw new Error('passcode needed — type it in the Passcode field');
     const { id, error } = await res.json();
     if (error) throw new Error(error);
     while (true) {
