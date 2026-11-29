@@ -14,7 +14,36 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: motw-public-verification
+  cancel-in-progress: true
+
 jobs:
+  test-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate Keeper copies and NPC source of truth
+        run: |
+          cmp motw/index.html public/motw/index.html
+          cmp motw/live-keeper.js public/motw/live-keeper.js
+          cmp motw/live-keeper.css public/motw/live-keeper.css
+          cmp motw/sw.js public/motw/sw.js
+          npm run npcs:check
+          node --check motw/live-keeper.js
+      - name: Test Keeper browser interactions
+        run: npx vitest run tests/motwLive.test.ts tests/motwPage.test.ts
+      - name: Validate full production build
+        run: npm run build
+
   verify-live:
     runs-on: ubuntu-latest
     steps:
@@ -79,6 +108,8 @@ jobs:
           grep -q 'Danger countdown' /tmp/live-screen.html
           grep -q 'Dylan' /tmp/live-screen.html
           check_dom "$base/motw/?tab=live" 'Live Keeper Dashboard' /tmp/live-deep-link.html
+          check_dom "$base/motw/?tab=liveguide" 'Live Desk Manual' /tmp/live-manual.html
+          grep -q 'Search the guide' /tmp/live-manual.html
           check_dom "$base/motw/?tab=maps" 'Map of Kepler, West Virginia' /tmp/maps.html
           grep -q 'maps/kepler.svg' /tmp/maps.html
           grep -q 'maps/sylvain.svg' /tmp/maps.html
