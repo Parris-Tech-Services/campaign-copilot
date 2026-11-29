@@ -1,0 +1,30 @@
+{
+  "renders": [
+    {
+      "file": "audio/story/long-way-home-ella.mp3",
+      "title": "The Long Way Home",
+      "voice": "ella",
+      "voiceLabel": "Ella - Caring Scout",
+      "voiceId": "2a12b36c-7f9b-4c3a-9f7a-72731b15323a",
+      "model": "sonic-3",
+      "speed": "slow",
+      "source": "audio/source/long-way-home.txt",
+      "sourceSha256": "e11e2329ec2e5fdc",
+      "bytes": 3163160,
+      "renderedAt": "2026-11-29T11:38:45.624Z"
+    },
+    {
+      "file": "audio/story/long-way-home-jacqueline.mp3",
+      "title": "The Long Way Home",
+      "voice": "jacqueline",
+      "voiceLabel": "Jacqueline - Reassuring Agent",
+      "voiceId": "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
+      "model": "sonic-3",
+      "speed": "slow",
+      "source": "audio/source/long-way-home.txt",
+      "sourceSha256": "e11e2329ec2e5fdc",
+      "bytes": 3362108,
+      "renderedAt": "2026-11-29T11:39:10.809Z"
+    }
+  ]
+}

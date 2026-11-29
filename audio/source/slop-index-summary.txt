@@ -1,0 +1,19 @@
+Slop index. A spoken summary.
+
+You asked me to put a slop index on the Monster of the Week writing, and then to make the writing better. So I built the index first, because a number you cannot re-measure is just an opinion.
+
+The tool scores every document as weighted hits per thousand words. Same model as the originality research in your projects folder, so the numbers line up with work you have already done. It reads the Markdown guides, and it reads the twenty two Keeper dossiers one at a time, so there is a ranking per character.
+
+Then I ran it, and it found something I did not expect. Stock vocabulary was not the problem. Across fifty two thousand words there were twenty two stock word hits, and half of those were false alarms. Beacon is Duck Newton's sword. Whispers is a man hiding in the dark, actually whispering.
+
+The real problems were these. Dash density, up to thirteen em dashes per thousand words, used like brackets. Role disclaiming negations in the dossiers, like she is not a faction to win, when the honest sentence is that she has a job and it is enormous. And research jargon: evidence ledger, research gap ledger, source ledger, fact ledger.
+
+Which brings me to your correction. You said ledger is a slop word. You were right, and it was worse than a missing word. Two of the worst uses were section headings, and my tool was blind to headings. It masked them out as labels, so Research source ledger and Evidence Ledger scored as clean. That is now fixed: headings are scanned for stock words, and the ledger vocabulary is gone. The one literal use became transport manifest, which is a better word anyway.
+
+The result, measured with the same tool before and after. Mean score fell from three point three five to one point five eight. The worst document fell from sixteen point eight seven, which was in the revise band, to five point zero three. Nothing is in the revise band now.
+
+Two things I did not touch. The session one debrief stays in the voice that recorded it, because rewriting somebody's account of the table to please a heuristic would be vandalism. And Mira and Oren are still not renamed. That decision is still yours.
+
+The gate is in CI now, at six, and deliberate exceptions live in a file with a written reason each. They are subtracted, counted and printed. Never quietly ignored.
+
+If you only remember one line: the tool is external feedback for an editing pass. It points at the spots. A person still decides.
