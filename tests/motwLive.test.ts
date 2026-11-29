@@ -37,7 +37,7 @@ describe('Amnesty Keeper dashboard (priority 1)', () => {
   it('opens as the default site tab, uses the agreed Friday noon and shared NPC dataset', () => {
     const win=openPage();
     expect(win.document.querySelector('h2')?.textContent).toBe('Live Keeper Dashboard');
-    expect(win.document.getElementById('main')?.textContent).toContain('Friday, 24 August 2018');
+    expect(win.document.getElementById('main')?.textContent).toContain('Friday 24 August 2018');
     expect(win.document.getElementById('main')?.textContent).toContain('Sheriff Owens');
     expect(win.document.getElementById('main')?.textContent).toContain('Dylan');
     expect(win.document.getElementById('main')?.textContent).toContain('Gilbert');
