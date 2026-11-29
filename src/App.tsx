@@ -23,10 +23,9 @@ function App() {
       window.location.assign(new URL('./motw/', window.location.href).href);
       return;
     }
-    setWorkspace(destination);
+    setWorkspace('dnd');
     const url = new URL(window.location.href);
-    if (destination === 'motw') url.searchParams.set('view', 'motw');
-    else url.searchParams.delete('view');
+    url.searchParams.delete('view');
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   };
   return (
