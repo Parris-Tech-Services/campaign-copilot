@@ -1,75 +1,76 @@
-name: Repair GitHub Pages source and verify live Amnesty page
+name: Verify live Monster of the Week maps and Keeper library
 
 on:
   push:
     branches: [main]
     paths:
+      - motw/**
+      - public/motw/**
+      - index.html
+      - src/App.tsx
       - .github/workflows/pages-repair-once.yml
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
 
 jobs:
-  repair-and-check:
+  verify-live:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect and attempt to switch from branch/Jekyll to Actions
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          echo "Current GitHub Pages build type:"
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source}' || true
-          echo "Attempt switching to the existing Vite GitHub Actions publisher..."
-          if printf '{"build_type":"workflow"}' | gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" --input -; then
-            echo "Pages source update succeeded."
-          else
-            echo "::warning::Pages settings require repository administration permission; the MOTW standalone fallback is already checked into /motw/."
-          fi
-          echo "GitHub Pages setting after attempt:"
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source}' || true
-
-      - name: Verify the public static MotW page and its research documents
+      - name: Confirm public maps and complete guide files
         shell: bash
         run: |
           set -euo pipefail
           base="https://parris-tech-services.github.io/campaign-copilot"
-          for attempt in 1 2 3 4 5 6; do
-            if curl -fLsS --max-time 12 "$base/motw/" -o /tmp/motw.html &&
-               grep -q "Amnesty: Hunt for the Beast" /tmp/motw.html &&
-               curl -fLsS --max-time 12 "$base/motw/docs/hunt.md" -o /tmp/hunt.md &&
-               curl -fLsS --max-time 12 "$base/motw/docs/kepler.md" -o /tmp/kepler.md &&
-               curl -fLsS --max-time 12 "$base/motw/docs/sylvain.md" -o /tmp/sylvain.md &&
-               grep -qi "Kepler" /tmp/kepler.md &&
-               grep -qi "Sylvain" /tmp/sylvain.md; then
-              echo "Verified public /motw/ and all three reference files."
-              break
+          success=0
+          for attempt in $(seq 1 16); do
+            if curl --fail --location --silent --show-error --max-time 15 "$base/motw/" -o /tmp/home.html &&
+              grep -q 'Amnesty: Hunt for the Beast' /tmp/home.html &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
+              grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
+              grep -q 'The Shape of Sylvain' /tmp/sylvain.svg &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/docs/kepler.md" -o /tmp/kepler.md &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/docs/sylvain.md" -o /tmp/sylvain.md &&
+              grep -q 'RIVERSIDE' /tmp/kepler.md &&
+              grep -q 'Vincent' /tmp/sylvain.md; then
+              success=1;break
             fi
-            if [ "$attempt" -eq 6 ]; then echo "::error::Public MotW page or reference is missing."; exit 1; fi
             sleep 8
           done
-          curl -fLsS --max-time 12 "$base/?view=motw" -o /tmp/root.html
-          grep -q "window.location.replace" /tmp/root.html
-          echo "Verified the published permalink redirect is in source HTML."
-
-      - name: Smoke-test the exact link in headless Chrome
+          if [ "$success" -ne 1 ]; then
+            echo "::error::Live site has not yet published the new source-based maps and gazetteers."
+            exit 1
+          fi
+          echo "Verified public Keeper home, Kepler and Sylvain SVG maps and full research text."
+      - name: Test mapped pages, reader, location cards and original link in headless Chrome
         shell: bash
         run: |
           set -euo pipefail
           chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
-          if [ -z "$chrome" ]; then
-            echo "::warning::Chrome unavailable; the public content and redirect have been verified by HTTP."
-            exit 0
-          fi
-          timeout 50 "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=7000 --dump-dom "https://parris-tech-services.github.io/campaign-copilot/?view=motw" > /tmp/dom.html 2>/tmp/chrome-stderr.log || {
-            cat /tmp/chrome-stderr.log | tail -30
-            exit 1
+          if [ -z "$chrome" ]; then echo "::error::Headless Chrome required for visual DOM tests."; exit 1; fi
+          base='https://parris-tech-services.github.io/campaign-copilot'
+          check_dom() {
+            local url="$1" pattern="$2" outfile="$3"
+            timeout 55 "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --window-size=390,844 --virtual-time-budget=7000 --dump-dom "$url" > "$outfile" 2>/tmp/browser.stderr || {
+              tail -n 35 /tmp/browser.stderr;exit 1;
+            }
+            if ! grep -q "$pattern" "$outfile"; then
+              echo "::error::Live browser page missing: $pattern ($url)"
+              tail -c 1500 "$outfile"
+              exit 1
+            fi
           }
-          grep -q "Amnesty: Hunt for the Beast" /tmp/dom.html || {
-            echo "::error::Expected Amnesty heading missing from rendered DOM."
-            tail -c 2500 /tmp/dom.html
-            exit 1
-          }
-          echo "Verified browser-rendered page for ?view=motw."
+          check_dom "$base/?view=motw" 'Amnesty: Hunt for the Beast' /tmp/redirect.html
+          check_dom "$base/motw/?tab=maps" 'Map of Kepler, West Virginia' /tmp/maps.html
+          grep -q 'maps/kepler.svg' /tmp/maps.html
+          grep -q 'maps/sylvain.svg' /tmp/maps.html
+          check_dom "$base/motw/?tab=locations" 'Kepler place guide' /tmp/places.html
+          grep -q 'Sylvain place guide' /tmp/places.html
+          check_dom "$base/motw/?tab=kepler" 'Map of Kepler, West Virginia' /tmp/kepler-reader.html
+          grep -q 'Search the guide' /tmp/kepler-reader.html
+          check_dom "$base/motw/?tab=sylvain" 'Map of Sylvain' /tmp/sylvain-reader.html
+          grep -q 'Search the guide' /tmp/sylvain-reader.html
+          check_dom "$base/motw/?tab=npcs" 'Sheriff Zeke Owens' /tmp/npcs.html
+          echo 'Verified mobile-width map tabs, both document readers, NPC index and original share link.'
