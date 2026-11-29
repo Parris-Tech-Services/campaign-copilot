@@ -357,6 +357,7 @@ function liveBridge(){
    getStages:function(){return stages;},
    getNPCs:function(){return npcData.npcs;},
    getNotes:function(){return notes;},
+   setNotes:function(next){notes=String(next).slice(0,50000);save();},
    goto:function(tab){
      if(!tabs.some(function(x){return x[0]===tab;}))return;
      active=tab;chapter=0;
