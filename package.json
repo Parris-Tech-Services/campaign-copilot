@@ -12,7 +12,9 @@
     "deploy": "npm run build && npx gh-pages -d dist -b gh-pages",
     "lint": "eslint .",
     "test": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "npcs:sync": "node tools/build-motw-npcs.mjs",
+    "npcs:check": "node tools/build-motw-npcs.mjs --check"
   },
   "dependencies": {
     "cors": "^2.8.5",

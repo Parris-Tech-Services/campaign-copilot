@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MonsterOfTheWeekPanel } from './MonsterOfTheWeekPanel';
+import npcData from '../data/amnestyNpcs.json';
 
 describe('Monster of the Week Keeper workspace', () => {
   beforeEach(() => window.localStorage.clear());
@@ -37,5 +38,40 @@ describe('Monster of the Week Keeper workspace', () => {
     expect(page).toContain('Countdown: Sunset');
     expect(page).toContain('Mundane');
     expect(page).toContain('Our hunters have found the campsite.');
+  });
+
+  it('documents every dossier field so the NPC tab stays detailed', () => {
+    const dossiers = npcData.npcs;
+    expect(dossiers.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(dossiers.map(n => n.id)).size).toBe(dossiers.length);
+    for (const dossier of dossiers) {
+      expect(dossier.name.length).toBeGreaterThan(1);
+      expect(dossier.wants.length).toBeGreaterThan(20);
+      expect(dossier.voice.length).toBeGreaterThan(20);
+      expect(dossier.appearance.length).toBeGreaterThan(20);
+      expect(dossier.limits.length).toBeGreaterThan(10);
+      expect(dossier.canonNote.length).toBeGreaterThan(20);
+      expect(dossier.caution.length).toBeGreaterThan(10);
+      expect(dossier.knows.length).toBeGreaterThanOrEqual(2);
+      expect(dossier.branches.length).toBeGreaterThanOrEqual(2);
+      expect(dossier.lines.length).toBeGreaterThanOrEqual(2);
+      expect(['podcast', 'mixed', 'keeper']).toContain(dossier.canon);
+      expect(['hunt', 'early', 'later']).toContain(dossier.spoiler);
+      for (const branch of dossier.branches) {
+        expect(branch.when.length).toBeGreaterThan(5);
+        expect(branch.then.length).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it('ships detailed NPC cards in the rendered workspace', () => {
+    const page = renderToStaticMarkup(<MonsterOfTheWeekPanel initialTab="people" />);
+    expect(page).toContain('Search NPCs');
+    expect(page).toContain('How to read these dossiers');
+    expect(page).toContain('Keeper dossier');
+    expect(page).toContain('Pigeon Wilson');
+    expect(page).toContain('Amnesty Lodge');
+    expect(page).toContain('Podcast canon + Keeper portrayal');
+    expect(page).toContain('Original dialogue for your table, not a podcast transcript.');
   });
 });

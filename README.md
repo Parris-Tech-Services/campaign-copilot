@@ -11,6 +11,23 @@ A simple, versatile web app for D&D 5e players to use during live sessions. Help
 - **Dark Theme**: Easy on the eyes for low-light gaming sessions
 - **Responsive Design**: Works on desktop and mobile
 
+## Monster of the Week — Amnesty Keeper page
+
+The Amnesty workspace has two front ends over the same content: the React panel in
+`src/components/MonsterOfTheWeekPanel.tsx` and the standalone Keeper page at
+`motw/index.html` (mirrored to `public/motw/index.html`).
+
+Keeper NPC dossiers live in exactly one place: `src/data/amnestyNpcs.json`. Edit that
+file, then regenerate the embedded copy inside the standalone page:
+
+```bash
+npm run npcs:sync    # rewrite the dossier payload in both Amnesty page copies
+npm run npcs:check   # fail if the committed copies are stale (CI runs this)
+```
+
+Every dossier keeps podcast-established material separate from Keeper portrayal, carries
+a spoiler tier, and stores original sample dialogue — never transcribed podcast lines.
+
 ## Tech Stack
 
 - **React 19** + **TypeScript**

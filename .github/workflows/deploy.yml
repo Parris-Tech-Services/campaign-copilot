@@ -30,13 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Test backend URL safety
-        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx
+      - name: Test backend URL safety, dossier data and the standalone page
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx src/motwPage.test.ts
 
       - name: Validate both shipped Keeper copies, maps and inline script
         run: |
           set -euo pipefail
           cmp motw/index.html public/motw/index.html
+          node tools/build-motw-npcs.mjs --check
           for name in kepler sylvain; do
             cmp "motw/maps/$name.svg" "public/motw/maps/$name.svg"
             test -s "motw/maps/$name.svg"

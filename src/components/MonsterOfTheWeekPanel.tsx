@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
+import npcData from '../data/amnestyNpcs.json';
 
 const ROOT = 'https://github.com/Parris-Tech-Services/campaign-copilot/blob/main/docs/adventures/';
 const PLAYBOOKS = 'https://evilhat.com/product/monster-of-the-week/';
@@ -22,18 +23,53 @@ const CLUES = [
   { id: 'core', title: 'Something lives inside the patchwork shell', location: 'When the shell is burnt or severely disrupted', detail: 'A black, reptilian or lizard-like inner creature is exposed. Permanent defeat becomes possible once the defining fire weakness is exploited.', canon: 'Episode 5; Keeper secret' },
 ] as const;
 
-const PEOPLE = [
-  { name: 'Pigeon Wilson', role: 'Witness • Campground', known: 'Mushroom hunting with Pete. A composite-looking bear frightened them; she shelters in the RV near a protective bonfire at Lot 5.', motive: 'Find Pete and be believed.', line: 'I know what a bear looks like. That was not right.', stage: 'Hunt' },
-  { name: 'Pete', role: 'Missing person • Campground', known: 'Separated from Pigeon in the forest at 5:20 pm in your locked campaign timeline. His eventual fate is not established by that decision.', motive: 'Survive; reveal what he saw if rescued.', line: 'I heard branches cracking behind us. Then everything went quiet.', stage: 'Hunt' },
-  { name: 'Mama', role: 'Amnesty Lodge • Pine Guard', known: 'Pragmatic leader protecting Kepler and peaceful Sylphs. She understands the Abomination cycle but not the final-series conspiracy.', motive: 'Keep both communities safe.', line: 'Tell me what actually happened. We can worry about the names for it later.', stage: 'Hunt' },
-  { name: 'Barclay', role: 'Lodge cook • Friendly Sylph', known: 'A protective and kind-hearted Bigfoot. Can reveal his nature if saving somebody makes it necessary.', motive: 'Protect his found family without causing a public panic.', line: 'Being different does not mean being dangerous.', stage: 'Hunt' },
-  { name: 'Dani', role: 'Lodge resident', known: 'One of the supernatural community. Can offer human warmth and an insight into the need for sanctuary.', motive: 'Help people understand each other.', line: 'You could sit down first. A cup of tea makes the impossible a little easier.', stage: 'Early' },
-  { name: 'Jake Coolice', role: 'Lodge resident', known: 'An upbeat, unusual local resident who brings welcome relief from the danger.', motive: 'Keep the Lodge a welcoming place.', line: 'It is objectively a weird day. I think that calls for snacks.', stage: 'Early' },
-  { name: 'Vincent', role: 'Sylvain • Minister of Defence', known: 'A goat-like official who meets human visitors in Sylvain. Protective of the truce and mindful of human incursions.', motive: 'Protect the border and avoid another catastrophe.', line: 'Tell me why you crossed, and whether you understand what is at risk.', stage: 'Hunt if gate crossed' },
-  { name: 'The Beast', role: 'Abomination • Threat', known: 'A violent patchwork of animal flesh and black slime; it absorbs wildlife and reacts strongly to flame.', motive: 'Feed, grow and escape containment.', line: 'The creature does not negotiate or deliver speeches; portray it through movement and sound.', stage: 'Hunt / Keeper only' },
-  { name: 'Duck Newton', role: 'Original podcast protagonist • Optional cameo', known: 'Local ranger and the Chosen in the original show. The new hunters do not have to encounter him.', motive: 'Keep people safe despite his unwanted destiny.', line: 'This is above my pay grade.', stage: 'Optional' },
-  { name: 'Ned Chicane', role: 'Cryptonomica • Optional cameo', known: 'Showman and collector with a flair for dubious cryptid evidence. Do not make him solve the players’ case.', motive: 'Keep his museum alive and protect his reputation.', line: 'A rare opportunity, scientifically speaking, for a sensational exhibit.', stage: 'Optional' },
-] as const;
+type AmnestyNpcBranch = { when: string; then: string };
+type AmnestyNpc = {
+  id: string;
+  name: string;
+  role: string;
+  where: string;
+  group: string;
+  tier: string;
+  spoiler: string;
+  canon: string;
+  stage: string;
+  canonNote: string;
+  glance: string;
+  appearance: string;
+  wants: string;
+  voice: string;
+  knows: string[];
+  limits: string;
+  relationships: string;
+  branches: AmnestyNpcBranch[];
+  lines: string[];
+  caution: string;
+  tags: string[];
+};
+
+const NPCS = npcData.npcs as AmnestyNpc[];
+const NPC_GROUPS = npcData.groups as string[];
+
+const CANON_BADGE: Record<string, string> = {
+  podcast: 'Podcast canon',
+  mixed: 'Podcast canon + Keeper portrayal',
+  keeper: 'Keeper-created',
+};
+
+const SPOILER_BADGE: Record<string, string> = {
+  hunt: 'First-hunt safe',
+  early: 'Episodes 6–12',
+  later: 'Episodes 13+',
+};
+
+const npcSearchText = (person: AmnestyNpc) => [
+  person.name, person.role, person.where, person.group, person.stage,
+  person.glance, person.wants, person.voice, person.appearance,
+  ...person.knows, person.limits, person.relationships,
+  ...person.branches.flatMap(branch => [branch.when, branch.then]),
+  ...person.lines, person.caution, ...person.tags, person.canonNote,
+].join(' ').toLowerCase();
 
 const PLACES = [
   { name: 'Park and Camp RV • Lot 5', type: 'Opening location', description: 'Smoke hangs among the trees, a bonfire hisses and the door of an RV remains shut. Footprints lose their shape near an oily black smear.', discover: 'Pigeon’s testimony, mixed tracks, slime, evidence of fire resistance.', spoiler: 'Pigeon may react defensively if startled; let the hunters decide their approach.' },
@@ -108,11 +144,13 @@ const NAV: { id: Tab; label: string }[] = [
 const card = 'rounded-xl border border-slate-700 bg-gray-800 p-4';
 const action = 'rounded-lg border border-emerald-600 px-3 py-2 text-sm font-medium text-emerald-200 hover:bg-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-300';
 
-export function MonsterOfTheWeekPanel() {
-  const [tab, setTab] = useState<Tab>('overview');
+export function MonsterOfTheWeekPanel({ initialTab = 'overview' }: { initialTab?: Tab } = {}) {
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [state, setState] = useState<StoredState>(readSaved);
   const [search, setSearch] = useState('');
   const [showSpoilers, setShowSpoilers] = useState(false);
+  const [group, setGroup] = useState('All');
+  const [showWider, setShowWider] = useState(false);
   const [notice, setNotice] = useState('');
   const [openDoc, setOpenDoc] = useState<string | null>(null);
   const [docText, setDocText] = useState('');
@@ -189,6 +227,10 @@ export function MonsterOfTheWeekPanel() {
   };
 
   const filtered = (text: string) => text.toLowerCase().includes(search.toLowerCase().trim());
+  const visibleNpcs = NPCS.filter(person =>
+    (person.tier !== 'wider' || showWider) &&
+    (group === 'All' || person.group === group) &&
+    filtered(npcSearchText(person)));
 
   return (
     <section className="space-y-5 text-gray-100" aria-label="Monster of the Week: Hunt for the Beast">
@@ -204,6 +246,7 @@ export function MonsterOfTheWeekPanel() {
           <span className="rounded-full border border-slate-600 px-3 py-1">5 pm–10 pm play window</span>
           <span className="rounded-full border border-slate-600 px-3 py-1">{discovered}/{CLUES.length} clues recorded</span>
           <span className="rounded-full border border-slate-600 px-3 py-1">Countdown: {COUNTDOWN[state.countdown].title}</span>
+          <span className="rounded-full border border-slate-600 px-3 py-1">{NPCS.length} NPC dossiers</span>
         </div>
       </div>
 
@@ -294,35 +337,122 @@ export function MonsterOfTheWeekPanel() {
         </div>
       )}
 
-      {(tab === 'people' || tab === 'places') && (
+      {tab === 'people' && (
         <div className="space-y-4">
-          <label className="block text-sm font-semibold" htmlFor="motw-search">Search {tab === 'people' ? 'NPCs' : 'locations'}</label>
+          <div className={card}>
+            <h3 className="text-xl font-semibold">How to read these dossiers</h3>
+            <ul className="mt-2 space-y-2 text-sm text-slate-300">
+              <li><strong className="text-emerald-300">Source badge</strong> — a role marked podcast canon plus Keeper portrayal comes from the recorded campaign; the appearance, voice and spoken lines are written here for your table.</li>
+              <li><strong className="text-emerald-300">Spoiler badge</strong> — the first mystery only needs the first-hunt tier. Later tiers are Keeper background until the hunters earn them.</li>
+              <li><strong>Knows</strong> is what the hunters can actually get out of the conversation. <strong>Will not give</strong> is the piece they should leave with, not a plot hole.</li>
+              <li>Every quoted line is original writing for this app. None of it is transcribed from the podcast.</li>
+            </ul>
+          </div>
+          <label className="block text-sm font-semibold" htmlFor="motw-search">Search NPCs</label>
           <input id="motw-search" type="search" value={search} onChange={e => setSearch(e.target.value)}
-            placeholder="Filter by name, role, clue or place…" className="w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3" />
+            placeholder="Filter by name, role, place, clue or voice…" className="w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3" />
+          <div className="flex flex-wrap items-center gap-2">
+            {['All', ...NPC_GROUPS].map(name => (
+              <button key={name} type="button" aria-pressed={group === name}
+                onClick={() => setGroup(name)}
+                className={'rounded-full border px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-300 ' +
+                  (group === name ? 'border-emerald-400 bg-emerald-900 text-emerald-100' : 'border-slate-600 bg-gray-800 text-gray-300 hover:bg-gray-700')}>
+                {name}
+              </button>
+            ))}
+            <button type="button" aria-pressed={showWider} onClick={() => setShowWider(value => !value)}
+              className={'rounded-full border px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-300 ' +
+                (showWider ? 'border-amber-400 bg-amber-900/60 text-amber-100' : 'border-slate-600 bg-gray-800 text-gray-300 hover:bg-gray-700')}>
+              {showWider ? 'Hiding nothing' : 'Show later-campaign cast'}
+            </button>
+            <span className="text-xs text-slate-400">Showing {visibleNpcs.length} of {NPCS.length} dossiers</span>
+          </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {tab === 'people'
-              ? PEOPLE.filter(p => filtered(p.name + p.role + p.known)).map(person => (
-                <article key={person.name} className={card}>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">{person.role} • {person.stage}</p>
-                  <h3 className="mt-1 text-xl font-semibold">{person.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-300">{person.known}</p>
-                  <p className="mt-3 text-sm"><strong>Wants:</strong> {person.motive}</p>
-                  <p className="mt-3 rounded-lg bg-gray-900 p-3 text-sm italic">“{person.line}”</p>
-                  <p className="mt-1 text-xs text-gray-400">Sample dialogue is original, not transcribed.</p>
-                </article>
-              ))
-              : PLACES.filter(p => filtered(p.name + p.type + p.discover)).map(place => (
-                <article key={place.name} className={card}>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">{place.type}</p>
-                  <h3 className="mt-1 text-xl font-semibold">{place.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{place.description}</p>
-                  <p className="mt-3 text-sm"><strong>Possible discoveries:</strong> {place.discover}</p>
-                  <details className="mt-3 rounded-lg border border-slate-700 p-3 text-sm">
-                    <summary className="cursor-pointer font-semibold">Keeper-only context</summary>
-                    <p className="mt-2 text-slate-300">{place.spoiler}</p>
-                  </details>
-                </article>
-              ))}
+            {visibleNpcs.map(person => (
+              <article key={person.id} className={card + ' flex flex-col'}>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-full border border-emerald-700 bg-emerald-950/60 px-2.5 py-1 font-semibold uppercase tracking-wide text-emerald-200">{person.role}</span>
+                  <span className="rounded-full border border-slate-600 bg-slate-900 px-2.5 py-1 text-slate-300">{person.where}</span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-full border border-emerald-800 px-2.5 py-1 text-emerald-300">{CANON_BADGE[person.canon] ?? person.canon}</span>
+                  <span className="rounded-full border border-slate-700 px-2.5 py-1 text-slate-400">{SPOILER_BADGE[person.spoiler] ?? person.spoiler}</span>
+                  <span className="rounded-full border border-slate-700 px-2.5 py-1 text-slate-400">{person.stage}</span>
+                </div>
+                <h3 className="mt-3 text-xl font-semibold">{person.name}</h3>
+                <p className="mt-1 text-sm leading-6 text-gray-300">{person.glance}</p>
+
+                <dl className="mt-3 space-y-3 text-sm">
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Wants</dt>
+                    <dd className="mt-0.5 text-slate-200">{person.wants}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Voice and manner</dt>
+                    <dd className="mt-0.5 text-slate-300">{person.voice}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Knows</dt>
+                    <dd className="mt-0.5">
+                      <ul className="list-disc space-y-1 pl-5 text-slate-300">
+                        {person.knows.map(item => <li key={item}>{item}</li>)}
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+
+                <details className="mt-3 rounded-lg border border-slate-700 bg-gray-900/60 p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold text-emerald-200">Keeper dossier</summary>
+                  <div className="mt-3 space-y-3 text-slate-300">
+                    <p><strong className="text-gray-100">At the table:</strong> {person.appearance}</p>
+                    <p><strong className="text-gray-100">Will not give:</strong> {person.limits}</p>
+                    <p><strong className="text-gray-100">Relationships:</strong> {person.relationships}</p>
+                    <p><strong className="text-gray-100">Established in the campaign:</strong> {person.canonNote}</p>
+                    <div>
+                      <strong className="text-gray-100">If the hunters…</strong>
+                      <ul className="mt-1 space-y-1.5">
+                        {person.branches.map(branch => (
+                          <li key={branch.when}><em className="text-emerald-200">{branch.when}</em> — {branch.then}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p className="rounded border-l-4 border-amber-600 bg-amber-950/30 p-3 text-amber-100">
+                      <strong>Keeper caution:</strong> {person.caution}
+                    </p>
+                  </div>
+                </details>
+
+                <div className="mt-3 space-y-2">
+                  {person.lines.map(line => <p key={line} className="rounded-lg bg-gray-900 p-3 text-sm italic">“{line}”</p>)}
+                  <p className="text-xs text-gray-400">Original dialogue for your table, not a podcast transcript.</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          {visibleNpcs.length === 0 && (
+            <p className="text-sm text-slate-400">No dossier matches that filter. Try a place, a role, a voice or a clue.</p>
+          )}
+        </div>
+      )}
+
+      {tab === 'places' && (
+        <div className="space-y-4">
+          <label className="block text-sm font-semibold" htmlFor="motw-search">Search locations</label>
+          <input id="motw-search" type="search" value={search} onChange={e => setSearch(e.target.value)}
+            placeholder="Filter by name, type or discovery…" className="w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3" />
+          <div className="grid gap-4 md:grid-cols-2">
+            {PLACES.filter(place => filtered(place.name + place.type + place.discover)).map(place => (
+              <article key={place.name} className={card}>
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">{place.type}</p>
+                <h3 className="mt-1 text-xl font-semibold">{place.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-300">{place.description}</p>
+                <p className="mt-3 text-sm"><strong>Possible discoveries:</strong> {place.discover}</p>
+                <details className="mt-3 rounded-lg border border-slate-700 p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold">Keeper-only context</summary>
+                  <p className="mt-2 text-slate-300">{place.spoiler}</p>
+                </details>
+              </article>
+            ))}
           </div>
         </div>
       )}
