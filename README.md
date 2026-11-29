@@ -13,6 +13,8 @@ A simple, versatile web app for D&D 5e players to use during live sessions. Help
 
 ## Monster of the Week — Amnesty Keeper page
 
+**Development priorities:** [Five-item Monster of the Week live-session engine to-do list](docs/adventures/MOTW_SESSION_ENGINE_TODO.md) — Keeper dashboard, hunter sheets, interactive Kepler map, evolving in-game timeline, and session memory. Includes a spoiler-safe publishing prerequisite and testable acceptance criteria. These are **planned**, not yet implemented.
+
 The Amnesty workspace has two front ends over the same content: the React panel in
 `src/components/MonsterOfTheWeekPanel.tsx` and the standalone Keeper page at
 `motw/index.html` (mirrored to `public/motw/index.html`).
