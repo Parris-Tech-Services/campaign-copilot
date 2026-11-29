@@ -78,5 +78,5 @@ jobs:
           grep -q '10' /tmp/beast.html
           grep -q '3-harm, hand' /tmp/beast.html
           grep -q 'OPTIONAL HOMEBREW' /tmp/beast.html
-          check_dom "$base/motw/?tab=npcs" 'Sheriff Zeke Owens' /tmp/npcs.html
+          check_dom "$base/motw/?tab=npcs" 'Pigeon Wilson' /tmp/npcs.html
           echo 'Verified mobile-width map tabs, both document readers, NPC index and original share link.'
