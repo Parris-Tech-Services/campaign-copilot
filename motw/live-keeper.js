@@ -2,6 +2,7 @@
   'use strict';
   var KEY = 'campaign-copilot-motw-live-keeper-v1';
   var START_DATE = '2018-08-24';
+  var MAX_TIME = 60 * 1440; // EDT throughout this campaign window
   var LOCATIONS = [
     "Sheriff Owens' office", "Kepler town / Riverside", "Cryptonomica",
     "Amnesty Lodge", "Forest trails", "Park and Camp RV / Lot 5",
@@ -31,7 +32,7 @@
     var events = Array.isArray(o.events) ? o.events.slice(-200).filter(function (e) {
       return e && typeof e === 'object' && typeof e.text === 'string';
     }).map(function (e) {
-      return { time: clamp(e.time, 0, 10080), kind: cleanText(e.kind, 30), text: cleanText(e.text, 1300), place: cleanText(e.place, 200) };
+      return { time: clamp(e.time, 0, MAX_TIME), kind: cleanText(e.kind, 30), text: cleanText(e.text, 1300), place: cleanText(e.place, 200) };
     }) : [];
     var customNpc = o.npcPlaces && typeof o.npcPlaces === 'object' ? o.npcPlaces : {};
     var npcPlaces = {};
@@ -39,7 +40,7 @@
       if (/^[a-z0-9-]{1,32}$/.test(id)) npcPlaces[id] = cleanText(customNpc[id], 120);
     });
     return {
-      time: clamp(o.time === undefined ? 720 : o.time, 0, 10080),
+      time: clamp(o.time === undefined ? 720 : o.time, 0, MAX_TIME),
       location: LOCATIONS.includes(o.location) ? o.location : "Sheriff Owens' office",
       customLocation: cleanText(o.customLocation || '', 130),
       scene: cleanText(o.scene === undefined ? 'Friday lunchtime: Sheriff Owens has asked the three investigators to meet' : o.scene, 400),
@@ -51,11 +52,12 @@
       npcPlaces: npcPlaces,
       events: events,
       planChanged: Boolean(o.planChanged),
+      mystery: window.MotWMystery ? window.MotWMystery.normalize(o.mystery) : (o.mystery && typeof o.mystery === 'object' ? o.mystery : {}),
       savedAt: cleanText(o.savedAt || '', 40)
     };
   }
   function timeDetails(minutes) {
-    var d = new Date(Date.UTC(2018, 7, 24, 0, 0) + clamp(minutes, 0, 10080) * 60000);
+    var d = new Date(Date.UTC(2018, 7, 24, 0, 0) + clamp(minutes, 0, MAX_TIME) * 60000);
     var date = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
     var time = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
     var y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1).padStart(2, '0'), day = String(d.getUTCDate()).padStart(2, '0');
@@ -104,6 +106,7 @@
     var history = [];
     var error = '';
     var root = null;
+    var mode = 'live';
     function save() {
       state.savedAt = new Date().toISOString();
       try { window.localStorage.setItem(KEY, JSON.stringify(state)); error = ''; }
@@ -131,15 +134,15 @@
     function goto(tab) { bridge.goto(tab); }
     function advances(min) {
       change('time', 'Time advanced ' + min + ' minutes', function () {
-        state.time = clamp(state.time + min, 0, 10080);
+        state.time = clamp(state.time + min, 0, MAX_TIME);
       });
     }
     function setClock(date, hhmm) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(hhmm)) { error = 'Enter a valid date and time.'; draw(); return; }
       var parts = hhmm.split(':').map(Number);
       var total = Math.round((Date.UTC(Number(date.slice(0,4)), Number(date.slice(5,7))-1, Number(date.slice(8)), parts[0], parts[1]) - Date.UTC(2018,7,24))/60000);
-      if (!Number.isFinite(total) || total < 0 || total > 10080 || parts[0] > 23 || parts[1] > 59) {
-        error = 'Choose a date within the first seven days from 24 August 2018.'; draw(); return;
+      if (!Number.isFinite(total) || total < 0 || total > MAX_TIME || parts[0] > 23 || parts[1] > 59) {
+        error = 'Choose a date from 24 August through 23 October 2018; this campaign window uses EDT.'; draw(); return;
       }
       change('time', 'Keeper set in-game time to ' + date + ' ' + hhmm + ' EDT', function () { state.time = total; });
     }
@@ -157,11 +160,25 @@
       if (p.includes('kepler town')) return npc.id === 'owens' || npc.id === 'ned' || npc.id === 'kirby';
       return false;
     }
-    function render(rootElement) { root = rootElement; draw(); }
+    function mysteryContext() {
+      return {
+        getState: function () { return state; },
+        change: function (kind, description, mutate) { change(kind, description, function(){ mutate(state); }); },
+        goto: goto,
+        advance: advances
+      };
+    }
+    function render(rootElement) { root = rootElement; mode = 'live'; draw(); }
+    function renderMystery(rootElement) { root = rootElement; mode = 'mystery'; draw(); }
     function draw() {
       if (!root) return;
       var previousY = window.scrollY || 0;
       root.replaceChildren();
+      if (mode === 'mystery') {
+        if (window.MotWMystery) window.MotWMystery.renderFull(root, mysteryContext());
+        else element(root,'p','Mystery clock is not loaded. Your existing session state is preserved.','live-warning');
+        return;
+      }
       var title = element(root, 'section', undefined, 'card live-hero');
       element(title, 'div', 'SESSION COMMAND DESK · KEEPER ONLY', 'eyebrow');
       element(title, 'h2', 'Live Keeper Dashboard');
@@ -172,6 +189,7 @@
       element(metrics, 'span', bridge.getChecks().length + '/' + bridge.getClues().length + ' clues', 'live-chip');
       element(metrics, 'span', 'Countdown: ' + bridge.getStages()[bridge.getStage()][0], 'live-chip');
       var toolbar = element(title, 'div', undefined, 'live-actions');
+      button(toolbar, 'Mystery Clock', function () { goto('mystery'); },'live-action live-primary');
       button(toolbar, 'How to use', function () { goto('liveguide'); });
       button(toolbar, 'Map', function () { goto('maps'); });
       button(toolbar, 'All NPCs', function () { goto('npcs'); });
@@ -213,20 +231,21 @@
       var dateInput = field(clockRow, 'Date', 'date', exact.date, function () {});
       var timeInput = field(clockRow, 'Time (EDT)', 'time', exact.hhmm, function () {});
       button(clockRow, 'Set exact time', function () { setClock(dateInput.value, timeInput.value); });
-      var next = nextPlan(state.time);
+      var next = window.MotWMystery ?
+        window.MotWMystery.events(state.mystery,state.time,state.planChanged)
+          .find(function(e){return e.status==='planned' && e.at > state.time;}) : null;
       if (next) {
         var prep = element(timePanel, 'div', undefined, 'live-event');
-        var hr = Math.floor(next[0]/60), mm = String(next[0]%60).padStart(2,'0');
-        element(prep, 'strong', 'Next planned incident · ' + (hr > 12 ? hr-12 : hr) + ':' + mm + (hr >= 12 ? ' pm' : ' am'));
-        element(prep, 'p', next[1], 'small');
-        element(prep, 'p', state.planChanged ? 'Hunters have intervened: review this incident rather than treating it as inevitable.' :
-          'Provisional event only. If hunters change circumstances, change what happens.', 'small muted');
-      } else element(timePanel, 'p', 'The initial incident timetable has passed. Continue from hunter choices.', 'small muted');
+        element(prep, 'strong', 'Next provisional incident · '+window.MotWMystery.clock(next.at));
+        element(prep, 'p', next.title, 'small');
+        element(prep, 'p', 'Nothing happens automatically: review the hunters’ interventions before resolving this incident.', 'small muted');
+      } else element(timePanel, 'p', 'No more future provisional incidents are currently scheduled. Continue from hunter choices.', 'small muted');
       button(timePanel, state.planChanged ? 'Intervention noted ✓ (toggle)' : 'Hunters altered the planned incident', function () {
         change('decision', 'Hunter intervention flag ' + (state.planChanged ? 'cleared' : 'raised') + ' for the opening incident schedule',
           function () { state.planChanged = !state.planChanged; });
       });
 
+      if (window.MotWMystery) window.MotWMystery.renderCompact(left,mysteryContext());
       var scenePanel = element(left, 'section', undefined, 'card live-panel');
       element(scenePanel, 'h3', 'Active scene and location');
       var label = element(scenePanel, 'label', 'Location', 'live-field');
@@ -399,7 +418,7 @@
       var link = document.createElement('a'); link.href=url;link.download='amnesty-keeper-backup-'+START_DATE+'.json';
       document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
     }
-    return { render: render, snapshot: function(){return JSON.parse(JSON.stringify(state));}, save:save };
+    return { render: render, renderMystery: renderMystery, snapshot: function(){return JSON.parse(JSON.stringify(state));}, save:save };
   }
   window.MotWLiveKeeper = { create:makeEngine, model: { safeState:safeState, timeDetails:timeDetails, nextPlan:nextPlan, clamp:clamp } };
 })();
