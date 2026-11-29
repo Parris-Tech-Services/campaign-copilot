@@ -209,8 +209,6 @@
 
       var scenePanel = element(left, 'section', undefined, 'card live-panel');
       element(scenePanel, 'h3', 'Active scene and location');
-      var select = field(scenePanel, 'Location', 'text', currentPlace(), function () {});
-      select.style.display = 'none';
       var label = element(scenePanel, 'label', 'Location', 'live-field');
       var picker = element(label, 'select');
       LOCATIONS.forEach(function (place) { var opt = element(picker, 'option', place); opt.value=place; });
