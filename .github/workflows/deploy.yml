@@ -33,6 +33,27 @@ jobs:
       - name: Test backend URL safety
         run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx
 
+      - name: Validate both shipped Keeper copies, maps and inline script
+        run: |
+          set -euo pipefail
+          cmp motw/index.html public/motw/index.html
+          for name in kepler sylvain; do
+            cmp "motw/maps/$name.svg" "public/motw/maps/$name.svg"
+            test -s "motw/maps/$name.svg"
+            grep -q '<svg' "motw/maps/$name.svg"
+          done
+          python3 - <<'PY'
+          import re, pathlib
+          page=pathlib.Path('motw/index.html').read_text()
+          scripts=re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>',page,re.S)
+          assert scripts, 'Missing inline site script'
+          pathlib.Path('/tmp/motw-inline.js').write_text(scripts[-1])
+          assert 'Map of Kepler, West Virginia' in page
+          assert 'mappedPlaces' in page
+          assert 'mapGallery(root,false)' in page
+          PY
+          node --check /tmp/motw-inline.js
+
       - name: Build
         run: npm run build
 
