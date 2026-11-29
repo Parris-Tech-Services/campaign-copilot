@@ -111,4 +111,48 @@ describe('Amnesty Keeper dashboard (priority 1)', () => {
     expect(backup).toContain('Evidence notes recorded during play');
     win.close();
   });
+  it('shows moved NPCs on the Live Desk and their original dossier cards', () => {
+    const win=openPage();
+    const selectors=[...win.document.querySelectorAll('.live-panel select')] as HTMLSelectElement[];
+    const npcSelect=selectors.find(select=>[...select.options].some(o=>o.value==='pigeon'));
+    expect(npcSelect).toBeTruthy();
+    npcSelect!.value='pigeon';
+    action(win,'Move selected NPC to this scene');
+    expect(state(win).npcPlaces.pigeon).toBe("Sheriff Owens' office");
+    expect(win.document.querySelector('.live-panel')?.textContent).toContain('In-game clock');
+    action(win,'NPCs');
+    const pigeon=[...win.document.querySelectorAll('.npc')].find(e=>e.querySelector('h3')?.textContent==='Pigeon Wilson');
+    expect(pigeon?.textContent).toContain("Current scene: Sheriff Owens' office");
+    win.close();
+  });
+  it('records a 2d6 move result without copying the move rules', () => {
+    const win=openPage();
+    win.prompt=()=>'+1';
+    action(win,'Roll a move');
+    const last=state(win).events.slice(-1)[0];
+    expect(last.kind).toBe('roll');
+    expect(last.text).toContain('2d6 (');
+    expect(last.text).toMatch(/10\+ strong hit|7–9 mixed hit|6 or less/);
+    win.close();
+  });
+  it('validates and restores an exported-style JSON snapshot after an edit', async () => {
+    const win=openPage();
+    action(win,'+60m');
+    expect(state(win).time).toBe(780);
+    win.confirm=()=>true;
+    const backup={schema:1,kind:'motw-keeper-dashboard',live:{
+      ...state(win),time:720,scene:'Briefing restored from backup'
+    },clues:['incident'],countdown:3,previousNotes:'Original Keeper notes'};
+    const uploader=win.document.querySelector('input[aria-label="Import saved session JSON"]') as HTMLInputElement;
+    expect(uploader).toBeTruthy();
+    Object.defineProperty(uploader,'files',{configurable:true,value:[{size:500,text:async()=>JSON.stringify(backup)}]});
+    uploader.dispatchEvent(new win.Event('change',{bubbles:true}));
+    await new Promise(resolve=>setTimeout(resolve,0));
+    expect(state(win).time).toBe(720);
+    expect(state(win).scene).toBe('Briefing restored from backup');
+    expect(JSON.parse(win.localStorage.getItem('campaign-copilot-motw-amnesty-v1')||'{}').checks).toContain('incident');
+    expect(JSON.parse(win.localStorage.getItem('campaign-copilot-motw-amnesty-v1')||'{}').stage).toBe(3);
+    win.close();
+  });
+
 });
