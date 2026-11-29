@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Test backend URL safety, dossier data and the standalone page
-        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts tests/motwMystery.test.ts
 
       - name: Validate both shipped Keeper copies, maps and inline script
         run: |
@@ -56,9 +56,12 @@ jobs:
           node --check /tmp/motw-inline.js
           cmp motw/live-keeper.js public/motw/live-keeper.js
           cmp motw/live-keeper.css public/motw/live-keeper.css
+          cmp motw/mystery-clock.js public/motw/mystery-clock.js
+          node --check motw/mystery-clock.js
           node --check motw/live-keeper.js
           grep -q 'Live Keeper Dashboard' motw/live-keeper.js
-          grep -q 'live-keeper.js?v=2' motw/index.html
+          grep -q 'mystery-clock.js?v=1' motw/index.html
+          grep -q 'live-keeper.js?v=3' motw/index.html
 
       - name: Build
         run: npm run build
