@@ -29,13 +29,13 @@ jobs:
               grep -q 'Amnesty: Hunt for the Beast' /tmp/home.html &&
               grep -q 'mapGallery(root,false)' /tmp/home.html &&
               grep -q 'function beastPage(root)' /tmp/home.html &&
-              grep -q 'live-keeper.js?v=1' /tmp/home.html &&
-              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.js?v=1" -o /tmp/live.js &&
+              grep -q 'live-keeper.js?v=2' /tmp/home.html &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.js?v=2" -o /tmp/live.js &&
               grep -q 'function makeEngine(bridge)' /tmp/live.js &&
-              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.css?v=1" -o /tmp/live.css &&
+              curl --fail --location --silent --show-error --max-time 15 "$base/motw/live-keeper.css?v=2" -o /tmp/live.css &&
               grep -q '.live-columns' /tmp/live.css &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/sw.js" -o /tmp/sw.js &&
-              grep -q 'motw-keeper-shell-v1' /tmp/sw.js &&
+              grep -q 'motw-keeper-shell-v2' /tmp/sw.js &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/kepler.svg" -o /tmp/kepler.svg &&
               curl --fail --location --silent --show-error --max-time 15 "$base/motw/maps/sylvain.svg" -o /tmp/sylvain.svg &&
               grep -q 'The Shape of Kepler' /tmp/kepler.svg &&
