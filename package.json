@@ -18,7 +18,8 @@
     "maps:sync": "node tools/build-kepler-maps.mjs",
     "maps:check": "node tools/build-kepler-maps.mjs --check",
     "slop": "node tools/slop-index.mjs",
-    "slop:check": "node tools/slop-index.mjs --check --max-score 6"
+    "slop:check": "node tools/slop-index.mjs --check --max-score 6",
+    "reader": "node tools/reader-server.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",
