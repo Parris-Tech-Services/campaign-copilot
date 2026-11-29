@@ -1,10 +1,10 @@
 /* Offline shell for the public Monster of the Week Keeper hub.
    Scoped ONLY to /campaign-copilot/motw/; never handles the D&D dashboard. */
-const VERSION = 'motw-keeper-shell-v3';
+const VERSION = 'motw-keeper-shell-v4';
 const FILES = [
-  './', './index.html', './mystery-clock.js?v=1', './live-keeper.js?v=3', './live-keeper.css?v=3',
+  './', './index.html', './mystery-clock.js?v=2', './live-keeper.js?v=3', './live-keeper.css?v=3',
   './maps/kepler.svg','./maps/sylvain.svg',
-  './docs/calendar.md', './docs/hunt.md', './docs/kepler.md', './docs/sylvain.md', './docs/live-guide.md'
+  './docs/calendar.md', './docs/hunt.md', './docs/kepler.md', './docs/sylvain.md', './docs/live-guide.md','./docs/mystery-guide.md'
 ];
 const HOME = new URL('./',self.registration.scope).href;
 const ALLOWED_PREFIX = new URL(self.registration.scope).pathname;
