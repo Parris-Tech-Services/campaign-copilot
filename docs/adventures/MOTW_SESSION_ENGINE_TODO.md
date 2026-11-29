@@ -1,6 +1,6 @@
 # Monster of the Week — Live Session Engine To-do List
 
-**Status:** Proposed development backlog, **not yet implemented**.  
+**Status:** Priority **1 VERIFIED COMPLETE** (29 Nov 2026); priorities 2–5 remain outstanding.  
 **Priority order:** 1 → 5, with spoiler-safe separation required before any player-facing release.  
 **Campaign:** *The Adventure Zone: Amnesty — Hunt for the Beast* for Dylan, Gilbert and Josh.  
 **Current Keeper website:** https://parris-tech-services.github.io/campaign-copilot/motw/  
@@ -8,19 +8,25 @@
 
 ## The five numbered priorities
 
-### 1. [ ] Build a live Keeper screen — CRITICAL
+### 1. [x] Build a live Keeper screen — VERIFIED COMPLETE
 
 One low-friction screen for running an actual session, **without switching across six tabs**. Show simultaneously:
-- [ ] Current in-game date, time and active scene/location.
-- [ ] Dylan, Gilbert and Josh's current status.
-- [ ] Discovered clues (separate from unrevealed Keeper clues).
-- [ ] The Beast's harm and any other active threat states.
-- [ ] Six-stage threat countdown and current consequences.
-- [ ] NPCs at or near the active scene.
-- [ ] One-tap actions to record dialogue, reveal clues, open a map, advance time, update NPCs and resolve a move.
-- [ ] Ensure mobile usability and offline-friendly behaviour.
+- [x] Current in-game date, time and active scene/location.
+- [x] Dylan, Gilbert and Josh's current status.
+- [x] Discovered clues (separate from unrevealed Keeper clues).
+- [x] The Beast's harm and any other active threat states.
+- [x] Six-stage threat countdown and current consequences.
+- [x] NPCs at or near the active scene.
+- [x] One-tap actions to record dialogue, reveal clues, open a map, advance time, update NPCs and resolve a move.
+- [x] Ensure mobile usability and offline-friendly behaviour.
 
 **Acceptance test:** During a simulated 3–5-hour session, a Keeper can update the time, track an NPC, record a clue and apply harm without losing the scene or opening unrelated tabs.
+
+**Implemented:** [Live Desk](https://parris-tech-services.github.io/campaign-copilot/motw/?tab=live), integrated directly into `motw/index.html`, using `motw/live-keeper.js` and `motw/live-keeper.css` (mirrored under `public/motw/`). Shared legacy clue and countdown state, in-game EDT clock, scene editing, hunter quick-status, Beast shell/core and wildlife harm, NPC locations, activity history, 2d6 move resolver, undo, JSON export/restore, a scoped offline cache, and a full [operator manual](./MOTW_LIVE_KEEPER_GUIDE.md).
+
+**Verification evidence:** [Successful independent source and live-browser verification](https://github.com/Parris-Tech-Services/campaign-copilot/actions/runs/46227867471). Includes 10 Live Desk interaction tests, existing NPC integration tests, syntax/source-of-truth parity checks, a passing production build, and Chrome mobile-width checks of the live site, map routes, full documents, and in-app manual.
+
+**Limits:** This is a **Keeper** command desk, not a secure player portal; the GitHub Pages material remains public. Its three hunter quick-status fields are **not** complete playbooks (priority 2). Offline caching is implemented but can be evicted by browsers; independent aeroplane-mode verification on the Keeper's actual device remains recommended. Session memory is local/exportable, **not cloud-synchronised** (priority 5). Exact moon/gate scheduling and branching event automation remain priority 4.
 
 ### 2. [ ] Add three proper Monster of the Week hunter sheets — CRITICAL
 
