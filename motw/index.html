@@ -25,7 +25,9 @@ button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visi
 .well{background:#302a29;border-left:4px solid #d3a05c;padding:15px;border-radius:6px}.buttons{display:flex;justify-content:space-between;margin-top:15px}
 footer{color:#adb5c3;font-size:12px;margin-top:20px;line-height:1.6}
 @media(max-width:900px){.reader{grid-template-columns:1fr}.reader aside{position:static}.list{max-height:180px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid,.grid.four{grid-template-columns:1fr}header{padding:19px}}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.map-card{margin:0;min-width:0}.map-image-link{display:block;margin-top:11px;border:1px solid #77867b;border-radius:10px;overflow:hidden;background:#f7f1dd}.map-image{display:block;width:100%;height:auto;aspect-ratio:1120/680}.map-caption{margin:9px 0;color:#cbd5d1;font-size:13px;line-height:1.5}.map-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.map-links a{display:inline-block;padding:9px 13px;border:1px solid #b88b55;border-radius:7px;color:#f6d4a9;text-decoration:none;font-weight:650}.map-links a:hover{background:#493b2b}.map-title{margin-top:0}.place-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.place-details{background:#202b30;border:1px solid #4b625d;border-radius:10px;padding:14px}.place-details summary{cursor:pointer;font-weight:700;color:#f1d19b}.place-details p{margin-bottom:3px}.spoiler-note{border-left:4px solid #c29a56;padding:11px 14px;background:#403427;color:#e6d7bb;margin:11px 0}.map-card p{font-size:14px}
+@media(max-width:900px){.map-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.grid,.grid.four,.place-list{grid-template-columns:1fr}header{padding:19px}}
 </style></head>
 <body><div class="shell">
 <a href="../">← Back to Campaign Copilot</a>
@@ -42,7 +44,7 @@ kepler:["Kepler","kepler.md","KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md","The f
 sylvain:["Sylvain","sylvain.md","SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md","Gate mechanics, city, lore and NPCs"],
 calendar:["Timeline","calendar.md","AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md","Locked 24 August 2018 chronology"]
 };
-var tabs=[["overview","Overview"],["adventure","Adventure"],["kepler","Kepler"],["sylvain","Sylvain"],["calendar","Timeline"],["npcs","NPCs"],["clues","Clues"],["countdown","Countdown"]];
+var tabs=[["overview","Overview"],["maps","Maps"],["locations","Places"],["adventure","Adventure"],["kepler","Kepler"],["sylvain","Sylvain"],["calendar","Timeline"],["npcs","NPCs"],["clues","Clues"],["countdown","Countdown"]];
 var people=[
 ["Pigeon Wilson","Campground witness","Wants Pete found and her testimony believed; knows the bonfire and the strange bear."],
 ["Pete","Missing companion","Went missing mushroom hunting. His eventual fate is not yet established for your table."],
@@ -51,7 +53,20 @@ var people=[
 ["Dani","Lodge resident","A Sylph with her own motivations, not automatically a hostile monster."],
 ["Jake Coolice","Lodge resident","Cheerful, eccentric and part of Kepler's comic humanity."],
 ["Vincent","Sylvain defence official","Responsible for border protection and preventing further conflict."],
-["The Beast","Abomination","Composite animals over a dark inner body; absorbs wildlife and is vulnerable to fire. Guide stats are homebrew."]
+["The Beast","Abomination","Composite animals over a dark inner body; absorbs wildlife and is vulnerable to fire. Guide stats are homebrew."],
+["Ned Chicane","Cryptonomica proprietor · original podcast","Keeps the local cryptid museum alive. Optional character in this three-hunter adaptation."],
+["Duck Newton","Ranger · original podcast protagonist","Responds to the RV park in Episode 1. Only a cameo in this table's open investigation."],
+["Aubrey Little","Fire magician · original podcast protagonist","Optional cameo; the three new hunters need not rely on her spells."],
+["Kirby","Cryptid journalism · Kepler","Curiosity and sensational stories can complicate local secrecy."],
+["Sheriff Zeke Owens","Local sheriff · later-campaign character","A sceptical but serious law-enforcement presence. A Friday lunchtime hiring meeting is a Keeper-created campaign opening."],
+["Leo Tarkesian","General store · later-campaign NPC","Useful local business contact; introducing him during this first hunt is optional."],
+["The Interpreter","Sylvain ruler · Episodes 8–9","A young leader who interprets the will of the living planet; her circumstances belong to later spoilers."],
+["Janelle","Sylvain's Minister of the Arcane · later episodes","An expert on magic and its limits; a major later-stage setting character."],
+["Woodbridge","Sylvain's Minister of Preservation · later episodes","Responsible for preservation and the hard decisions surrounding scarce life energy."],
+["Heathcliff","Enchanter · catacombs · later episodes","An eccentric, powerful feline being associated with an immense chamber beneath the capital."],
+["Moira","Sylvain ghost and exile · later episodes","An exile whose existence raises questions about death, sanctuary and the gate."],
+["Indrid Cold","Kepler / Sylvain mysteries · later episodes","A significant supernatural figure; keep his future knowledge spoiler-safe for the first hunt."],
+["Arlo Thacker","Missing Pine Guard member · later episodes","An explorer tied to the Quell and later campaign events. Not required for the Beast investigation."]
 ];
 var clues=[
 ["incident","Pigeon's report","Pigeon and Pete encountered the Beast. Pete is missing."],
@@ -74,7 +89,8 @@ var stages=[
 var key="campaign-copilot-motw-amnesty-v1",saved={};
 try{saved=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
 var checks=Array.isArray(saved.checks)?saved.checks:[],stage=Number.isInteger(saved.stage)?Math.min(5,Math.max(0,saved.stage)):0,notes=typeof saved.notes==="string"?saved.notes:"";
-var active="overview",cache={},chapter=0;
+var requestedTab=new URLSearchParams(window.location.search).get("tab");
+var active=tabs.some(function(t){return t[0]===requestedTab;})?requestedTab:"overview",cache={},chapter=0;
 function save(){try{localStorage.setItem(key,JSON.stringify({checks:checks,stage:stage,notes:notes}));}catch(e){}}
 function elem(tag,text,cls){var x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 function add(parent,tag,text,cls){var x=elem(tag,text,cls);parent.appendChild(x);return x;}
@@ -105,11 +121,93 @@ function chapters(source){var result=[],name="Introduction",lines=[],all=source.
 function flush(){if(lines.join("").trim())result.push({name:name,body:lines.join("\n")});}
 all.forEach(function(line){var m=line.match(/^#{1,2}\s+(.+)$/);if(m){flush();name=m[1].replace(/\*\*/g,"");lines=[];}else lines.push(line);});flush();
 return result.length?result:[{name:"Full guide",body:source}];}
-function nav(){var holder=document.getElementById("tabs");clean(holder);tabs.forEach(function(t){var b=btn(holder,t[1],function(){active=t[0];chapter=0;nav();render();});if(active===t[0])b.classList.add("active");b.setAttribute("aria-current",active===t[0]?"page":"false");});}
-function overview(root){var grid=add(root,"div",undefined,"grid four");Object.keys(docs).forEach(function(k){var d=docs[k],b=btn(grid,"",function(){active=k;nav();render();},"tile");add(b,"h3",d[0]+" →");add(b,"p",d[3],"muted");});
+function nav(){var holder=document.getElementById("tabs");clean(holder);tabs.forEach(function(t){var b=btn(holder,t[1],function(){
+active=t[0];chapter=0;
+var url=new URL(window.location.href);
+if(active==="overview")url.searchParams.delete("tab");else url.searchParams.set("tab",active);
+window.history.replaceState(null,"",url.pathname+url.search+url.hash);
+nav();render();
+});if(active===t[0])b.classList.add("active");b.setAttribute("aria-current",active===t[0]?"page":"false");});}
+var mappedPlaces={
+kepler:[
+["Riverside","Shops, Cryptonomica, city hall, public works and river. The show places these in Kepler's lower town; specific street addresses are not canon."],
+["Topside","Ski landing and funicular on Mount Kepler. A winding road leads upward toward forest and resort locations."],
+["Mount Kepler","Former ski resort, slopes and chalets. Wolf Ember Grill is referenced later in the campaign."],
+["Amnesty Lodge","A welcoming sanctuary off the woodland approach, with food, residents and the secret Pine Guard."],
+["Ranger station / campground","The forest-service and Park and Camp RV area includes the Lot 5 bonfire scene; location relative to the gate is not precisely mapped."],
+["Stone gate","A three-stone arch in a forest clearing; moonlight opens it. A route to Sylvain, not a publicly advertised attraction."],
+["Crooked Bend Cave","An optional Beast-confrontation location in the woods, not a mandatory stop. Its position and travel time are unconfirmed."],
+["H2Whoa","A later water-park storyline location on Kepler's east-side recreation route; avoid using future damage or events during the first Beast hunt."]
+],
+sylvain:[
+["Arrival pavilion","Circular stone structure containing the gate, guards and controlled arrivals."],
+["Main avenue","Busy shops, restaurants, curved buildings and singing buskers; diverse Sylvain residents."],
+["East hill","Colourful curved cottages rising towards a hilltop park; the catacomb access is at the hill's foot."],
+["West civic quarter","School, library-like and medical buildings; exact floor plans and distances are unspecified."],
+["Catacombs / Heathcliff","A round stone door opens onto passages down to the Enchanter's vast chamber."],
+["River bridge","A crossing of the river dividing the city; leads toward the castle."],
+["Castle and Heart","Castle, gardens and a guarded courtyard surrounding the damaged glowing orange crystal."],
+["City walls","The lands beyond become important during the later Quell storyline. Keeper-only full-series spoilers."]
+]
+};
+function mapCard(parent,world,compact){
+var kepler=world==="kepler",figure=add(parent,"figure",undefined,"card map-card");
+add(figure,"h2",kepler?"Map of Kepler, West Virginia":"Map of Sylvain's capital","map-title");
+add(figure,"p",kepler?"Riverside, Topside, Mount Kepler, the Lodge and the gate.":"Pavilion, avenue, eastern homes, civic buildings, catacombs, bridge and castle.","muted");
+var link=add(figure,"a",undefined,"map-image-link");
+link.href="./maps/"+world+".svg";link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Open "+world+" conceptual map at full size");
+var image=add(link,"img",undefined,"map-image");image.src="./maps/"+world+".svg";
+image.alt=kepler?"Conceptual map of Kepler, showing Mount Kepler, Topside funicular, Riverside, Amnesty Lodge, forest, stone gate and later water park. Not drawn to scale.":"Conceptual map of Sylvain’s capital showing the arrival pavilion, main avenue, eastern homes, western civic buildings, catacombs, river bridge, castle and outer walls. Not drawn to scale.";
+image.loading=compact&&!kepler?"lazy":"eager";
+add(figure,"figcaption",kepler?
+"Original schematic based on the Kepler Gazetteer (page 2). The river, hill, funicular and Lodge are known; gate, campsite and cave distances remain unresolved.":
+"Original schematic based on the Sylvain Gazetteer (page 2) and Episode 8–9 descriptions. Later-season Keeper spoilers; roads, distances and bearings are not official.","map-caption");
+var links=add(figure,"div",undefined,"map-links");
+var full=add(links,"a","Enlarge map ↗");full.href="./maps/"+world+".svg";full.target="_blank";full.rel="noopener noreferrer";
+btn(links,"Open full "+(kepler?"Kepler":"Sylvain")+" guide",function(){active=world;nav();render();});
+return figure;
+}
+function mapGallery(root,compact){
+var heading=add(root,"section",undefined,"card");
+add(heading,"h2","Maps and spatial relationships");
+add(heading,"p","These are the original conceptual diagrams from the two Keeper gazetteers, redrawn for viewing on phones. They are not official town maps or measured travel routes.");
+var grid=add(root,"div",undefined,"map-grid");
+mapCard(grid,"kepler",compact);mapCard(grid,"sylvain",compact);
+if(!compact){
+add(root,"p","Select a place below to see what the cited research establishes. Where the source is silent, no exact walking time, street address or coordinates are invented.","spoiler-note");
+placeList(root,"kepler");placeList(root,"sylvain");
+}
+}
+function placeList(root,world){
+var block=add(root,"section",undefined,"card");
+add(block,"h2",world==="kepler"?"Kepler place guide":"Sylvain place guide");
+add(block,"p",world==="kepler"?"Use the named places as investigation starting points; hunter decisions determine the route.":"City institutions and the Heart are later-campaign material. Do not disclose them to first-hunt players unless earned.","small muted");
+var wrap=add(block,"div",undefined,"place-list");
+mappedPlaces[world].forEach(function(item){var details=add(wrap,"details",undefined,"place-details");add(details,"summary",item[0]);add(details,"p",item[1]);});
+btn(block,"Read the full "+(world==="kepler"?"Kepler":"Sylvain")+" gazetteer",function(){active=world;nav();render();});
+}
+function placesPage(root){
+add(root,"h2","Places and investigations");
+add(root,"p","All these entries come from the relevant gazetteer, not a street-level survey. Choose a place to explore; your hunters can take any plausible route.","muted");
+placeList(root,"kepler");placeList(root,"sylvain");
+}
+function overview(root){
+var intro=add(root,"section",undefined,"card");
+add(intro,"h2","Your living Kepler and Sylvain maps");
+add(intro,"p","The original gazetteers include conceptual maps. Both are available here, including a full-screen view and a browsable place guide.");
+var grid=add(root,"div",undefined,"grid four");Object.keys(docs).forEach(function(k){var d=docs[k],b=btn(grid,"",function(){active=k;nav();render();},"tile");add(b,"h3",d[0]+" →");add(b,"p",d[3],"muted");});
+var overviewMaps=add(root,"div",undefined,"map-grid");
+mapCard(overviewMaps,"kepler",true);
+mapCard(overviewMaps,"sylvain",true);
+btn(root,"Explore all mapped places",function(){active="maps";nav();render();});
 var two=add(root,"div",undefined,"grid");two.style.marginTop="14px";var a=add(two,"section",undefined,"card");add(a,"h2","Locked opening");[["5:15 pm","Pigeon and Pete meet the Beast"],["5:20 pm","Pete disappears"],["5:35 pm","Pigeon lights the protective bonfire"],["5:50 pm","Rangers receive reports"],["6:10 pm","Default hunter arrival at Lot 5"]].forEach(function(x){add(a,"p",x[0]+" — "+x[1]);});add(a,"p","The exact clock times and date are table continuity, not officially timestamped in the podcast.","small muted");
 a=add(two,"section",undefined,"card");add(a,"h2","Follow their choices");add(a,"p","Three hunters together, free to explore Kepler, the Lodge, forest, gate or any plausible site. The original Crooked Bend Cave finale is optional.");btn(a,"Track discovered clues",function(){active="clues";nav();render();});}
-function reader(root,id){var book=add(root,"div",undefined,"reader"),side=add(book,"aside",undefined,"card"),article=add(book,"article",undefined,"card");add(article,"p","Loading the full guide…","muted");
+function reader(root,id){
+if(id==="kepler"||id==="sylvain"){
+mapCard(root,id,true);
+add(root,"p","Scroll below to search the complete source document by chapter; the map is schematic and does not fix travel times.","small muted");
+}
+var book=add(root,"div",undefined,"reader"),side=add(book,"aside",undefined,"card"),article=add(book,"article",undefined,"card");add(article,"p","Loading the full guide…","muted");
 var d=docs[id];Promise.resolve(cache[id]||fetch("./docs/"+d[1]).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.text();})).then(function(source){
 cache[id]=source;var sections=chapters(source),title=add(side,"h2",d[0]),search=add(side,"input",undefined,"search");search.type="search";search.placeholder="Search the guide";search.setAttribute("aria-label","Search "+d[0]);var total=add(side,"p","","small muted"),list=add(side,"div",undefined,"list");
 function choose(i){chapter=i;clean(article);var row=add(article,"div",undefined,"row"),heading=add(row,"div");add(heading,"div",d[0]+" · "+(i+1)+"/"+sections.length,"eyebrow");add(heading,"h2",sections[i].name);var link=add(row,"a","Open GitHub source ↗","small");link.href="https://github.com/Parris-Tech-Services/campaign-copilot/blob/main/docs/adventures/"+d[2];link.target="_blank";link.rel="noopener noreferrer";md(add(article,"div",undefined,"paper"),sections[i].body);
@@ -127,7 +225,7 @@ var well=add(card,"div",undefined,"well"),heading=add(well,"h3"),text=add(well,"
 function refresh(){counter.textContent=(stage+1)+" / 6";heading.textContent=stages[stage][0];text.textContent=stages[stage][1];markers.forEach(function(b,i){b.classList.toggle("done",i<=stage);});prev.disabled=stage===0;next.disabled=stage===5;}refresh();
 add(notebook,"h2","Keeper's notes");add(notebook,"p","Local browser notes, separate from the D&D campaign system.","muted");
 var field=add(notebook,"textarea",undefined,"search");field.value=notes;field.placeholder="Hunter choices, NPC status, upcoming consequences…";field.setAttribute("aria-label","Keeper's notes");field.addEventListener("input",function(){notes=field.value;save();});}
-function render(){var root=document.getElementById("main");clean(root);if(active==="overview")overview(root);else if(docs[active])reader(root,active);else if(active==="npcs")npcs(root);else if(active==="clues")cluePage(root);else if(active==="countdown")danger(root);}
+function render(){var root=document.getElementById("main");clean(root);if(active==="overview")overview(root);else if(active==="maps")mapGallery(root,false);else if(active==="locations")placesPage(root);else if(docs[active])reader(root,active);else if(active==="npcs")npcs(root);else if(active==="clues")cluePage(root);else if(active==="countdown")danger(root);}
 nav();render();
 })();
 </script></body></html>
