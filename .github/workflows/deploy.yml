@@ -31,10 +31,23 @@ jobs:
         run: npm ci
 
       - name: Test backend URL safety
-        run: npx vitest run src/aiClient.test.ts
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx
 
       - name: Build
         run: npm run build
+
+      - name: Include referenced Amnesty research in the website
+        run: |
+          mkdir -p dist/research
+          for file in \
+            AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md \
+            AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md \
+            KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md \
+            SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md; do
+            test -s "docs/adventures/$file"
+            cp "docs/adventures/$file" "dist/research/$file"
+            test -s "dist/research/$file"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
