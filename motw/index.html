@@ -390,5 +390,10 @@ function render(){
  else if(active==="countdown")danger(root);
 }
 nav();render();
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){/* online still works */});
+  });
+}
 })();
 </script></body></html>
