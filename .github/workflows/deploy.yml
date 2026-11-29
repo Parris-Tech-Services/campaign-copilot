@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Test backend URL safety, dossier data and the standalone page
-        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts tests/motwMystery.test.ts tests/motwSession01.test.ts tests/atlas.test.ts
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts tests/motwLive.test.ts tests/motwMystery.test.ts tests/motwSession01.test.ts tests/slopIndex.test.ts tests/atlas.test.ts
 
       - name: Validate both shipped Keeper copies, maps and inline script
         run: |
@@ -63,6 +63,8 @@ jobs:
           node --check motw/live-keeper.js
           grep -q 'Live Keeper Dashboard' motw/live-keeper.js
           grep -Eq 'mystery-clock\.js\?v=[0-9]+' motw/index.html
+      - name: Hold the slop index ratchet
+        run: npm run slop:check
           grep -q 'live-keeper.js?v=3' motw/index.html
 
       - name: Build

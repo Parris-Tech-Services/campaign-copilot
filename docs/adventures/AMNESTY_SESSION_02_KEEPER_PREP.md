@@ -3,7 +3,7 @@
 
 **Status:** KEEPER PREPARATION, NOT CAMPAIGN CANON. Every mechanism, explanation and next-session beat below is a proposal for you to accept, alter or throw out. Nothing in this document has happened yet in your campaign.
 
-**What it is built on:** [the session 01 debrief](./AMNESTY_SESSION_01_2026-11-29.md) — recorded actual play from Sunday 29 November 2026 — plus the [locked calendar](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md), [Kepler gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md) and [Sylvain gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md). Where this document and the debrief disagree, **the debrief wins**: it records what happened at the table.
+**What it is built on:** [the session 01 debrief](./AMNESTY_SESSION_01_2026-11-29.md) , which records actual play from Sunday 29 November 2026, plus the [locked calendar](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md), [Kepler gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md) and [Sylvain gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md). Where this document and the debrief disagree, **the debrief wins**: it records what happened at the table.
 
 **Three things this document deliberately does not do**
 1. It does not kill, save or account for any named NPC. Owens' fate, Suzanne's fate and the bunker's other occupants stay open.
@@ -127,7 +127,7 @@ Time around the arch moved backward, or sideways, for the town only.
 
 Avoid E as a solution to anything. Use it only as a *symptom* that misleads everyone for a session or two.
 
-**If you are also using the other episode-2 material in this repository** — [The Kepler Paradox](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) and [The Kepler Incident — Aftermath](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md) — read section 14 before you commit. It names the two incompatibilities between the three frameworks, and the combination I would actually run: Aftermath for the arc truth, the Paradox Borrower as the local monster, the Lodge water for the price, and the working method in this document.
+**If you are also using the other episode-2 material in this repository ([The Kepler Paradox](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) and [The Kepler Incident — Aftermath](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md)), read section 14 before you commit. It names the two incompatibilities between the three frameworks, and the combination I would actually run: Aftermath for the arc truth, the Paradox Borrower as the local monster, the Lodge water for the price, and the working method in this document.
 
 ---
 
@@ -137,7 +137,7 @@ Both are **[KEEPER PREP]**, and both are compatible with the debrief's open thre
 
 ### Opening 1 — the impossible radio
 
-> **[READ ALOUD — ORIGINAL TABLE TEXT]** The bunker lights flicker once, then settle into that fluorescent hum you will hear in your sleep. The radio in the corner — the one that has been dead since the estate went up — clears its throat. "This is Sheriff Owens. If anyone can hear this, something has happened to Kepler. We need help." A pause. A click. And then the same voice again, tired in a different way: "This is Sheriff Owens. It's still Friday. It's been Friday for a while now. Do not come to the estate." **What do you do?**
+> **[READ ALOUD — ORIGINAL TABLE TEXT]** The bunker lights flicker once, then settle into that fluorescent hum you will hear in your sleep. The radio in the corner clears its throat. It has been dead since the estate went up. "This is Sheriff Owens. If anyone can hear this, something has happened to Kepler. We need help." A pause. A click. And then the same voice again, tired in a different way: "This is Sheriff Owens. It's still Friday. It's been Friday for a while now. Do not come to the estate." **What do you do?**
 
 **What it gives you:** an immediate, non-combat problem; two contradictory pieces of evidence; a reason to move; and Owens' fate kept genuinely open, because neither transmission proves where he is.
 
@@ -174,7 +174,7 @@ Both are **[KEEPER PREP]**, and both are compatible with the debrief's open thre
 
 - It is close to home and cannot be solved with explosives.
 - It gives the Lodge a reason to need the hunters rather than lecture them.
-- It converts the abstract question — *what did Kepler's survival cost?* — into people the party has met and liked.
+- It turns the abstract question, *what did Kepler's survival cost*, into people the party has met and liked.
 - It creates the campaign's central bargain without the Keeper having to state it: **the town lives, the Lodge fades.** Somebody could choose to reverse that. Somebody should not be able to do it for free.
 
 **Do not** make this a puzzle with a hidden cure in session 2. Let it be a worsening condition the hunters now carry.
@@ -210,7 +210,7 @@ The debrief puts FBI and federal authorities at the scene of a nuclear detonatio
 
 **The trap worth setting:** Stern's wrong explanation and the hunters' true one *predict the same evidence*. A scoop-shaped crater looks like a directed device. Dead pines look like a blast. Missing people look like a crime. The hunters can be right and still sound guilty.
 
-**Keeper caution:** do not let federal authority become a cartoon. If the hunters give him something real to protect — a name, a witness, a second site — he becomes the most useful person in the county.
+**Keeper caution:** do not let federal authority become a cartoon. If the hunters give him something real to protect, a name or a witness or a second site, he becomes the most useful person in the county.
 
 ---
 
@@ -250,7 +250,7 @@ Four discoveries, each reachable at least three ways. This is a clue list, **not
 ## 11. Keeper guardrails for this session
 
 1. **The Beast stays dead.** Do not resurrect it, re-skin it, or reveal it was a fragment. The players earned that victory.
-2. **Do not retroactively remove rewards.** The nanoblade and the gold are the players' property. If the nanoblade is strong, use its origin — nobody in Kepler can service it, and people will want it — not a quiet nerf.
+2. **Do not retroactively remove rewards.** The nanoblade and the gold are the players' property. If the nanoblade is strong, use its origin. Nobody in Kepler can service it, and people will want it. Do not quietly nerf it.
 3. **Never decide Suzanne's fate, Pete's fate or Owens' fate offscreen.** If the fiction demands an answer, make it the outcome of a scene someone played.
 4. **No blast-radius numbers.** You have no basis for metres, sieverts or casualty figures and the campaign does not need them. Describe what the hunters can see and what people say.
 5. **The field is not a reset button.** If you use one, it has already cost something irreversible by the end of the session.
@@ -315,13 +315,13 @@ The bunker opening (section 5) still comes first; the Aftermath document's fourt
 
 ## 15. Continuity links
 
-- [Session 01 debrief — recorded actual play](./AMNESTY_SESSION_01_2026-11-29.md) — the authority for what happened.
-- [Locked campaign calendar](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md) — 24 August 2018, minute-level, and what is table continuity rather than podcast canon.
-- [Flexible Beast hunt run sheet](./AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md) — clue architecture, countdowns, live branch table.
-- [Kepler gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md) — the town, the Lodge, the businesses, the evidence labels.
-- [Sylvain gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md) — gate mechanics, the Heart, the ministers, the war's real cause.
-- [Mystery clock and gate guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md) — how the live dashboard records time, incidents and openings.
-- [The Kepler Paradox — research and three campaign options](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) — an independent writers-room pass on the same question; reconciled in section 14.
-- [The Kepler Incident — Aftermath & Pairing 14198](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md) — an independent continuation using the Reconciliation endgame material; reconciled in section 14.
+- [Session 01 debrief — recorded actual play](./AMNESTY_SESSION_01_2026-11-29.md). The authority for what happened.
+- [Locked campaign calendar](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md). 24 August 2018, minute-level, and what is table continuity rather than podcast canon.
+- [Flexible Beast hunt run sheet](./AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md). Clue architecture, countdowns, live branch table.
+- [Kepler gazetteer](./KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md). The town, the Lodge, the businesses, the evidence labels.
+- [Sylvain gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md). Gate mechanics, the Heart, the ministers, the war's real cause.
+- [Mystery clock and gate guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md). How the live dashboard records time, incidents and openings.
+- [The Kepler Paradox — research and three campaign options](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md). An independent writers-room pass on the same question; reconciled in section 14.
+- [The Kepler Incident — Aftermath & Pairing 14198](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md). An independent continuation using the Reconciliation endgame material; reconciled in section 14.
 
 **If you only remember one line from this document:** the town is standing, and somebody paid for it. Find out who before the hunters do, and never let them pay it back cheaply.

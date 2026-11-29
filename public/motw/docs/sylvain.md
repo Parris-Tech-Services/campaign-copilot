@@ -68,7 +68,7 @@ The first Hunt for the Beast needs only **the existence of another world, its ga
 
 **Keeper handles:** damp boots, cold night air, unexpected silence, reflected light on stone, the physical option of walking around the arch, and a scared onlooker's concern. Do not tell a hunter that their body is dragged through unless a canonically justified force is already established by their action.
 
-**Things the hunters may try:** photograph the arch; cut power to the campsite; cover the stones; bring a mirror; test whether an object disappears; call Mama; mark a trail; follow the Beast's slime; walk through; refuse. Each should produce information, risk or a new choice. A photo need not magically fail simply because the Keeper prefers secrecy; its consequences come from whoever later sees it.
+**Things the hunters may try:** photograph the arch; cut power to the campsite; cover the stones; bring a mirror; test whether an object disappears; call Mama; mark a trail; follow the Beast's slime; walk through; refuse. Each should produce information, risk or a new choice. A photo can work normally. The consequences come from whoever later sees it.
 
 ## Opening and transit [E; Early]
 
@@ -272,12 +272,12 @@ The shattered Heart is weakening; life energy becomes rationed; the Quell spread
 
 # 10. Beyond the Walls: The Quell and the Hidden Heart
 
-**LATER-CAMPAIGN SPOILERS.** The wall encloses a haven amid corrupted lands. Thacker ventures out to investigate Abomination origins and comes back transformed and affected by the Quell [S08,S10,S12]. The Quell is eventually understood not simply as an evil king but as a force trying to salvage an endangered living planet, without regard for the lives it harms. Janelle argues that the sustaining entity Sylvain disappeared after the ancient damage and that the Quell's ruthless behaviour followed [S12].
+**LATER-CAMPAIGN SPOILERS.** The wall encloses a haven amid corrupted lands. Thacker ventures out to investigate Abomination origins and comes back transformed and affected by the Quell [S08,S10,S12]. The Quell is eventually understood as a force trying to salvage an endangered living planet with no regard for the lives it harms. It was never a king. Janelle argues that the sustaining entity Sylvain disappeared after the ancient damage and that the Quell's ruthless behaviour followed [S12].
 
 The **subterranean chamber** reached via a magic descending platform reveals a vastly larger manifestation of Sylvain's Heart. The courtyard crystal and the interior reality are not interchangeable pieces of scenery [S12]. Later scenes show catastrophic threats and a resolution involving Aubrey and Sylvain; do not project that climax onto a first-visit scene [S15].
 
 > **READ ALOUD — ORIGINAL, LATE-CAMPAIGN ONLY**  
-> Beneath the familiar courtyard is a space so large that light takes a moment to reach its edges. Everything above you - the streets, the court, the queue, the guards with their stern faces - suddenly seems thin and temporary. Something pulses far below, and the pulse is felt not only through the stone but through the inside of your chest. If this is what the world has kept hidden, what else has it been protecting from you?
+> Beneath the familiar courtyard is a space so large that light takes a moment to reach its edges. Everything above you - the streets, the court, the queue, the guards with their stern faces - suddenly seems thin and temporary. Something pulses far below. You feel it through the stone, and then behind your ribs. If this is what the world has kept hidden, what else has it been protecting from you?
 
 **Subtle difference:** The Quell and the externally manufactured Abominations should not be lazily conflated. The story's two strands meet in a larger interplanetary struggle, but their origins and roles differ; Thacker's exposure to the Quell is not proof the first Beast is a natural animal from Sylvain [S12,S16].
 

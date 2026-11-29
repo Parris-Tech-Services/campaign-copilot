@@ -65,7 +65,7 @@ Lower ground by the Greenbrier River. The highway becomes the main road here, ca
 
 ### Topside / ski slopes [P; EARLY]
 
-A winding climb rises north toward the mountain; the funicular links Riverside to the top. There are resort buildings, ski landing, alpine-inspired structures and expensive-looking chalets. By the Episode 2 description, a forested dirt track beyond the developed area leads to Amnesty Lodge. An old resort mountain and the lure of winter tourism are crucial to the mood even when the opening hunt happens in summer. [S04]
+A winding climb rises north toward the mountain; the funicular links Riverside to the top. There are resort buildings, ski landing, alpine-inspired structures and expensive-looking chalets. By the Episode 2 description, a forested dirt track beyond the developed area leads to Amnesty Lodge. An old resort mountain and the lure of winter tourism matter to the mood even when the opening hunt happens in summer. [S04]
 
 ### Mountain and trails [P/S; EARLY+LATER]
 
@@ -73,7 +73,7 @@ Mount Kepler, a public ski-trail park, and woodland trails form the elevated rec
 
 ### Forest and ranger station [P; EARLY]
 
-The Monongahela terrain immediately outside town is not an urban park: it contains maintained trails, campgrounds, tree resources and forest-service work. Duck Newton serves as a resource-minded forest ranger, and Griffin's introduction adapts that role to include overnight distress calls. This is an artistic licence in the podcast; a new hunter needn't work for the forest service to get involved. [S17]
+The Monongahela terrain immediately outside town is not an urban park: it contains maintained trails, campgrounds, tree resources and forest-service work. Duck Newton is a resource-minded forest ranger, and Griffin's introduction adapts that role to include overnight distress calls. This is an artistic licence in the podcast; a new hunter needn't work for the forest service to get involved. [S17]
 
 ### Gateway clearing [P; EARLY]
 
@@ -238,7 +238,7 @@ The Kepler Stunt Club was a recreational group around extreme sports. A stricter
 
 ### The Beast — first hunt [P]
 
-The first Abomination is not a single natural black bear. It is a violent amalgam around a black, moving inner creature, threatening animals and people and interacting with corrupted wildlife. **Fire is a crucial weakness**; in the original hunt, a burning trap strips its outer mass and reveals a lizardlike/slime core before the threat is overcome. **No original published Griffin stat block was found in the inspected sources**. Earlier Keeper PDFs giving it 10 harm and 1 armour are **house stats, not canonical recorded numbers**. [S07, S22]
+The first Abomination is not a single natural black bear. It is a violent amalgam around a black, moving inner creature, threatening animals and people and interacting with corrupted wildlife. **Fire is the weakness that matters**; in the original hunt, a burning trap strips its outer mass and reveals a lizardlike/slime core before the threat is overcome. **No original published Griffin stat block was found in the inspected sources**. Earlier Keeper PDFs giving it 10 harm and 1 armour are **house stats, not canonical recorded numbers**. [S07, S22]
 
 **Ways to reveal without lecturing [H]:** an animal's footprint stops without a carcass; two different kinds of fur are embedded in one scratch; black fluid moves against gravity; the creature circles rather than crosses hot ash; someone who saw it close up is frightened of saying 'bear' again. Give hunters enough evidence to act, not just a series of elaborate riddles.
 
@@ -256,7 +256,7 @@ Each entry distinguishes established role from **original Keeper portrayal**, an
 
 **Established:** Pigeon and Pete were mushroom hunting when they encountered the first strange beast. She sheltered at the **Park and Camp RV grounds, Lot 5**, lit a bonfire and was frightened enough to fire a shotgun at Duck when he approached in the recorded play. She knew Duck through Kepler connections. A much later episode has her working with the municipal water/public-works staff, in an orange vest. Her name is spelled **Pigeon**, not **Pidgeon**. The old chapter's invented 'she staggers into the diner with black slime on her sleeve' sequence is **not** the recorded episode. [S17, S08, S24]
 
-**Wants [H]:** get Pete out alive; have an adult take the creature seriously; avoid being blamed for the fire or gunshot; restore a sense of normalcy. **Portrayal [H]:** fast, practical words broken by long silences; she is braver while talking about Pete than about her own fear. **What she knows:** shape, size, sequence at campsite, bonfire response and direction of noises. She **does not** know Sylvain, the official Abomination classification, or a perfect vulnerability test.
+**Wants [H]:** get Pete out alive; have an adult take the creature seriously; avoid being blamed for the fire or gunshot; get back to an ordinary week. **Portrayal [H]:** fast, practical words broken by long silences; she is braver while talking about Pete than about her own fear. **What she knows:** shape, size, sequence at campsite, bonfire response and direction of noises. She **does not** know Sylvain, the official Abomination classification, or a perfect vulnerability test.
 
 **Original dialogue for table use [H]:**
 

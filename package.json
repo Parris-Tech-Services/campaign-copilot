@@ -16,7 +16,9 @@
     "npcs:sync": "node tools/build-motw-npcs.mjs",
     "npcs:check": "node tools/build-motw-npcs.mjs --check",
     "maps:sync": "node tools/build-kepler-maps.mjs",
-    "maps:check": "node tools/build-kepler-maps.mjs --check"
+    "maps:check": "node tools/build-kepler-maps.mjs --check",
+    "slop": "node tools/slop-index.mjs",
+    "slop:check": "node tools/slop-index.mjs --check --max-score 6"
   },
   "dependencies": {
     "cors": "^2.8.5",

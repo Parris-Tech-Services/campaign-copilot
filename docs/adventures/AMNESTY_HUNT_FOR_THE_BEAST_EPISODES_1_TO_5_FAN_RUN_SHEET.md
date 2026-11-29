@@ -178,7 +178,7 @@ Use the **official free references** for full move wording. Core: 2d6 + rating o
 - “The forest map shows a **narrow cave**, an open quarry and a river crossing. Which ground would you rather control?”
 
 ### If they need help
-If they stall, ask what their hunters are hoping to learn, not what the plot needs. Have Pidgeon volunteer another relevant observation; Mama offer a map; an infected animal lead towards the den; the next count-down event happen **in view**. Don't withhold crucial evidence behind a single roll or NPC.
+If they stall, ask what their hunters are hoping to learn, not what the plot needs. Have Pidgeon volunteer another relevant observation; Mama offer a map; an infected animal lead towards the den; the next count-down event happen **in view**. Don't withhold the evidence behind a single roll or NPC.
 
 ## 10. PRINTABLE KEEPER TRACKER
 

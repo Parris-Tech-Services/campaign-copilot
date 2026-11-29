@@ -1377,7 +1377,7 @@
         "That the court and the city are under strain"
       ],
       "limits": "Do not give her finale knowledge and do not make her literally the planet. She cannot decree the Beast away.",
-      "relationships": "Protected by Woodbridge, advised by Janelle, and guarded in every sense by Vincent. She is not a faction to win, but a person with a job.",
+      "relationships": "Protected by Woodbridge, advised by Janelle, and guarded in every sense by Vincent. Nobody gets to win her. She has a job, and it is enormous.",
       "branches": [
         {
           "when": "They ask about the Heart",
@@ -1485,7 +1485,7 @@
         "Take the seat. If we are going to be frightened together, we can at least be precise about it.",
         "The planet does not owe us the thing we want. It can still be persuaded. There is a difference, and it matters."
       ],
-      "caution": "Reveal late and in proportion. She is not a vending machine for magic items.",
+      "caution": "Reveal late and in proportion. Knowledge comes from her by degrees, never on demand.",
       "tags": [
         "sylvain",
         "magic",

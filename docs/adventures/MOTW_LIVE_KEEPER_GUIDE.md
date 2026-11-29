@@ -33,7 +33,7 @@ The dashboard uses the **existing** `clues` and `stages` arrays, plus canonical 
 
 The date is **Friday 24 August 2018**, moon **waxing gibbous ~96–98%**, with a full moon on **Sunday 26 August**. The clock does **not** establish a fixed time for the gate to open. Actual moonlight, including reflected moonlight, activates the stone arch, but the podcast does not give an automatic timetable.
 
-**Crucial principle:** these are *scheduled possibilities*, not a script. If the hunters investigate the forest earlier and change events, tap **Hunters altered the planned incident**. Record the intervention and decide the consequences. The app deliberately does not make Pete vanish just because the in-game clock reaches 5:20 pm. The Mystery Clock now lets you mark every baseline as occurred, altered or prevented, preserving its original reference minute.
+**The principle:** these are *scheduled possibilities*, not a script. If the hunters investigate the forest earlier and change events, tap **Hunters altered the planned incident**. Record the intervention and decide the consequences. The app deliberately does not make Pete vanish just because the in-game clock reaches 5:20 pm. The Mystery Clock now lets you mark every baseline as occurred, altered or prevented, preserving its original reference minute.
 
 ## During play — a practical operating sequence
 
@@ -55,7 +55,7 @@ The **Map** shortcut opens the existing conceptual Kepler/Sylvain maps. They are
 
 ### 4. Handle harm and threats without making the game D&D
 
-The first session's **homebrew Beast** uses the existing guide's **10-harm capacity, 1 armour**, crushing claws **3-harm hand**, rush **2-harm close**, and **fire as the defining weakness**. The NPC dossier additionally suggests an **exposed core with 2-harm capacity and 0 armour**. The core is a secondary phase; don't automatically expose it just because the shell's harm reaches ten. The **infected wildlife minion** has **3-harm capacity and 0 armour** in the homebrew.
+The first session's **homebrew Beast** uses the existing guide's **10-harm capacity, 1 armour**, crushing claws **3-harm hand**, rush **2-harm close**, and **fire as the defining weakness**. The NPC dossier also suggests an **exposed core with 2-harm capacity and 0 armour**. The core is a secondary phase; don't automatically expose it just because the shell's harm reaches ten. The **infected wildlife minion** has **3-harm capacity and 0 armour** in the homebrew.
 
 The dashboard lets you increment or reduce each harm value and manually change shell/core phase. These are **Keeper adaptations**, not established original Griffin McElroy monster statistics. Bystanders do **not** have arbitrary harm tracks. Three hunter harm counters are *quick scene tracking only*; full playbook-specific moves, Luck, XP and improvement belong to Priority 2.
 
@@ -63,11 +63,11 @@ The dashboard lets you increment or reduce each harm value and manually change s
 
 ### 5. Advance the threat when the fiction demands it
 
-The six stages — Day, Shadows, Sunset, Dusk, Nightfall, Midnight — are Keeper preparation for what could happen if the Beast is left unchecked. A missed roll does not automatically move the clock one full stage. The selected stage is shared with **Countdown**.
+The six stages (Day, Shadows, Sunset, Dusk, Nightfall, Midnight) are Keeper preparation for what could happen if the Beast is left unchecked. A missed roll does not automatically move the clock one full stage. The selected stage is shared with **Countdown**.
 
 ### 6. Update NPC presence
 
-The nearby list is based on canonical NPC location notes (22 dossiers) plus **local overrides** you make in play. Move a selected NPC to the current scene when the players meet or relocate them. This does not rewrite their canonical research dossier; it's a session-specific location overlay. Use **All NPCs** to consult motives, knowledge, cautions and original tabletop dialogue.
+The nearby list is based on canonical NPC location notes (22 dossiers) plus **local overrides** you make in play. Move a selected NPC to the current scene when the players meet or relocate them. The canonical research dossier still stands; this only changes where they are for this session. Use **All NPCs** to consult motives, knowledge, cautions and original tabletop dialogue.
 
 ## Persistence, undo and recovery
 
