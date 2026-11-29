@@ -1,0 +1,75 @@
+name: Repair GitHub Pages source and verify live Amnesty page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages-repair-once.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  repair-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect and attempt to switch from branch/Jekyll to Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          echo "Current GitHub Pages build type:"
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source}' || true
+          echo "Attempt switching to the existing Vite GitHub Actions publisher..."
+          if printf '{"build_type":"workflow"}' | gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" --input -; then
+            echo "Pages source update succeeded."
+          else
+            echo "::warning::Pages settings require repository administration permission; the MOTW standalone fallback is already checked into /motw/."
+          fi
+          echo "GitHub Pages setting after attempt:"
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type, source}' || true
+
+      - name: Verify the public static MotW page and its research documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://parris-tech-services.github.io/campaign-copilot"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fLsS --max-time 12 "$base/motw/" -o /tmp/motw.html &&
+               grep -q "Amnesty: Hunt for the Beast" /tmp/motw.html &&
+               curl -fLsS --max-time 12 "$base/motw/docs/hunt.md" -o /tmp/hunt.md &&
+               curl -fLsS --max-time 12 "$base/motw/docs/kepler.md" -o /tmp/kepler.md &&
+               curl -fLsS --max-time 12 "$base/motw/docs/sylvain.md" -o /tmp/sylvain.md &&
+               grep -qi "Kepler" /tmp/kepler.md &&
+               grep -qi "Sylvain" /tmp/sylvain.md; then
+              echo "Verified public /motw/ and all three reference files."
+              break
+            fi
+            if [ "$attempt" -eq 6 ]; then echo "::error::Public MotW page or reference is missing."; exit 1; fi
+            sleep 8
+          done
+          curl -fLsS --max-time 12 "$base/?view=motw" -o /tmp/root.html
+          grep -q "window.location.replace" /tmp/root.html
+          echo "Verified the published permalink redirect is in source HTML."
+
+      - name: Smoke-test the exact link in headless Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
+          if [ -z "$chrome" ]; then
+            echo "::warning::Chrome unavailable; the public content and redirect have been verified by HTTP."
+            exit 0
+          fi
+          timeout 50 "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=7000 --dump-dom "https://parris-tech-services.github.io/campaign-copilot/?view=motw" > /tmp/dom.html 2>/tmp/chrome-stderr.log || {
+            cat /tmp/chrome-stderr.log | tail -30
+            exit 1
+          }
+          grep -q "Amnesty: Hunt for the Beast" /tmp/dom.html || {
+            echo "::error::Expected Amnesty heading missing from rendered DOM."
+            tail -c 2500 /tmp/dom.html
+            exit 1
+          }
+          echo "Verified browser-rendered page for ?view=motw."
