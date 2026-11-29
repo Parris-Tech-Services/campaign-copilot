@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { MonsterOfTheWeekPanel } from './components/MonsterOfTheWeekPanel';
 import { SessionPanel } from './components/SessionPanel';
 import { QuestTracker } from './components/QuestTracker';
 import { NPCBusinessPanel } from './components/NPCBusinessPanel';
@@ -11,6 +13,16 @@ import { CampaignProvider } from './contexts/CampaignContext';
 import { ToastProvider } from './contexts/ToastContext';
 
 function App() {
+  const [workspace, setWorkspace] = useState<'dnd' | 'motw'>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'motw' ? 'motw' : 'dnd'
+  );
+  const navigate = (destination: 'dnd' | 'motw') => {
+    setWorkspace(destination);
+    const url = new URL(window.location.href);
+    if (destination === 'motw') url.searchParams.set('view', 'motw');
+    else url.searchParams.delete('view');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  };
   return (
     <ToastProvider>
       <CampaignProvider>
@@ -23,11 +35,25 @@ function App() {
             {/* Header */}
             <header className="mb-6">
               <h1 className="text-4xl font-bold text-gray-100 mb-2">Campaign Copilot</h1>
-              <p className="text-gray-400">Your D&D 5e session assistant</p>
+              <p className="text-gray-400">Your tabletop campaign companion</p>
+              <nav aria-label="Choose tabletop system" className="mt-4 flex flex-wrap gap-2">
+                <button type="button" aria-pressed={workspace === 'motw'} onClick={() => navigate('motw')}
+                  className={workspace === 'motw' ? 'rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white' : 'rounded-lg border border-gray-600 bg-gray-800 px-4 py-2 text-gray-100 hover:bg-gray-700'}>
+                  Monster of the Week — Amnesty
+                </button>
+                <button type="button" aria-pressed={workspace === 'dnd'} onClick={() => navigate('dnd')}
+                  className={workspace === 'dnd' ? 'rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white' : 'rounded-lg border border-gray-600 bg-gray-800 px-4 py-2 text-gray-100 hover:bg-gray-700'}>
+                  D&amp;D dashboard
+                </button>
+              </nav>
             </header>
 
             {/* Main Layout: Four Panels */}
             <main id="main-content" className="space-y-6">
+              {workspace === 'motw' ? (
+                <MonsterOfTheWeekPanel />
+              ) : (
+                <>
               <section className="mb-5 rounded-xl border border-amber-700 bg-gradient-to-r from-amber-950/60 to-gray-800 p-4 md:p-5" aria-label="Monster of the Week adventure">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -74,6 +100,8 @@ function App() {
               </div>
 
               <RulesReferencePanel />
+                </>
+              )}
             </main>
           </div>
         </div>
