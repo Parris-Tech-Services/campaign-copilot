@@ -31,9 +31,9 @@ const MAX_BYTES = 6 * 1024 * 1024;
 const DEFAULT_MAX_CHARS = 24000;
 const PASSCODE = process.env.READER_PASSCODE || '';   // empty means: loopback-only, no gate
 
-function allowed(req, body) {
+function allowed(req, body, search) {
   if (!PASSCODE) return true;
-  const supplied = req.headers['x-passcode'] || (body && body.passcode) || '';
+  const supplied = req.headers['x-passcode'] || (body && body.passcode) || (search && search.get('passcode')) || '';
   const a = Buffer.from(String(supplied)), b = Buffer.from(PASSCODE);
   return a.length === b.length && timingSafeEqual(a, b);
 }
@@ -146,6 +146,10 @@ async function runJob(job) {
       words: job.words, chunks: chunks.length, bytes, renderedAt: new Date().toISOString(), truncated: job.truncated
     });
     job.file = `fetched/${name}`; job.bytes = bytes;
+    job.seconds = await new Promise((resolve) => {
+      execFile('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', outPath],
+        (err, stdout) => resolve(err ? 0 : Math.round(Number(stdout) || 0)));
+    });
     job.stage = 'done';
     job.status = 'done';
   } catch (err) {
@@ -171,6 +175,7 @@ button[disabled]{opacity:.55}
 #bar{height:4px;background:#3a2c21;border-radius:2px;overflow:hidden;margin-top:8px}
 #fill{height:100%;width:0;background:#c9772b;transition:width .3s}
 audio{width:100%;margin-top:10px}
+a.dl{display:block;margin-top:8px;font-size:.85rem}
 .item{border-top:1px solid #3a2c21;padding-top:10px;margin-top:10px}.item b{display:block;font-size:.9rem}
 .item .m{color:#b9a897;font-size:.78rem;word-break:break-all}
 a{color:#e0a05c}
@@ -189,6 +194,7 @@ Pages that only build their text in JavaScript (most web apps) come back nearly 
   </div>
   <button id="go" type="submit">Read it</button>
   <div id="status"></div><div id="bar"><div id="fill"></div></div>
+  <div id="out"></div>
 </form>
 <section><h2 style="font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8d7663;margin:0 0 8px">Saved in the repo</h2>
 <div id="recent"><span class="sub">loading…</span></div></section>
@@ -238,11 +244,15 @@ $('f').onsubmit = async (e) => {
       $('status').textContent = j.title ? j.title + ' — ' + j.stage : j.stage;
       if (j.total) $('fill').style.width = Math.round(100 * j.done / j.total) + '%';
       if (j.status === 'done') {
+        const src = '/media/' + encodeURIComponent(j.file) + '?passcode=' + encodeURIComponent(pass);
+        const mins = Math.floor(j.seconds / 60), secs = String(Math.round(j.seconds % 60)).padStart(2, '0');
         $('status').textContent = 'saved to ' + j.file + ' (' + Math.round(j.bytes / 1024) + ' KB)';
         $('fill').style.width = '100%';
-        $('recent').insertAdjacentHTML('afterbegin',
-          '<div class="item"><b>' + (j.title || 'page') + '</b><div class="m">just now · ' + j.url + '</div>' +
-          '<audio controls autoplay src="/media/' + encodeURIComponent(j.file) + '?passcode=' + encodeURIComponent(pass) + '"></audio></div>');
+        $('out').innerHTML = '<b>' + (j.title || 'page') + '</b>' +
+          '<div class="m">' + mins + ':' + secs + ' · ' + (j.voiceLabel || j.voice) + '</div>' +
+          '<audio controls autoplay preload="auto" src="' + src + '"></audio>' +
+          '<a class="dl" href="' + src + '" download="' + j.file.split('/').pop() + '">Download the mp3</a>';
+        loadRecent();
         break;
       }
       if (j.status === 'error') { $('status').textContent = 'failed: ' + j.error; break; }
@@ -261,11 +271,11 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(PAGE);
     }
     if (url.pathname === '/api/voices') {
-      if (!allowed(req, null)) return json(res, 401, { error: 'passcode required' });
+      if (!allowed(req, null, url.searchParams)) return json(res, 401, { error: 'passcode required' });
       return json(res, 200, { model: VOICES.model, voices: VOICES.voices, gated: Boolean(PASSCODE) });
     }
     if (url.pathname === '/api/recent') {
-      if (!allowed(req, null)) return json(res, 401, { error: 'passcode required' });
+      if (!allowed(req, null, url.searchParams)) return json(res, 401, { error: 'passcode required' });
       const index = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, 'utf8')) : { renders: [] };
       return json(res, 200, { renders: (index.renders || []).slice(-12).reverse().filter((r) => r.kind === 'url' || r.file.includes('fetched')) });
     }
@@ -293,7 +303,7 @@ const server = createServer(async (req, res) => {
       return json(res, 200, job);
     }
     if (url.pathname.startsWith('/media/')) {
-      if (!allowed(req, null)) { res.writeHead(401); return res.end('passcode required'); }
+      if (!allowed(req, null, url.searchParams)) { res.writeHead(401); return res.end('passcode required'); }
       const rel = decodeURIComponent(url.pathname.slice('/media/'.length));
       const full = resolvePath(AUDIO, rel.replace(/^audio\//, ''));
       if (!full.startsWith(AUDIO + sep) || !existsSync(full)) { res.writeHead(404); return res.end('not found'); }

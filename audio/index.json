@@ -142,6 +142,22 @@
       "sourceSha256": "135e3e7e7340232a",
       "bytes": 193978,
       "renderedAt": "2026-11-29T11:45:32.157Z"
+    },
+    {
+      "kind": "url",
+      "file": "audio/fetched/the-erotic-short-story-collection-by-tales-of-tea-at-inkitt-ella.mp3",
+      "title": "The Erotic Short Story Collection by Tales_of_tea at Inkitt",
+      "source": "https://www.inkitt.com/stories/1199386/chapters/1",
+      "voice": "ella",
+      "voiceLabel": "Ella - Caring Scout",
+      "voiceId": "2a12b36c-7f9b-4c3a-9f7a-72731b15323a",
+      "model": "sonic-3",
+      "speed": "slow",
+      "words": 2625,
+      "chunks": 9,
+      "bytes": 13009019,
+      "renderedAt": "2026-11-29T12:08:42.750Z",
+      "truncated": false
     }
   ]
 }
