@@ -14,6 +14,7 @@ A simple, versatile web app for D&D 5e players to use during live sessions. Help
 ## Monster of the Week — Amnesty Keeper page
 
 **Mystery Clock (Priority 4):** [Open the evolving Friday mystery timeline](https://parris-tech-services.github.io/campaign-copilot/motw/?tab=mystery) · [Moon/gate guide](docs/adventures/MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md). Proposed incidents remain editable and never auto-occur. Phase estimates follow the 2018 historical full moon; actual gate opening requires observed real or reflected moonlight and a Keeper confirmation. Both the clock and incidents share the Live Desk JSON state.
+**Session 01 actual play:** the first session is recorded as continuity rather than podcast canon — [debrief](docs/adventures/AMNESTY_SESSION_01_2026-11-29.md) and [episode 2 Keeper prep](docs/adventures/AMNESTY_SESSION_02_KEEPER_PREP.md). The Mystery Clock ships a **Load Session 01 record** action: it writes the four played beats and marks the Owens briefing altered, and it never resolves the campsite baselines, the gate log, an NPC death or the Visitor's directive by itself.
 
 **Live Keeper dashboard:** [Open the session desk](https://parris-tech-services.github.io/campaign-copilot/motw/?tab=live) · [Operating guide](docs/adventures/MOTW_LIVE_KEEPER_GUIDE.md). The screen shares the existing clue and countdown state, tracks current scenes and harm, and can export/restore a local session JSON file. It is **Keeper-only in content, not access-controlled**: do not share the public site with players.
 

@@ -17,6 +17,29 @@ The **Mystery Clock** screen is connected to the **Live Desk** and offers:
 6. Custom provisional events and a chronological activity history shared with the Live Desk.
 7. Undo, locally saved session progress and JSON backup/restore inherited from Priority 1.
 
+## Session 01 is now recorded actual play
+
+The first session ran on **Sunday 29 November 2026** (in-world opening Friday 24 August 2018). Its [debrief](./AMNESTY_SESSION_01_2026-11-29.md) is **campaign continuity**, not podcast canon, and this clock assumes none of it.
+
+Press **Load Session 01 record into this timeline** on the Mystery Clock to add the four beats the table actually played, mark the midday Owens briefing as **Altered**, and replace the default sheriff briefing with the recorded outcome. The action is idempotent and undoable, and it logs to the Live Desk.
+
+| Recorded beat | Proposed minute | Canon status |
+|---|---|---|
+| Explosives defeat the Beast at the gate | Fri 24 Aug, 8:30 pm | **[PLAY]** The Beast died to explosives, **not** fire in Crooked Bend Cave. |
+| Homeworld directive to eliminate Suzanne | 9:00 pm | **[PLAY]** Unresolved. Josh decides; the Keeper does not. |
+| Warehouse: Suzanne and Crazy Dave found captive | 9:20 pm | **[PLAY]** Pete alive; no NPC death assigned. |
+| Seized nuclear weapon detonates on the outskirts | 9:45 pm | **[PLAY]** Federal authorities were present; the hunters sheltered in the bunker. In-world end time unrecorded. |
+
+**What the load action will not do**
+
+- **It will not invent in-world times.** The four beats carry proposed minutes only, because the debrief records no clock times. Edit any beat whose actual time you know.
+- **It will not resolve the Lot 5 campsite beats** — the Beast encounter, Pete missing, Pigeon's bonfire, the ranger call, the default response. The debrief records no campsite scene, so mark them **Altered** or **Prevented** yourself, or leave them unplayed.
+- **It will not record a gate opening.** The victory happened at the arch, but no opening was established. The gate stays **unverified** until the fiction opens it.
+- **It will not assign any NPC death, decide Kepler's fate, or settle Suzanne's allegiance.**
+
+Everything still unrecorded — hunter names and sheets, bunker occupants, the nanoblade's tags, the gold, the session's end time, the gate's condition — is listed in the [episode 2 Keeper prep](./AMNESTY_SESSION_02_KEEPER_PREP.md), which also carries the **Ep. 2 prep** tab in the site.
+
+
 ## Locked opening — choose consequences, not a script
 
 | Original baseline · Fri 24 Aug | Canon status | When your hunters interfere |

@@ -15,6 +15,33 @@
     {id:'call',at:1070,title:'Rangers receive the disturbance reports',where:'Ranger station',basis:'Podcast response; Keeper-chosen exact minute',hint:'If the original fire never happens, the report may differ or not occur.'},
     {id:'response',at:1090,title:'Default hunter/ranger response at Lot 5',where:'Park and Camp RV / Lot 5',basis:'Podcast Duck scene; optional new-hunter adaptation',hint:'Hunters can arrive earlier, later or not at all.'}
   ];
+  /* Session 01 — recorded actual play (played Sunday 29 November 2026).
+     These beats are NOT part of the fictional baseline and are never seeded
+     automatically: the Keeper presses "Load Session 01 record". The minutes are
+     dashboard proposals; the debrief records no in-world clock times. */
+  var SESSION_1={
+    played:'Sunday 29 November 2026',
+    beats:[
+      {id:'custom-s1-gate',at:1230,title:'Explosives defeat the Beast at the gate',where:'Stone gateway',
+        note:'Actual play. The Beast was destroyed with explosives at the arch, so its fire weakness was never demonstrated in play. Proposed minute.'},
+      {id:'custom-s1-directive',at:1260,title:'Homeworld directive: eliminate Suzanne',where:'Kepler',
+        note:'Actual play. Still unresolved at session end. The Keeper does not settle this; the Visitor player does.'},
+      {id:'custom-s1-warehouse',at:1280,title:'Warehouse: Suzanne and Crazy Dave found captive',where:"Crazy Dave's industrial-estate warehouse",
+        note:'Actual play. The Visitor wore Suzanne’s face, Pete was knocked out, and no NPC death was assigned.'},
+      {id:'custom-s1-detonation',at:1305,title:'Seized nuclear weapon detonates on the outskirts',where:'Van on the outskirts of Kepler',
+        note:'Actual play. Disposal failed with federal authorities present; the hunters sheltered in the bunker. In-world end time unrecorded.'}
+    ],
+    hireNote:'Actual play: the hunters met Owens in a cafeteria/diner rather than his office, and Mama told him he could leave. The debrief records nothing else about the briefing.',
+    briefing:'Session 01 is recorded actual play. Owens hired the three hunters, Mama revealed the Earth/Sylvain connection earlier than planned, and the Beast was destroyed with explosives at the gate. A seized nuclear weapon then detonated on the outskirts with federal authorities present, and the hunters sheltered in the warehouse bunker. No NPC death and no resolution of the Visitor directive is established.',
+    blanks:[
+      'Hunter names, sheets, playbooks, harm and XP',
+      'Who else is in the bunker beyond the three hunters',
+      'Amounts of gold and the nanoblade’s mechanical tags',
+      'The in-world time the session ended',
+      'Whether the Lot 5 campsite incident actually happened',
+      'The condition of the gate after the blast'
+    ]
+  };
   var VALID_STATUS=['planned','occurred','altered','prevented'];
   var VALID_WEATHER=['unknown','clear','partly cloudy','overcast','storm'];
   var VALID_LIGHT=['unknown','direct moonlight','reflected moonlight','blocked'];
@@ -169,6 +196,27 @@
       else m.planned[item.id].note=str(value,1500);
     });
   }
+  function session1Loaded(m){
+    return m.added.some(function(a){return a.id==='custom-s1-detonation';});
+  }
+  function loadSession1(ctx){
+    modify(ctx,'incident','Loaded the recorded Session 01 actual-play beats',function(m,s){
+      SESSION_1.beats.forEach(function(beat){
+        var existing=m.added.find(function(a){return a.id===beat.id;});
+        if(existing){
+          existing.at=beat.at;existing.title=beat.title;existing.where=beat.where;existing.note=beat.note;
+          if(existing.status==='planned')existing.status='occurred';
+        } else {
+          m.added.push({id:beat.id,title:beat.title,at:beat.at,where:beat.where,note:beat.note,status:'occurred'});
+        }
+      });
+      m.added=m.added.slice(-50);
+      m.planned.hire.status='altered';
+      if(!m.planned.hire.note)m.planned.hire.note=SESSION_1.hireNote;
+      if(m.briefing.indexOf('Keeper premise: Owens contacted three investigators online')===0)m.briefing=SESSION_1.briefing;
+      s.planChanged=true;
+    });
+  }
   function compact(parent,ctx) {
     var state=ctx.getState(),m=normalize(state.mystery),phase=moon(state.time);
     var panel=card(parent,'Moon & mystery • quick view');
@@ -281,6 +329,27 @@
         modify(ctx,'incident','Deleted custom event '+item.title,function(x){x.added=x.added.filter(function(a){return a.id!==item.id;});});
       });
     });
+    var s1=card(parent,'Session 01 — recorded actual play (29 Nov 2026)');
+    E(s1,'p','The first session debrief is campaign continuity: not podcast canon, and not a proposed future. Loading it writes the beats you actually played into this timeline. Nothing else is assumed, and nothing is auto-resolved.','muted');
+    var s1facts=E(s1,'ul');
+    ['The Beast is defeated — destroyed with explosives at the gateway clearing. Its fire weakness was never demonstrated in play.',
+      'The seized nuclear weapon detonated on the outskirts of Kepler with federal authorities present. The session ended in the warehouse bunker.',
+      'Suzanne and the genuine Crazy Dave were found captive and alive, and Pete was found alive. The debrief assigns no NPC death.',
+      'The Visitor’s homeworld directive to eliminate Suzanne remains unresolved.',
+      'The condition of the gate is unknown. Do not record an opening unless the fiction established one.'].forEach(function(t){E(s1facts,'li',t,'small');});
+    if(session1Loaded(m))E(s1,'p','Session 01 beats are in this timeline. Their clock times are dashboard proposals — the debrief records no in-world minutes. Edit any beat whose time you actually know.','live-event');
+    else E(s1,'p','Session 01 beats are not in this timeline yet. Nothing is lost by that; this only adds the played beats as dated entries.','small muted');
+    var s1row=E(s1,'div',undefined,'live-actions');
+    if(session1Loaded(m))B(s1row,'Re-apply Session 01 outcomes',function(){loadSession1(ctx);});
+    else B(s1row,'Load Session 01 record into this timeline',function(){
+      if(!window.confirm('Add the four recorded Session 01 beats, mark the Owens briefing as altered, and update the sheriff briefing text?'))return;
+      loadSession1(ctx);
+    },'live-action live-primary');
+    B(s1row,'Open the episode 2 Keeper prep',function(){ctx.goto('session02');});
+    E(s1,'p','Unrecorded — the Keeper must decide, not this tool:','small');
+    var s1blanks=E(s1,'ul');
+    SESSION_1.blanks.forEach(function(t){E(s1blanks,'li',t,'small muted');});
+
     var newPanel=card(parent,'Add a new potential event');
     E(newPanel,'p','Add a hunter-driven consequence or a plausible threat. It stays provisional until you mark its outcome; the clock will not trigger it.','small muted');
     var eventTitle=input(newPanel,'Event title','',function(){});
@@ -317,6 +386,7 @@
   }
   window.MotWMystery = {
     normalize:normalize, moon:moon, events:events, gateHint:gateHint,
-    clock:clock, baselines:BASELINES, maxTime:MAX_TIME, renderCompact:compact, renderFull:full
+    clock:clock, baselines:BASELINES, maxTime:MAX_TIME, session1:SESSION_1,
+    session1Loaded:session1Loaded, renderCompact:compact, renderFull:full
   };
 })();
