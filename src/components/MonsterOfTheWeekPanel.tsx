@@ -24,6 +24,28 @@ const CLUES = [
 ] as const;
 
 type AmnestyNpcBranch = { when: string; then: string };
+type AmnestyNpcMotw = {
+  kind: string;
+  harm: string;
+  armour: string;
+  attacks: string[];
+  powers: string[];
+  weakness: string;
+  guidance: string;
+};
+type AmnestyNpcAction = { name: string; text: string };
+type AmnestyNpcFifth = {
+  role: string;
+  cr: string;
+  ac: number;
+  hp: string;
+  speed: string;
+  abilities: { str: number; dex: number; con: number; int: number; wis: number; cha: number };
+  senses: string;
+  languages: string;
+  traits: string[];
+  actions: AmnestyNpcAction[];
+};
 type AmnestyNpc = {
   id: string;
   name: string;
@@ -46,6 +68,8 @@ type AmnestyNpc = {
   lines: string[];
   caution: string;
   tags: string[];
+  motw: AmnestyNpcMotw;
+  fifth: AmnestyNpcFifth;
 };
 
 const NPCS = npcData.npcs as AmnestyNpc[];
@@ -63,12 +87,21 @@ const SPOILER_BADGE: Record<string, string> = {
   later: 'Episodes 13+',
 };
 
+const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
+const abilityMod = (score: number) => {
+  const mod = Math.floor((score - 10) / 2);
+  return mod >= 0 ? `+${mod}` : String(mod);
+};
+
 const npcSearchText = (person: AmnestyNpc) => [
   person.name, person.role, person.where, person.group, person.stage,
   person.glance, person.wants, person.voice, person.appearance,
   ...person.knows, person.limits, person.relationships,
   ...person.branches.flatMap(branch => [branch.when, branch.then]),
   ...person.lines, person.caution, ...person.tags, person.canonNote,
+  person.motw.kind, person.motw.harm, person.motw.armour, person.motw.weakness,
+  ...person.motw.attacks, ...person.motw.powers, person.fifth.role, person.fifth.cr,
+  ...person.fifth.traits, ...person.fifth.actions.map(action => action.name + ' ' + action.text),
 ].join(' ').toLowerCase();
 
 const PLACES = [
@@ -345,6 +378,7 @@ export function MonsterOfTheWeekPanel({ initialTab = 'overview' }: { initialTab?
               <li><strong className="text-emerald-300">Source badge</strong> — a role marked podcast canon plus Keeper portrayal comes from the recorded campaign; the appearance, voice and spoken lines are written here for your table.</li>
               <li><strong className="text-emerald-300">Spoiler badge</strong> — the first mystery only needs the first-hunt tier. Later tiers are Keeper background until the hunters earn them.</li>
               <li><strong>Knows</strong> is what the hunters can actually get out of the conversation. <strong>Will not give</strong> is the piece they should leave with, not a plot hole.</li>
+              <li><strong>Two stat blocks</strong> — bystanders have no harm track in Monster of the Week, so they get a house-style threat note instead. Threats and allies get Harm capacity, Armour, attacks and a weakness. A collapsed D&amp;D 5e conversion sits under every card for the D&amp;D dashboard.</li>
               <li>Every quoted line is original writing for this app. None of it is transcribed from the podcast.</li>
             </ul>
           </div>
@@ -416,6 +450,76 @@ export function MonsterOfTheWeekPanel({ initialTab = 'overview' }: { initialTab?
                         ))}
                       </ul>
                     </div>
+                    <div className="rounded-lg border border-emerald-800 bg-emerald-950/30 p-3">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Monster of the Week block · Keeper homebrew</p>
+                      <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+                        <div>
+                          <dt className="text-xs text-slate-400">Type</dt>
+                          <dd>{person.motw.kind}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-slate-400">Harm capacity</dt>
+                          <dd>{person.motw.harm}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-slate-400">Armour</dt>
+                          <dd>{person.motw.armour}</dd>
+                        </div>
+                      </dl>
+                      {person.motw.attacks.length > 0 && (
+                        <p className="mt-2 text-sm"><strong className="text-gray-100">Attacks:</strong> {person.motw.attacks.join('; ')}</p>
+                      )}
+                      {person.motw.powers.length > 0 && (
+                        <div className="mt-2 text-sm">
+                          <strong className="text-gray-100">Powers:</strong>
+                          <ul className="mt-1 list-disc space-y-1 pl-5">
+                            {person.motw.powers.map(power => <li key={power}>{power}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                      {person.motw.weakness && (
+                        <p className="mt-2 text-sm"><strong className="text-gray-100">Weakness:</strong> {person.motw.weakness}</p>
+                      )}
+                      <p className="mt-2 text-sm text-slate-300">{person.motw.guidance}</p>
+                      <p className="mt-1 text-xs text-slate-400">Homebrew guidance, not an official Monster of the Week stat block and not podcast canon.</p>
+                    </div>
+
+                    <details className="rounded-lg border border-slate-700 bg-slate-950/70 p-3">
+                      <summary className="cursor-pointer font-semibold text-slate-200">D&amp;D 5e conversion (optional)</summary>
+                      <div className="mt-2 space-y-2 text-slate-300">
+                        <p className="text-xs text-slate-400">{person.fifth.role} · for the D&amp;D dashboard only; this Amnesty page runs Monster of the Week.</p>
+                        <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+                          <div><dt className="text-xs text-slate-400">CR</dt><dd>{person.fifth.cr}</dd></div>
+                          <div><dt className="text-xs text-slate-400">AC</dt><dd>{person.fifth.ac}</dd></div>
+                          <div><dt className="text-xs text-slate-400">HP</dt><dd>{person.fifth.hp}</dd></div>
+                          <div><dt className="text-xs text-slate-400">Speed</dt><dd>{person.fifth.speed}</dd></div>
+                          <div className="col-span-2 sm:col-span-3">
+                            <dt className="text-xs text-slate-400">Abilities</dt>
+                            <dd className="flex flex-wrap gap-x-3">
+                              {ABILITIES.map(ability => (
+                                <span key={ability}>{ability.toUpperCase()} {person.fifth.abilities[ability]} ({abilityMod(person.fifth.abilities[ability])})</span>
+                              ))}
+                            </dd>
+                          </div>
+                          <div className="col-span-2 sm:col-span-3">
+                            <dt className="text-xs text-slate-400">Senses and languages</dt>
+                            <dd>{person.fifth.senses} · {person.fifth.languages}</dd>
+                          </div>
+                        </dl>
+                        {person.fifth.traits.map(trait => (
+                          <p key={trait}><strong className="text-gray-100">Trait:</strong> {trait}</p>
+                        ))}
+                        <div>
+                          <strong className="text-gray-100">Actions</strong>
+                          <ul className="mt-1 space-y-1">
+                            {person.fifth.actions.map(action => (
+                              <li key={action.name}><strong>{action.name}.</strong> {action.text}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+
                     <p className="rounded border-l-4 border-amber-600 bg-amber-950/30 p-3 text-amber-100">
                       <strong>Keeper caution:</strong> {person.caution}
                     </p>

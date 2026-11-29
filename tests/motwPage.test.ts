@@ -28,6 +28,8 @@ function click(window: JSDOM['window'], goal: string, selector = '#tabs') {
 const titles = (window: JSDOM['window']) =>
   [...window.document.querySelectorAll('.npc h3')].map(heading => heading.textContent);
 
+const coreCount = npcData.npcs.filter(npc => npc.tier !== 'wider').length;
+
 describe('standalone Amnesty page', () => {
   it('ships the same dossier data as the app module', () => {
     const inline = /\/\* NPC-DATA-START \*\/([\s\S]*?)\/\* NPC-DATA-END \*\//.exec(page)?.[1] ?? '';
@@ -41,14 +43,34 @@ describe('standalone Amnesty page', () => {
     click(window, 'NPCs');
     const { document } = window;
     const cards = [...document.querySelectorAll('.npc')];
-    expect(cards.length).toBe(13);
-    expect(document.querySelectorAll('.npc summary').length).toBe(cards.length);
+    expect(cards.length).toBe(coreCount);
+    expect(document.querySelectorAll('.npc > details').length).toBe(cards.length);
+    expect(document.querySelector('.npc > details > summary')?.textContent).toBe('Keeper dossier');
     expect(document.querySelector('.npc')?.textContent).toContain('Wants:');
     expect(document.querySelector('.npc')?.textContent).toContain('Voice and manner:');
     expect(document.querySelector('.npc')?.textContent).toContain('Knows:');
     expect(document.querySelector('.npc')?.querySelectorAll('blockquote').length).toBeGreaterThanOrEqual(2);
     expect(document.querySelector('.npc details')?.textContent).toContain('Keeper caution:');
     expect(document.querySelector('.npc')?.textContent).not.toContain('undefined');
+    expect(document.querySelectorAll('.npc details .motw-block').length).toBe(cards.length);
+    expect(document.querySelector('.npc .motw-block')?.textContent).toContain('Harm capacity');
+    expect(document.querySelector('.npc .fifth-block')?.textContent).toContain('D&D 5e conversion');
+    expect(document.querySelector('.npc .fifth-block')?.textContent).toContain('Abilities');
+  });
+
+  it('gives threats numbers and bystanders a no-harm-track note', () => {
+    const window = openKeeperPage();
+    click(window, 'NPCs');
+    const cards = [...window.document.querySelectorAll('.npc')] as HTMLElement[];
+    const cardFor = (name: string) => cards.find(card => card.querySelector('h3')?.textContent === name);
+    const beast = cardFor('The Beast');
+    expect(beast?.textContent).toContain('10-harm');
+    expect(beast?.textContent).toContain('Crushing claws');
+    expect(beast?.textContent).toContain('Weakness:');
+    const pigeon = cardFor('Pigeon Wilson');
+    expect(pigeon?.textContent).toContain('No harm track');
+    expect(pigeon?.textContent).not.toContain('Harm capacity: 4');
+    expect(cardFor('Infected wildlife')?.textContent).toContain('3-harm');
   });
 
   it('filters by search, group and spoiler tier', () => {
@@ -60,6 +82,10 @@ describe('standalone Amnesty page', () => {
     search.value = 'bonfire';
     search.dispatchEvent(new window.Event('input', { bubbles: true }));
     expect(titles(window)).toContain('Pigeon Wilson');
+
+    search.value = '10-harm';
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+    expect(titles(window)).toEqual(['The Beast']);
 
     search.value = '';
     search.dispatchEvent(new window.Event('input', { bubbles: true }));

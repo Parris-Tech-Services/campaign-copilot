@@ -57,6 +57,18 @@ describe('Monster of the Week Keeper workspace', () => {
       expect(dossier.lines.length).toBeGreaterThanOrEqual(2);
       expect(['podcast', 'mixed', 'keeper']).toContain(dossier.canon);
       expect(['hunt', 'early', 'later']).toContain(dossier.spoiler);
+      expect(dossier.motw.kind.length).toBeGreaterThan(3);
+      expect(dossier.motw.harm.length).toBeGreaterThan(3);
+      expect(dossier.motw.armour.length).toBeGreaterThan(0);
+      expect(dossier.motw.guidance.length).toBeGreaterThan(20);
+      expect(Array.isArray(dossier.motw.attacks)).toBe(true);
+      expect(Array.isArray(dossier.motw.powers)).toBe(true);
+      expect(dossier.fifth.ac).toBeGreaterThan(9);
+      expect(dossier.fifth.hp).toMatch(/\d+/);
+      expect(dossier.fifth.cr).toMatch(/\d/);
+      expect(Object.keys(dossier.fifth.abilities).sort()).toEqual(['cha', 'con', 'dex', 'int', 'str', 'wis']);
+      expect(dossier.fifth.traits.length).toBeGreaterThanOrEqual(1);
+      expect(dossier.fifth.actions.length).toBeGreaterThanOrEqual(1);
       for (const branch of dossier.branches) {
         expect(branch.when.length).toBeGreaterThan(5);
         expect(branch.then.length).toBeGreaterThan(10);
@@ -73,5 +85,9 @@ describe('Monster of the Week Keeper workspace', () => {
     expect(page).toContain('Amnesty Lodge');
     expect(page).toContain('Podcast canon + Keeper portrayal');
     expect(page).toContain('Original dialogue for your table, not a podcast transcript.');
+    expect(page).toContain('Harm capacity');
+    expect(page).toContain('Monster of the Week block');
+    expect(page).toContain('D&amp;D 5e conversion');
+    expect(page).toContain('Homebrew guidance, not an official Monster of the Week stat block');
   });
 });

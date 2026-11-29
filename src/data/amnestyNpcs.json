@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Keeper dossiers for the Amnesty table. Every spoken line is original writing for this app, not a transcript. Canon tiers: podcast = established in the recorded campaign; mixed = established role plus Keeper portrayal; keeper = table invention. Spoiler tiers: hunt = safe for the first mystery, early = episodes 6-12, later = episodes 13+.",
+  "note": "Keeper dossiers for the Amnesty table. Every spoken line is original writing for this app, not a transcript. Canon tiers: podcast = established in the recorded campaign; mixed = established role plus Keeper portrayal; keeper = table invention. Spoiler tiers: hunt = safe for the first mystery, early = episodes 6-12, later = episodes 13+. Stat blocks are Keeper homebrew: motw = Monster of the Week format (threats only, bystanders carry no harm track); fifth = an optional D&D 5e conversion for the D&D dashboard. Neither is podcast canon.",
   "groups": [
     "Campground",
     "Lodge",
@@ -66,7 +66,44 @@
         "pete",
         "shotgun",
         "public works"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Lights and keeps a fire; has a shotgun and the nerve to use it on something that comes at her"
+        ],
+        "weakness": "",
+        "guidance": "Bystanders have no harm boxes in Monster of the Week. Any solid injury takes her out of the scene; she is not a countdown of hit points. If a hunter spends a move protecting her, that is the move working."
+      },
+      "fifth": {
+        "role": "Campground witness",
+        "cr": "0 (10 XP)",
+        "ac": 10,
+        "hp": "4 (1d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 10,
+          "con": 10,
+          "int": 9,
+          "wis": 12,
+          "cha": 9
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common",
+        "traits": [
+          "Camper's Nerve. Pigeon has advantage on saving throws against being frightened while defending her own campsite."
+        ],
+        "actions": [
+          {
+            "name": "Shotgun",
+            "text": "Ranged Weapon Attack: +2 to hit, range 30/90 ft., one target. Hit: 2d8 piercing. Two shells left; reloading takes an action."
+          }
+        ]
+      }
     },
     {
       "id": "pete",
@@ -117,7 +154,44 @@
         "basket",
         "voice in the trees",
         "pete"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Knows the ground: calls out what the trees are doing behind him"
+        ],
+        "weakness": "",
+        "guidance": "If the Beast reaches him, the consequence is the harm of the scene, not a hidden hit-point total. Rescue is a hunter choice with a real cost, and his survival is decided by play."
+      },
+      "fifth": {
+        "role": "Missing mushroom hunter",
+        "cr": "0 (10 XP)",
+        "ac": 10,
+        "hp": "3 (1d6)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 11,
+          "con": 10,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "senses": "passive Perception 10",
+        "languages": "Common",
+        "traits": [
+          "Cornered. While hiding, Pete has advantage on Dexterity (Stealth) checks in woodland."
+        ],
+        "actions": [
+          {
+            "name": "Shout",
+            "text": "Pete yells a warning that carries 120 ft. Any creature within range knows where he is."
+          }
+        ]
+      }
     },
     {
       "id": "mama",
@@ -175,7 +249,52 @@
         "briefing",
         "full moon",
         "truck"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "4-harm",
+        "armour": "1 (practical coat and nothing ceremonial)",
+        "attacks": [
+          "Rifle — 2-harm, close/far, loud",
+          "Firm shove — 1-harm, close, forceful"
+        ],
+        "powers": [
+          "Gives the Pine Guard briefing: the cycle, the fire weakness and the safe routes",
+          "Opens the Lodge as a base and a place to heal"
+        ],
+        "weakness": "",
+        "guidance": "She fights when she must and will not take a hunt alone. If she goes down, what is actually wounded is the Lodge's organisation, not just her body."
+      },
+      "fifth": {
+        "role": "Lodgekeeper, Pine Guard leader",
+        "cr": "4 (1,100 XP)",
+        "ac": 14,
+        "hp": "52 (8d8+16)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 14,
+          "dex": 12,
+          "con": 16,
+          "int": 15,
+          "wis": 15,
+          "cha": 12
+        },
+        "senses": "passive Perception 12",
+        "languages": "Common",
+        "traits": [
+          "Pine Guard Briefing. Mama can brief allies on the Abomination cycle, safe routes and the fire weakness in one minute."
+        ],
+        "actions": [
+          {
+            "name": "Rifle",
+            "text": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 2d8 piercing; the shot is loud enough to draw attention."
+          },
+          {
+            "name": "Knife or improvised weapon",
+            "text": "Melee Weapon Attack: +4 to hit, reach 5 ft. Hit: 1d6+2 slashing."
+          }
+        ]
+      }
     },
     {
       "id": "barclay",
@@ -233,7 +352,53 @@
         "refugee",
         "hearth",
         "hot spring"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "5-harm",
+        "armour": "1 (heavy hide)",
+        "attacks": [
+          "Fists — 3-harm, close, forceful",
+          "Whole-body shove — 1-harm, close, forceful"
+        ],
+        "powers": [
+          "Shifts to his Bigfoot form as a scene action",
+          "The kitchen guarantees rest, food and recovered harm"
+        ],
+        "weakness": "",
+        "guidance": "A genuine ally who can absorb a blow a hunter could not. Exposure, not violence, is his real vulnerability — a crowd with cameras costs the Lodge more than claws do."
+      },
+      "fifth": {
+        "role": "Bigfoot cook",
+        "cr": "5 (1,800 XP)",
+        "ac": 14,
+        "hp": "90 (12d8+36)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": 20,
+          "dex": 14,
+          "con": 16,
+          "int": 12,
+          "wis": 14,
+          "cha": 10
+        },
+        "senses": "passive Perception 12",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Keen Smell. Barclay has advantage on Wisdom (Perception) checks that rely on smell.",
+          "Shapechange. As an action, Barclay can appear in his Bigfoot form or in a human-seeming disguise."
+        ],
+        "actions": [
+          {
+            "name": "Slam",
+            "text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 2d8+5 bludgeoning."
+          },
+          {
+            "name": "Grapple",
+            "text": "Barclay attempts to grapple a Large or smaller creature (escape DC 16)."
+          }
+        ]
+      }
     },
     {
       "id": "dani",
@@ -285,7 +450,46 @@
         "welcome",
         "guest wing",
         "warmth"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "3-harm",
+        "armour": "0",
+        "attacks": [
+          "Draining touch — 2-harm, intimate, heals a harm on a successful hit"
+        ],
+        "powers": [
+          "Reads a room: who is frightened, who is lying, who needs to be left alone"
+        ],
+        "weakness": "",
+        "guidance": "She is not a combatant by preference. If she fights, it costs her something the Lodge cannot easily replace: sustaining energy."
+      },
+      "fifth": {
+        "role": "Lodge resident",
+        "cr": "2 (450 XP)",
+        "ac": 12,
+        "hp": "27 (6d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 12,
+          "int": 13,
+          "wis": 13,
+          "cha": 15
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Sylvan Senses. Dani has advantage on Wisdom (Insight) checks to read a person's fear."
+        ],
+        "actions": [
+          {
+            "name": "Draining touch",
+            "text": "Melee Spell Attack: +4 to hit, reach 5 ft., one creature. Hit: 1d6+2 necrotic damage, and Dani regains that many hit points."
+          }
+        ]
+      }
     },
     {
       "id": "jake",
@@ -338,7 +542,47 @@
         "humour",
         "topside",
         "mountain"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "3-harm",
+        "armour": "0 (a helmet, most nights)",
+        "attacks": [
+          "Board or trail tool — 1-harm, close"
+        ],
+        "powers": [
+          "Takes the hunters by a real shortcut, or a real lie of a shortcut",
+          "Drives, carries and covers for them with civilians"
+        ],
+        "weakness": "",
+        "guidance": "Useful, not a fighter. His job is getting people home safely; putting him on a line against the Beast is the hunters choosing to lose him."
+      },
+      "fifth": {
+        "role": "Snowboarder, Lodge associate",
+        "cr": "1 (200 XP)",
+        "ac": 13,
+        "hp": "16 (3d8+3)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": 13,
+          "dex": 15,
+          "con": 12,
+          "int": 10,
+          "wis": 11,
+          "cha": 14
+        },
+        "senses": "passive Perception 10",
+        "languages": "Common",
+        "traits": [
+          "Mountain Guide. Jake has advantage on Wisdom (Survival) checks to find a route in the Kepler woods."
+        ],
+        "actions": [
+          {
+            "name": "Board or tool",
+            "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1d6+2 bludgeoning."
+          }
+        ]
+      }
     },
     {
       "id": "vincent",
@@ -396,7 +640,50 @@
         "goat",
         "wool",
         "pavilion"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "3-harm",
+        "armour": "1 (court guard armour)",
+        "attacks": [
+          "Spear — 2-harm, close, forceful"
+        ],
+        "powers": [
+          "Calls pavilion guards; arranges an escort, an audience or a safe crossing"
+        ],
+        "weakness": "",
+        "guidance": "He will restrain before he kills, and he will call for backup rather than duel. Blame, not damage, is what he is defending against."
+      },
+      "fifth": {
+        "role": "Sylvain's Minister of Defense",
+        "cr": "3 (700 XP)",
+        "ac": 15,
+        "hp": "39 (6d8+12)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 14,
+          "dex": 12,
+          "con": 14,
+          "int": 13,
+          "wis": 14,
+          "cha": 12
+        },
+        "senses": "passive Perception 14",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Truce-Keeper. Vincent can call 1d4 pavilion guards, arriving in 1d4 rounds."
+        ],
+        "actions": [
+          {
+            "name": "Spear",
+            "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., or ranged 20/60 ft. Hit: 1d8+2 piercing."
+          },
+          {
+            "name": "Restrain",
+            "text": "Vincent attempts to grapple a creature (escape DC 12), preferring nonlethal restraint."
+          }
+        ]
+      }
     },
     {
       "id": "beast",
@@ -454,7 +741,152 @@
         "wildlife",
         "cave",
         "crooked bend"
-      ]
+      ],
+      "motw": {
+        "kind": "Monster",
+        "harm": "10-harm",
+        "armour": "1 (patchwork hide; fire ignores the armour)",
+        "attacks": [
+          "Crushing claws — 3-harm, hand",
+          "Rush — 2-harm, close, forceful"
+        ],
+        "powers": [
+          "Grows as it absorbs wildlife",
+          "Avoids flame until the target matters more",
+          "Exposed core: 2-harm capacity and 0 armour once the shell is burnt away"
+        ],
+        "weakness": "Fire. Burn the shell back and what is left is a small dark core.",
+        "guidance": "These numbers are the hunt sheet's homebrew suggestion, not Griffin's sheet. Ordinary injuries break its momentum; only fire exposes the core. Once exposed, any narratively credible finish works — do not demand a cave, a ring of fuel or a specific spell."
+      },
+      "fifth": {
+        "role": "The Abomination",
+        "cr": "7 (2,900 XP)",
+        "ac": 15,
+        "hp": "136 (16d10+48)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": 20,
+          "dex": 12,
+          "con": 16,
+          "int": 5,
+          "wis": 12,
+          "cha": 8
+        },
+        "senses": "darkvision 60 ft., passive Perception 13",
+        "languages": "—",
+        "traits": [
+          "Amalgam. When the Beast absorbs a living animal, it gains 1d10 temporary hit points and one extra limb (maximum four).",
+          "Fire Exposure. If the Beast takes 15 or more fire damage in a single round, its outer shell burns away: its Core form has AC 12, 30 hit points and no armour trait."
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "text": "The Beast makes two claw attacks."
+          },
+          {
+            "name": "Crushing claws",
+            "text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 2d8+5 piercing."
+          },
+          {
+            "name": "Absorb",
+            "text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one Small or Tiny beast. Hit: the beast is absorbed and the Beast uses its Amalgam trait."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wildlife",
+      "name": "Infected wildlife",
+      "role": "Minion drawn to the Beast",
+      "where": "Forest trails, logging roads, the gate approach",
+      "group": "Threat",
+      "tier": "core",
+      "spoiler": "hunt",
+      "canon": "mixed",
+      "stage": "Hunt / Keeper only",
+      "canonNote": "The recorded hunt shows the Beast drawing ordinary animals to it, and later wildlife behaving wrongly near the gate. The minion category and its numbers come from the hunt sheet's homebrew quick reference. [S22, S05]",
+      "glance": "The Beast's appetite wearing an animal that used to belong to the woods.",
+      "appearance": "A bobcat, a raccoon, somebody's dog — ordinary until it stops reacting to you. Eyes that flash the same unnatural red as the thing at Lot 5, and a body that keeps walking toward something you cannot see. Keeper portrayal.",
+      "wants": "Nothing of its own. It is drawn to the Beast and wants to be part of it.",
+      "voice": "No dialogue. It is a body moving the wrong way.",
+      "knows": [
+        "Where the Beast is, by instinct",
+        "That the hunters are warm, loud and therefore interesting"
+      ],
+      "limits": "There is no person to reason with and no diary to find. The only real questions are who is nearby and what fire is available.",
+      "relationships": "It is the Beast's growth. Every animal absorbed makes the creature larger, so a rescue here buys time and witnesses, not victory.",
+      "branches": [
+        {
+          "when": "They kill or drive one off",
+          "then": "The Beast loses an easy meal; a pet owner gets a terrible story and the hunters get a witness."
+        },
+        {
+          "when": "They follow it",
+          "then": "It leads to a feeding site, a carcass or the creature itself — the best trail they will get."
+        },
+        {
+          "when": "They try to cure it",
+          "then": "Let them try something fictional. A slime sample is real evidence; a cure is not something this campaign promises."
+        },
+        {
+          "when": "They ignore it",
+          "then": "It reaches the Beast, and the next countdown stage should show that increase in the creature's size."
+        }
+      ],
+      "lines": [
+        "The bobcat does not run from you. That is the wrongest thing it has done all night.",
+        "It walks past a hare it should have eaten. Something else is more interesting to it.",
+        "You could shoot it. You could also watch where it goes."
+      ],
+      "caution": "Use two or three at once as pressure and texture, never as a puzzle to solve. The Beast is the monster.",
+      "tags": [
+        "threat",
+        "minion",
+        "infected",
+        "bobcat",
+        "red eyes",
+        "forest",
+        "slime"
+      ],
+      "motw": {
+        "kind": "Minion",
+        "harm": "3-harm",
+        "armour": "0",
+        "attacks": [
+          "Bite or claw — 1-harm, hand"
+        ],
+        "powers": [
+          "Drawn toward the Beast; each one absorbed makes it larger"
+        ],
+        "weakness": "Fire, and anything that breaks whatever links it to the Beast",
+        "guidance": "The hunt sheet's homebrew minion: three harm, no armour, one harm per hit. They are pressure and evidence, not a boss."
+      },
+      "fifth": {
+        "role": "Corrupted animal",
+        "cr": "1/4 (50 XP)",
+        "ac": 12,
+        "hp": "11 (3d6)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 10,
+          "int": 3,
+          "wis": 12,
+          "cha": 5
+        },
+        "senses": "darkvision 60 ft., passive Perception 11",
+        "languages": "—",
+        "traits": [
+          "Drawn to the Beast. The animal moves toward the Beast each round unless restrained; if the Beast dies, it flees or collapses."
+        ],
+        "actions": [
+          {
+            "name": "Bite",
+            "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1d6+2 piercing."
+          }
+        ]
+      }
     },
     {
       "id": "duck",
@@ -507,7 +939,53 @@
         "cameo",
         "beacon",
         "park and camp"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "4-harm",
+        "armour": "1 (ranger gear, not armour)",
+        "attacks": [
+          "Service rifle — 2-harm, far, loud",
+          "Practical swing — 1-harm, close"
+        ],
+        "powers": [
+          "Ranger station access, closures, radios and evacuation",
+          "Reads terrain and wildlife better than anyone present"
+        ],
+        "weakness": "",
+        "guidance": "Cameo only. He hands over information and logistics; if he starts resolving the hunt, the three hunters become an audience."
+      },
+      "fifth": {
+        "role": "Forest ranger",
+        "cr": "3 (700 XP)",
+        "ac": 14,
+        "hp": "45 (7d8+14)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 15,
+          "dex": 13,
+          "con": 14,
+          "int": 11,
+          "wis": 13,
+          "cha": 10
+        },
+        "senses": "passive Perception 13",
+        "languages": "Common",
+        "traits": [
+          "Ranger's Map. Duck can guide a group through the Kepler woods without a Survival check once per day.",
+          "Chosen (latent). Duck carries a destiny he does not want; it does not make him the answer to this hunt."
+        ],
+        "actions": [
+          {
+            "name": "Service rifle",
+            "text": "Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 2d8 piercing."
+          },
+          {
+            "name": "Improvised swing",
+            "text": "Melee Weapon Attack: +4 to hit, reach 5 ft. Hit: 1d6+2 bludgeoning."
+          }
+        ]
+      }
     },
     {
       "id": "ned",
@@ -560,7 +1038,44 @@
         "publicity",
         "ned",
         "kirby"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Props, a vehicle, a room and a press release nobody asked for"
+        ],
+        "weakness": "",
+        "guidance": "If a crowd or the Beast turns on him, the scene is what hurts, not a number. His damage is reputational, and it spreads."
+      },
+      "fifth": {
+        "role": "Museum showman",
+        "cr": "1 (200 XP)",
+        "ac": 11,
+        "hp": "16 (3d8+3)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 11,
+          "int": 13,
+          "wis": 10,
+          "cha": 15
+        },
+        "senses": "passive Perception 10",
+        "languages": "Common",
+        "traits": [
+          "Patter. Ned has advantage on Charisma (Deception and Persuasion) checks made to sell a story."
+        ],
+        "actions": [
+          {
+            "name": "Improbable prop",
+            "text": "Melee Weapon Attack: +3 to hit, reach 5 ft. Hit: 1d6 bludgeoning. Roll a d6; on a 1 the prop breaks."
+          }
+        ]
+      }
     },
     {
       "id": "aubrey",
@@ -613,7 +1128,52 @@
         "rabbit",
         "stage",
         "lodge later"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "4-harm",
+        "armour": "0",
+        "attacks": [
+          "Fire, on purpose — 2-harm, close, area, loud, ignites anything flammable"
+        ],
+        "powers": [
+          "Ignition of something that already burns",
+          "A controlled display that buys movement or a crowd"
+        ],
+        "weakness": "",
+        "guidance": "One person with one trick. She can light the fire that exposes the core, but the hunters still have to survive the thing on the other side of it."
+      },
+      "fifth": {
+        "role": "Stage magician, Spell-Slinger",
+        "cr": "4 (1,100 XP)",
+        "ac": 13,
+        "hp": "45 (10d6+10)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 12,
+          "int": 11,
+          "wis": 13,
+          "cha": 17
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common",
+        "traits": [
+          "Ignition. Aubrey can set an unattended flammable object alight at will (no action).",
+          "Spellcasting. Charisma is her spellcasting ability (spell save DC 13, +5 to hit)."
+        ],
+        "actions": [
+          {
+            "name": "Fire bolt",
+            "text": "Ranged Spell Attack: +5 to hit, range 120 ft. Hit: 2d10 fire damage."
+          },
+          {
+            "name": "Burning hands (2/day)",
+            "text": "Each creature in a 15-ft. cone makes a DC 13 Dexterity save, taking 3d6 fire damage on a failure."
+          }
+        ]
+      }
     },
     {
       "id": "kirby",
@@ -665,7 +1225,44 @@
         "rumour",
         "cryptid",
         "ned"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "A camera, a notepad and three more leads than he should have"
+        ],
+        "weakness": "",
+        "guidance": "His danger is publication, not violence. What he prints can move a crowd, and a moving crowd is a Keeper move."
+      },
+      "fifth": {
+        "role": "Cryptid journalist",
+        "cr": "0 (10 XP)",
+        "ac": 10,
+        "hp": "4 (1d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 11,
+          "con": 10,
+          "int": 12,
+          "wis": 13,
+          "cha": 10
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common",
+        "traits": [
+          "Scoop. Kirby has advantage on Intelligence (Investigation) checks about local sightings."
+        ],
+        "actions": [
+          {
+            "name": "Camera flash",
+            "text": "One creature within 10 ft. makes a DC 10 Constitution save or is blinded until the end of its next turn."
+          }
+        ]
+      }
     },
     {
       "id": "moira",
@@ -718,7 +1315,47 @@
         "mirror",
         "wool",
         "ghost"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "3-harm",
+        "armour": "0 (spectral)",
+        "attacks": [
+          "Spectral chill — 1-harm, close"
+        ],
+        "powers": [
+          "Walks through walls and closed doors",
+          "Explains the mirror trick, the wool and the gate"
+        ],
+        "weakness": "",
+        "guidance": "Her restriction is the cost: she cannot cross, so she can point at the door and never walk through it. Never let her become a tutorial hologram."
+      },
+      "fifth": {
+        "role": "Spectral exile",
+        "cr": "2 (450 XP)",
+        "ac": 12,
+        "hp": "26 (4d8+8)",
+        "speed": "30 ft., fly 30 ft. (hover)",
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 14,
+          "int": 12,
+          "wis": 13,
+          "cha": 14
+        },
+        "senses": "darkvision 60 ft., passive Perception 11",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Incorporeal Movement. Moira can move through creatures and objects as difficult terrain."
+        ],
+        "actions": [
+          {
+            "name": "Chill touch",
+            "text": "Melee Spell Attack: +4 to hit, reach 5 ft. Hit: 1d8+2 necrotic damage; the target cannot regain hit points until the start of Moira's next turn."
+          }
+        ]
+      }
     },
     {
       "id": "interpreter",
@@ -768,7 +1405,44 @@
         "leader",
         "heart",
         "later campaign"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Hears the living planet's will, imperfectly and at cost"
+        ],
+        "weakness": "",
+        "guidance": "Violence in this hall is a diplomatic catastrophe, not a fight. If a hunter threatens her, every door in Sylvain closes, whether or not anyone bleeds."
+      },
+      "fifth": {
+        "role": "Sylvain's young leader",
+        "cr": "1 (200 XP)",
+        "ac": 10,
+        "hp": "13 (3d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 8,
+          "dex": 10,
+          "con": 12,
+          "int": 14,
+          "wis": 16,
+          "cha": 14
+        },
+        "senses": "passive Perception 13",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "The Will of Sylvain. Once per day the Interpreter can ask the planet one question; the answer is truthful but never complete."
+        ],
+        "actions": [
+          {
+            "name": "Command the court",
+            "text": "The Interpreter can end an audience or summon the guard with a word."
+          }
+        ]
+      }
     },
     {
       "id": "janelle",
@@ -819,7 +1493,47 @@
         "arcanist",
         "heart",
         "court"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "3-harm",
+        "armour": "0",
+        "attacks": [
+          "Arcane request — 2-harm, close, ignore-armour"
+        ],
+        "powers": [
+          "Precision over power: teaches magic as a request, not a fuel reserve",
+          "Reads a magical effect and names what it is doing"
+        ],
+        "weakness": "",
+        "guidance": "She will not fight a hunt, and she will not promise a miracle. If she spends power, the cost is the Heart's dwindling supply and she says so."
+      },
+      "fifth": {
+        "role": "Minister of the Arcane",
+        "cr": "3 (700 XP)",
+        "ac": 11,
+        "hp": "33 (6d8+6)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 8,
+          "dex": 11,
+          "con": 12,
+          "int": 17,
+          "wis": 14,
+          "cha": 13
+        },
+        "senses": "passive Perception 12",
+        "languages": "Common, Sylvan, two others",
+        "traits": [
+          "Arcane Researcher. Janelle has advantage on Intelligence (Arcana) checks, and she can identify a spell's purpose from its effect."
+        ],
+        "actions": [
+          {
+            "name": "Arcane request",
+            "text": "Ranged Spell Attack: +5 to hit, range 60 ft. Hit: 2d8 force damage that ignores armour."
+          }
+        ]
+      }
     },
     {
       "id": "woodbridge",
@@ -870,7 +1584,47 @@
         "court",
         "heart",
         "spectral"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "4-harm",
+        "armour": "0 (spectral)",
+        "attacks": [
+          "Cold grip — 2-harm, close"
+        ],
+        "powers": [
+          "Ration policy, queues and court procedure",
+          "Makes an exception the city can actually live with"
+        ],
+        "weakness": "",
+        "guidance": "He is an obstacle of principle, not a villain. Coercing him works once and costs the hunters every door after that."
+      },
+      "fifth": {
+        "role": "Minister of Preservation",
+        "cr": "4 (1,100 XP)",
+        "ac": 13,
+        "hp": "45 (7d8+14)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 16,
+          "dex": 8,
+          "con": 14,
+          "int": 13,
+          "wis": 15,
+          "cha": 12
+        },
+        "senses": "darkvision 60 ft., passive Perception 12",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Keeper of the Rolls. Woodbridge decides who receives a ration, and the roll is not negotiable by force."
+        ],
+        "actions": [
+          {
+            "name": "Cold grip",
+            "text": "Melee Spell Attack: +5 to hit, reach 5 ft. Hit: 2d6 cold damage, and the target's speed is halved until the end of its next turn."
+          }
+        ]
+      }
     },
     {
       "id": "heathcliff",
@@ -922,7 +1676,52 @@
         "cat",
         "cavern",
         "loot"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "7-harm",
+        "armour": "2",
+        "attacks": [
+          "Claws — 3-harm, close, messy",
+          "Tail sweep — 1-harm, close, area"
+        ],
+        "powers": [
+          "Imbues ordinary objects with Sylvain's energy in trade",
+          "Knows the catacombs and the old roads beneath the city"
+        ],
+        "weakness": "",
+        "guidance": "He is not the hunt's problem and should not become its solution. His trades buy advantage, never victory."
+      },
+      "fifth": {
+        "role": "The Enchanter",
+        "cr": "6 (2,300 XP)",
+        "ac": 16,
+        "hp": "105 (14d10+28)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": 19,
+          "dex": 12,
+          "con": 14,
+          "int": 13,
+          "wis": 15,
+          "cha": 15
+        },
+        "senses": "darkvision 120 ft., passive Perception 12",
+        "languages": "Common, Sylvan, telepathy 60 ft.",
+        "traits": [
+          "Merchant's Eye. Heathcliff instantly knows what an object is worth to him, and he will trade for significance, not coin."
+        ],
+        "actions": [
+          {
+            "name": "Claws",
+            "text": "Melee Weapon Attack: +7 to hit, reach 10 ft. Hit: 2d8+4 slashing."
+          },
+          {
+            "name": "Tail sweep",
+            "text": "Each creature within 10 ft. makes a DC 15 Dexterity save or takes 1d8+4 bludgeoning damage and is knocked prone."
+          }
+        ]
+      }
     },
     {
       "id": "indrid",
@@ -969,7 +1768,44 @@
         "seer",
         "later campaign",
         "cryptid"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Prophecy, which is inconsistent enough to be nearly useless and often correct"
+        ],
+        "weakness": "",
+        "guidance": "Never place him in a fight. If the hunters reach him, they get one precise, unsettling sentence and a reason to leave."
+      },
+      "fifth": {
+        "role": "Seer living on Earth",
+        "cr": "4 (1,100 XP)",
+        "ac": 12,
+        "hp": "39 (7d8+7)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 8,
+          "dex": 13,
+          "con": 12,
+          "int": 16,
+          "wis": 15,
+          "cha": 16
+        },
+        "senses": "passive Perception 12",
+        "languages": "Common, Sylvan, two others",
+        "traits": [
+          "Inconsistent Prophecy. Once per day Indrid can describe one true detail about a future danger, chosen by the GM."
+        ],
+        "actions": [
+          {
+            "name": "Suggestion (1/day)",
+            "text": "As the suggestion spell (DC 15 Wisdom save)."
+          }
+        ]
+      }
     },
     {
       "id": "thacker",
@@ -1015,7 +1851,44 @@
         "quell",
         "missing",
         "later campaign"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Notebooks: accurate field notes about categories and routes, and a record of what was sealed"
+        ],
+        "weakness": "",
+        "guidance": "He is present as an absence. Do not stage his return during the first hunt; his notes are evidence, not an oracle."
+      },
+      "fifth": {
+        "role": "Missing explorer",
+        "cr": "2 (450 XP)",
+        "ac": 12,
+        "hp": "26 (4d8+8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 11,
+          "dex": 12,
+          "con": 14,
+          "int": 13,
+          "wis": 12,
+          "cha": 10
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common, Sylvan",
+        "traits": [
+          "Field Notes. A reader of Thacker's notebooks has advantage on Intelligence (Investigation) checks to classify a creature."
+        ],
+        "actions": [
+          {
+            "name": "Knife",
+            "text": "Melee Weapon Attack: +3 to hit, reach 5 ft. Hit: 1d6+1 slashing."
+          }
+        ]
+      }
     },
     {
       "id": "owens",
@@ -1062,7 +1935,51 @@
         "roads",
         "later campaign",
         "owens"
-      ]
+      ],
+      "motw": {
+        "kind": "Ally",
+        "harm": "4-harm",
+        "armour": "1 (duty vest)",
+        "attacks": [
+          "Sidearm — 2-harm, close, loud"
+        ],
+        "powers": [
+          "Closes roads and evacuation routes",
+          "Brings deputies, paperwork and a crowd of witnesses"
+        ],
+        "weakness": "",
+        "guidance": "Use him for consequences, not obstacles. A road closure helps the hunters and also fills the forest with people who can be hurt."
+      },
+      "fifth": {
+        "role": "Sheriff of Kepler",
+        "cr": "1 (200 XP)",
+        "ac": 13,
+        "hp": "26 (4d8+8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 12,
+          "dex": 12,
+          "con": 14,
+          "int": 10,
+          "wis": 12,
+          "cha": 13
+        },
+        "senses": "passive Perception 11",
+        "languages": "Common",
+        "traits": [
+          "Procedure. Owens can coordinate up to four deputies as a unit and close a road in minutes."
+        ],
+        "actions": [
+          {
+            "name": "Sidearm",
+            "text": "Ranged Weapon Attack: +3 to hit, range 50/150 ft., one target. Hit: 1d6+1 piercing."
+          },
+          {
+            "name": "Radio",
+            "text": "Owens calls in 1d4 deputies, arriving in 1d10 minutes."
+          }
+        ]
+      }
     },
     {
       "id": "leo",
@@ -1108,7 +2025,44 @@
         "supplies",
         "gear",
         "later campaign"
-      ]
+      ],
+      "motw": {
+        "kind": "Bystander",
+        "harm": "No harm track",
+        "armour": "0",
+        "attacks": [],
+        "powers": [
+          "Stock, gear and forty years of knowing who bought what"
+        ],
+        "weakness": "",
+        "guidance": "The shop is not a shield. If danger comes here, the loss is the town's ordinary life, which is exactly what the Beast threatens."
+      },
+      "fifth": {
+        "role": "General store owner",
+        "cr": "0 (10 XP)",
+        "ac": 10,
+        "hp": "4 (1d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": 10,
+          "dex": 10,
+          "con": 10,
+          "int": 12,
+          "wis": 14,
+          "cha": 12
+        },
+        "senses": "passive Perception 12",
+        "languages": "Common",
+        "traits": [
+          "Shop Lore. Leo knows who buys what in Kepler and which trails people actually use."
+        ],
+        "actions": [
+          {
+            "name": "Inventory",
+            "text": "Leo produces one mundane item worth 5 gp or less; the GM decides whether it is in stock."
+          }
+        ]
+      }
     }
   ]
 }

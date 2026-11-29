@@ -28,6 +28,11 @@ npm run npcs:check   # fail if the committed copies are stale (CI runs this)
 Every dossier keeps podcast-established material separate from Keeper portrayal, carries
 a spoiler tier, and stores original sample dialogue — never transcribed podcast lines.
 
+Each dossier also carries two stat layers, both flagged as Keeper preparation rather than
+podcast canon: a Monster of the Week note (bystanders have no harm track; threats and allies
+get Harm capacity, Armour, attacks and a weakness) and a collapsed D&D 5e conversion for the
+D&D dashboard.
+
 ## Tech Stack
 
 - **React 19** + **TypeScript**
