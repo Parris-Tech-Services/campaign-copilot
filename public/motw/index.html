@@ -409,7 +409,10 @@ btn(links,"Open full "+(kepler?"Kepler":"Sylvain")+" guide",function(){active=wo
 return figure;
 }
 function mapGallery(root,compact){
-if(!compact){atlasPage(root);return;}
+if(!compact){
+ var atlasHost=add(root,"div");
+ atlasPage(atlasHost);
+}
 var heading=add(root,"section",undefined,"card");
 add(heading,"h2","Maps and spatial relationships");
 add(heading,"p","These are the original conceptual diagrams from the two Keeper gazetteers, redrawn for viewing on phones. They are not official town maps or measured travel routes.");
