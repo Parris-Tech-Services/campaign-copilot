@@ -127,7 +127,7 @@ Time around the arch moved backward, or sideways, for the town only.
 
 Avoid E as a solution to anything. Use it only as a *symptom* that misleads everyone for a session or two.
 
-**If you are also using the [Kepler Paradox writers-room options](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md),** read section 15 before you commit. The combination recommended there puts the refuge in the mechanism, the bill at the Lodge, and the suspicion on Suzanne's people.
+**If you are also using the other episode-2 material in this repository** — [The Kepler Paradox](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) and [The Kepler Incident — Aftermath](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md) — read section 14 before you commit. It names the two incompatibilities between the three frameworks, and the combination I would actually run: Aftermath for the arc truth, the Paradox Borrower as the local monster, the Lodge water for the price, and the working method in this document.
 
 ---
 
@@ -285,21 +285,31 @@ Straight from the debrief's own follow-up list — these are unanswered, and the
 
 ---
 
-## 14. Reconciling with the Kepler Paradox options
+## 14. Reconciling with the other two Kepler proposals
 
-A separate research pass committed to this repository — [The Kepler Paradox](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) — proposes three survival mechanisms and recommends **"The Town Between Seconds"**: a dormant refuge linked to the arch that shifted most of Kepler briefly out of place, leaving residents stranded in a liminal corridor, with a Borrower that copies missing voices.
+The repository now holds **three separate episode-2 frameworks**, all written as Keeper proposals and none of them canon. That is not a problem as long as you pick one spine before you run anything.
 
-That is compatible with this document, and on one point it is the better mechanism: it produces the **missing people, the disagreeing clocks and an episode-2 monster**, where moving the blast alone produces only a crater and a puzzle. Combine them.
+| Document | Its answer to "why is Kepler standing?" | What it gives you | What it costs you |
+|---|---|---|---|
+| **This document** | Sections 4 A/B/C: the arch took the blast, someone across the gate paid for it, Suzanne's people knew | The blanks, evidence tracks, guardrails, two openings, the Lodge-water price, federal pressure | No monster of its own, and no stranded survivors |
+| [The Kepler Paradox](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) | Three options; recommends "The Town Between Seconds" — a refuge shifted most of the town aside | Missing residents, disagreeing clocks, a ready episode-2 monster (the Borrower), a liminal corridor | Three options and no single answer; its B and C contradict its A |
+| [The Kepler Incident — Aftermath](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md) | Containment, displacement and a deliberate Observer as three facets of one cause: the programme still needs the pairing | The strongest canon anchor (Reconciliation and Locus Prime come from the finale material), three named mysteries with stats and countdowns, a full agency response | A very large frame for a small-town campaign, and it states plainly that the blast does not travel into Sylvain |
 
-| Layer | Source | What it gives you |
-|---|---|---|
-| The mechanism | Kepler Paradox, option A — the refuge | Missing residents, clocks that disagree, the Borrower |
-| The fuel bill | This document, section 6 — the Lodge water | Why the town survived, and who is quietly paying for it |
-| The suspicion | This document, section 4 C | Why Suzanne's people knew, and what the directive is really about |
+### The combination I would actually run
 
-**Do not stack explanations.** Do not adopt Paradox B (a guardian's memory-realm) and Paradox C (an asylum pact) as simultaneously true. Either can survive as belief, rumour, local folklore or later material; only one mechanism should be true, or the campaign's central question stops having an answer.
+1. **Arc truth — the Aftermath document.** Kepler was preserved because the pairing still has value to the programme that built it. Of the three, this is the only one that grows out of the campaign's own endgame material instead of inventing beside it.
+2. **Local monster — the Paradox document's Borrower.** Or Aftermath's Interval. Not both in one session; two time-eating entities will read as filler.
+3. **The price — section 6 of this document.** Whatever preserved the town was paid for through the gate, and the Lodge is where the bill arrives. This is the line that turns "the town was saved" into "the town was rescued at somebody's expense", which is the whole point.
+4. **The method — sections 2, 9, 11, 12 and 13 here.** The blanks, the evidence tracks, the guardrails, the checklist and the questions to ask at the table. That work is independent of which mechanism you choose.
 
-**One honest incompatibility.** Section 4 A of this document says the blast was *moved through the arch*. The Paradox document says the *town was moved aside*. Choose one — they are different physics and stacking them will make the eventual explanation sound like special pleading. If you keep the refuge, restate the cost as energy **spent through the gate** rather than a blast **redirected through it**. The Lodge still pays, and section 6 works unchanged.
+The bunker opening (section 5) still comes first; the Aftermath document's fourteen-day jump works best *after* the hunters get out of the shelter and discover what the town now is.
+
+### Two incompatibilities to settle before you play
+
+1. **Did the blast travel into Sylvain?** Section 4 A of this document says it did. The Aftermath document says it did not, and that the preservation came from network containment instead. Choose. If you take Aftermath, drop 4 A and restate section 6 as energy **drawn** through the gate rather than a blast **moved** through it: the Lodge still pays, and nothing else in this document changes.
+2. **How many causes are there?** Aftermath presents three facets of one cause and is internally consistent. Paradox explicitly forbids combining its A, B and C. This document's section 4 forbids stacking too. So: take Aftermath's three facets *or* one Paradox option, and never a mixture of the two frameworks.
+
+**Do not stack explanations across documents.** Two different "why is the town standing" answers in one campaign is not depth, it is special pleading, and the players will notice before you do.
 
 ---
 
@@ -312,5 +322,6 @@ That is compatible with this document, and on one point it is the better mechani
 - [Sylvain gazetteer](./SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md) — gate mechanics, the Heart, the ministers, the war's real cause.
 - [Mystery clock and gate guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md) — how the live dashboard records time, incidents and openings.
 - [The Kepler Paradox — research and three campaign options](./AMNESTY_KEPLER_PARADOX_WRITERS_ROOM.md) — an independent writers-room pass on the same question; reconciled in section 14.
+- [The Kepler Incident — Aftermath & Pairing 14198](./AMNESTY_KEPLER_INCIDENT_AFTERMATH.md) — an independent continuation using the Reconciliation endgame material; reconciled in section 14.
 
 **If you only remember one line from this document:** the town is standing, and somebody paid for it. Find out who before the hunters do, and never let them pay it back cheaply.
