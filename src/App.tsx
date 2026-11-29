@@ -28,6 +28,19 @@ function App() {
 
             {/* Main Layout: Four Panels */}
             <main id="main-content" className="space-y-6">
+              <section className="mb-5 rounded-xl border border-amber-700 bg-gradient-to-r from-amber-950/60 to-gray-800 p-4 md:p-5" aria-label="Monster of the Week adventure">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">Now available · Monster of the Week</p>
+                    <h2 className="mt-1 text-xl font-bold text-amber-100">Amnesty: Hunt for the Beast</h2>
+                    <p className="mt-1 text-sm text-gray-300">Explore the adventure, Kepler, Sylvain, NPCs and your locked timeline. Includes saved clue and countdown trackers.</p>
+                  </div>
+                  <a href="./motw/" className="shrink-0 rounded-lg bg-amber-700 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-300">
+                    Open Keeper's hub ↗
+                  </a>
+                </div>
+              </section>
+
               {/* Campaign Switcher */}
               <CampaignSwitcher />
               
