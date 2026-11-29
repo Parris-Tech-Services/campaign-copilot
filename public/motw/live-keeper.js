@@ -176,7 +176,26 @@
       button(toolbar, 'All NPCs', function () { goto('npcs'); });
       button(toolbar, 'Beast rules', function () { goto('beast'); });
       button(toolbar, 'Undo last change' + (history.length ? ' (' + history.length + ')' : ''), undo).disabled = !history.length;
-      button(toolbar, 'Export backup', exportBackup);
+      button(toolbar, 'Export session JSON', exportBackup);
+      var upload=element(toolbar,'input');upload.type='file';upload.accept='.json,application/json';upload.hidden=true;upload.setAttribute('aria-label','Import saved session JSON');
+      button(toolbar,'Restore session JSON',function(){upload.click();});
+      upload.addEventListener('change',function(){
+        var file=upload.files&&upload.files[0];upload.value='';
+        if(!file)return;
+        if(file.size>400000){error='The selected backup is too large (400 KB maximum).';draw();return;}
+        file.text().then(function(text){
+          var parsed=JSON.parse(text);
+          if(!parsed||parsed.kind!=='motw-keeper-dashboard'||parsed.schema!==1||!parsed.live||
+            !Array.isArray(parsed.clues)||!Number.isInteger(parsed.countdown)) throw new Error('This is not a supported Keeper backup.');
+          if(!window.confirm('Restore this session? This replaces the local live dashboard, clues and countdown.'))return;
+          snapshot();
+          state=safeState(parsed.live);
+          bridge.setChecks(parsed.clues);
+          bridge.setStage(parsed.countdown);
+          if(typeof parsed.previousNotes==='string'&&bridge.setNotes)bridge.setNotes(cleanText(parsed.previousNotes,50000));
+          save();draw();
+        }).catch(function(exc){error='Could not restore the backup: '+(exc&&exc.message?exc.message:'invalid file');draw();});
+      });
       if (error) element(title, 'p', error, 'live-warning');
       element(title, 'p', 'Private working notes on this device; not synchronised. This public URL is NOT an access-controlled Keeper login. Never share the Keeper link with players.', 'live-caution');
 
