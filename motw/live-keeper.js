@@ -172,6 +172,7 @@
       element(metrics, 'span', bridge.getChecks().length + '/' + bridge.getClues().length + ' clues', 'live-chip');
       element(metrics, 'span', 'Countdown: ' + bridge.getStages()[bridge.getStage()][0], 'live-chip');
       var toolbar = element(title, 'div', undefined, 'live-actions');
+      button(toolbar, 'How to use', function () { goto('liveguide'); });
       button(toolbar, 'Map', function () { goto('maps'); });
       button(toolbar, 'All NPCs', function () { goto('npcs'); });
       button(toolbar, 'Beast rules', function () { goto('beast'); });
