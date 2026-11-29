@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161b25"><title>Amnesty · Monster of the Week · Campaign Copilot</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#121620;color:#f0ece5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#24232b,#121620 55%);min-height:100vh}
+.shell{max-width:1320px;margin:auto;padding:18px 16px 65px}a{color:#f1c88b}button,input,textarea{font:inherit}button{cursor:pointer}
+header,.card{background:#1f2530;border:1px solid #565560;border-radius:14px;padding:20px}header{background:linear-gradient(110deg,#3e2925,#202735);margin:10px 0 17px;padding:28px}
+h1,h2{font-family:Georgia,serif;color:#ffe5b9}h1{font-size:clamp(28px,4vw,44px);margin:7px 0}h2{font-size:23px;margin:6px 0 12px}h3{color:#f6c587}
+p,li{line-height:1.7}.muted{color:#bac2ce;font-size:14px}.small{font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:700;color:#ecc891;text-transform:uppercase}
+.chips,.tabs{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:12px;background:#433528;border:1px solid #8b6b43;border-radius:40px;padding:7px 11px}
+.tabs{margin-bottom:16px}.tabs button,.btn{border:1px solid #6d7180;border-radius:8px;background:#2b3441;color:#e5e7eb;padding:10px 14px;font-weight:650}.tabs button.active,.btn.active{background:#855b32;color:#fff4e5;border-color:#dda762}
+button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f5ca7e;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{text-align:left;background:#232a35;border:1px solid #55515b;border-radius:12px;color:#eee;padding:18px}.tile:hover{border-color:#d49b5a}
+.reader{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,3fr);gap:15px}.reader aside{align-self:start;position:sticky;top:10px}
+.search,textarea{background:#111822;border:1px solid #70727b;color:white;padding:11px;border-radius:8px;width:100%}.list{max-height:60vh;overflow:auto;margin-top:12px}
+.chapter{width:100%;text-align:left;border:1px solid transparent;border-radius:6px;padding:9px 10px;background:transparent;color:#e5e1dc;display:block}.chapter.selected{background:#5f4229;border-color:#a47e51}
+.paper{overflow-wrap:anywhere}.paper h3{font-family:Georgia,serif;font-size:21px;margin:24px 0 9px}.paper blockquote{border-left:4px solid #d6a262;background:#39302e;padding:12px;margin:12px 0;font-family:Georgia,serif;line-height:1.65}
+.paper pre{white-space:pre-wrap;background:#10141b;border-radius:7px;padding:12px}.paper table{border-collapse:collapse;width:100%;font-size:13px;min-width:450px}.table-wrap{overflow:auto}.paper td,.paper th{border:1px solid #53545b;padding:8px;text-align:left;vertical-align:top}.paper th{background:#4d372a}
+.paper ul{padding-left:24px}.paper p{line-height:1.75}.paper strong{color:#fff1db}.paper code{color:#ffd69d}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.check{display:flex;gap:12px;cursor:pointer;background:#19202b;border:1px solid #505762;border-radius:10px;padding:12px;margin-top:9px}.check input{width:20px;height:20px;accent-color:#ce9351;flex-shrink:0}
+.bar{display:flex;gap:5px;margin:20px 0}.bar button{height:14px;flex:1;background:#5b6069;border:0;border-radius:10px}.bar button.done{background:#dcaa69}
+.well{background:#302a29;border-left:4px solid #d3a05c;padding:15px;border-radius:6px}.buttons{display:flex;justify-content:space-between;margin-top:15px}
+footer{color:#adb5c3;font-size:12px;margin-top:20px;line-height:1.6}
+@media(max-width:900px){.reader{grid-template-columns:1fr}.reader aside{position:static}.list{max-height:180px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.grid.four{grid-template-columns:1fr}header{padding:19px}}
+</style></head>
+<body><div class="shell">
+<a href="../">← Back to Campaign Copilot</a>
+<header><div class="eyebrow">Monster of the Week · Keeper-only campaign hub</div><h1>Amnesty: Hunt for the Beast</h1><p>Full searchable guides, Kepler and Sylvain research, NPCs, clue tracking, the danger countdown and your fixed opening timeline. Dylan, Gilbert and Josh choose their own path.</p>
+<div class="chips"><span class="chip">Friday 24 August 2018 · EDT</span><span class="chip">5:20 pm: Pete missing</span><span class="chip">Waxing gibbous · ~96–98%</span><span class="chip">Keeper spoilers</span></div></header>
+<nav id="tabs" class="tabs" aria-label="Campaign sections"></nav><main id="main"></main>
+<footer>Unofficial fan companion, not a licensed Adventure Zone or Monster of the Week product. Distinguish podcast canon from Keeper additions in the cited guides. Notes and checklists save only in this browser, not in the existing D&amp;D campaign system.</footer>
+</div><script>
+(function(){
+"use strict";
+var docs={
+adventure:["Adventure","hunt.md","AMNESTY_HUNT_FOR_THE_BEAST_EPISODES_1_TO_5_FAN_RUN_SHEET.md","Flexible Beast mystery and how to run it"],
+kepler:["Kepler","kepler.md","KEPLER_WV_SETTING_GAZETTEER_KEEPER_ONLY.md","The full town, forest, people and history"],
+sylvain:["Sylvain","sylvain.md","SYLVAIN_BEYOND_THE_GATE_KEEPER_GAZETTEER.md","Gate mechanics, city, lore and NPCs"],
+calendar:["Timeline","calendar.md","AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md","Locked 24 August 2018 chronology"]
+};
+var tabs=[["overview","Overview"],["adventure","Adventure"],["kepler","Kepler"],["sylvain","Sylvain"],["calendar","Timeline"],["npcs","NPCs"],["clues","Clues"],["countdown","Countdown"]];
+var people=[
+["Pigeon Wilson","Campground witness","Wants Pete found and her testimony believed; knows the bonfire and the strange bear."],
+["Pete","Missing companion","Went missing mushroom hunting. His eventual fate is not yet established for your table."],
+["Mama","Pine Guard leader","Wants to protect Kepler and the Lodge residents; knows the Abomination cycle."],
+["Barclay","Lodge cook / Bigfoot","Friendly and protective. Seeks to avoid exposing his found family."],
+["Dani","Lodge resident","A Sylph with her own motivations, not automatically a hostile monster."],
+["Jake Coolice","Lodge resident","Cheerful, eccentric and part of Kepler's comic humanity."],
+["Vincent","Sylvain defence official","Responsible for border protection and preventing further conflict."],
+["The Beast","Abomination","Composite animals over a dark inner body; absorbs wildlife and is vulnerable to fire. Guide stats are homebrew."]
+];
+var clues=[
+["incident","Pigeon's report","Pigeon and Pete encountered the Beast. Pete is missing."],
+["tracks","Unnatural tracks","The creature moves like an impossible composite animal."],
+["residue","Black residue","Sick or absorbed wildlife shares the creature's strange ooze."],
+["arch","Stone gateway","Tracks and events point to a forest clearing and stone arch."],
+["fire","Fire weakness","Scorch marks, Pigeon's bonfire, witnesses or direct combat can reveal it."],
+["lure","Animal scent","A plausible way to lure or track the creature."],
+["lodge","Pine Guard","Mama and Barclay distinguish friendly Sylphs from Abominations."],
+["core","Inner core","Fire can expose a vulnerable lizard-like black inner creature."]
+];
+var stages=[
+["Day","Pigeon escapes the attack and Pete is missing."],
+["Shadows","Infected wildlife converges on the Beast."],
+["Sunset","The Beast absorbs additional animals and grows."],
+["Dusk","A new witness or camper faces danger."],
+["Nightfall","The Beast threatens roads near Kepler."],
+["Midnight","It reaches a populated area unless the hunters intervene."]
+];
+var key="campaign-copilot-motw-amnesty-v1",saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+var checks=Array.isArray(saved.checks)?saved.checks:[],stage=Number.isInteger(saved.stage)?Math.min(5,Math.max(0,saved.stage)):0,notes=typeof saved.notes==="string"?saved.notes:"";
+var active="overview",cache={},chapter=0;
+function save(){try{localStorage.setItem(key,JSON.stringify({checks:checks,stage:stage,notes:notes}));}catch(e){}}
+function elem(tag,text,cls){var x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
+function add(parent,tag,text,cls){var x=elem(tag,text,cls);parent.appendChild(x);return x;}
+function btn(parent,text,fn,cls){var x=add(parent,"button",text,cls||"btn");x.type="button";x.addEventListener("click",fn);return x;}
+function clean(parent){parent.replaceChildren();}
+function fmt(parent,text){
+var re=/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)]+\))/g,match,last=0;
+while((match=re.exec(text))!==null){if(match.index>last)parent.appendChild(document.createTextNode(text.slice(last,match.index)));
+var value=match[0];if(value.slice(0,2)==="**")add(parent,"strong",value.slice(2,-2));else{var m=value.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);if(m){var a=add(parent,"a",m[1]);a.href=m[2];a.target="_blank";a.rel="noopener noreferrer";}}last=re.lastIndex;}
+if(last<text.length)parent.appendChild(document.createTextNode(text.slice(last)));
+}
+function md(parent,source){
+var lines=source.replace(/\r\n/g,"\n").split("\n"),list=null;
+for(var i=0;i<lines.length;i++){var text=lines[i].trim();
+if(!text){list=null;continue;}
+if(text.charCodeAt(0)===96&&text.charCodeAt(1)===96&&text.charCodeAt(2)===96){var code=[];while(i+1<lines.length&&lines[i+1].trim().charCodeAt(0)!==96)code.push(lines[++i]);if(i+1<lines.length)i++;add(parent,"pre",code.join("\n"));list=null;continue;}
+if(text[0]==="|"&&i+1<lines.length&&/^\|[\s:|-]+\|$/.test(lines[i+1].trim())){
+var wrap=add(parent,"div",undefined,"table-wrap"),table=add(wrap,"table"),thead=add(table,"thead"),tr=add(thead,"tr");
+text.slice(1,-1).split("|").forEach(function(h){fmt(add(tr,"th"),h.trim());});i++;var tbody=add(table,"tbody");
+while(i+1<lines.length&&lines[i+1].trim().indexOf("|")===0){var row=add(tbody,"tr");lines[++i].trim().slice(1,-1).split("|").forEach(function(c){fmt(add(row,"td"),c.trim());});}
+list=null;continue;}
+var heading=text.match(/^(#{1,6})\s+(.+)$/);if(heading){fmt(add(parent,heading[1].length<4?"h3":"h4"),heading[2]);list=null;continue;}
+if(text[0]===">"){fmt(add(parent,"blockquote"),text.slice(1).trim());list=null;continue;}
+if(/^([-*+] |\d+\. )/.test(text)){if(!list)list=add(parent,"ul");fmt(add(list,"li"),text.replace(/^([-*+] |\d+\. )/,""));continue;}
+if(text==="---"){add(parent,"hr");list=null;continue;}
+fmt(add(parent,"p"),text);list=null;}}
+function chapters(source){var result=[],name="Introduction",lines=[],all=source.split(/\r?\n/);
+function flush(){if(lines.join("").trim())result.push({name:name,body:lines.join("\n")});}
+all.forEach(function(line){var m=line.match(/^#{1,2}\s+(.+)$/);if(m){flush();name=m[1].replace(/\*\*/g,"");lines=[];}else lines.push(line);});flush();
+return result.length?result:[{name:"Full guide",body:source}];}
+function nav(){var holder=document.getElementById("tabs");clean(holder);tabs.forEach(function(t){var b=btn(holder,t[1],function(){active=t[0];chapter=0;nav();render();});if(active===t[0])b.classList.add("active");b.setAttribute("aria-current",active===t[0]?"page":"false");});}
+function overview(root){var grid=add(root,"div",undefined,"grid four");Object.keys(docs).forEach(function(k){var d=docs[k],b=btn(grid,"",function(){active=k;nav();render();},"tile");add(b,"h3",d[0]+" →");add(b,"p",d[3],"muted");});
+var two=add(root,"div",undefined,"grid");two.style.marginTop="14px";var a=add(two,"section",undefined,"card");add(a,"h2","Locked opening");[["5:15 pm","Pigeon and Pete meet the Beast"],["5:20 pm","Pete disappears"],["5:35 pm","Pigeon lights the protective bonfire"],["5:50 pm","Rangers receive reports"],["6:10 pm","Default hunter arrival at Lot 5"]].forEach(function(x){add(a,"p",x[0]+" — "+x[1]);});add(a,"p","The exact clock times and date are table continuity, not officially timestamped in the podcast.","small muted");
+a=add(two,"section",undefined,"card");add(a,"h2","Follow their choices");add(a,"p","Three hunters together, free to explore Kepler, the Lodge, forest, gate or any plausible site. The original Crooked Bend Cave finale is optional.");btn(a,"Track discovered clues",function(){active="clues";nav();render();});}
+function reader(root,id){var book=add(root,"div",undefined,"reader"),side=add(book,"aside",undefined,"card"),article=add(book,"article",undefined,"card");add(article,"p","Loading the full guide…","muted");
+var d=docs[id];Promise.resolve(cache[id]||fetch("./docs/"+d[1]).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.text();})).then(function(source){
+cache[id]=source;var sections=chapters(source),title=add(side,"h2",d[0]),search=add(side,"input",undefined,"search");search.type="search";search.placeholder="Search the guide";search.setAttribute("aria-label","Search "+d[0]);var total=add(side,"p","","small muted"),list=add(side,"div",undefined,"list");
+function choose(i){chapter=i;clean(article);var row=add(article,"div",undefined,"row"),heading=add(row,"div");add(heading,"div",d[0]+" · "+(i+1)+"/"+sections.length,"eyebrow");add(heading,"h2",sections[i].name);var link=add(row,"a","Open GitHub source ↗","small");link.href="https://github.com/Parris-Tech-Services/campaign-copilot/blob/main/docs/adventures/"+d[2];link.target="_blank";link.rel="noopener noreferrer";md(add(article,"div",undefined,"paper"),sections[i].body);
+var actions=add(article,"div",undefined,"buttons"),prev=btn(actions,"← Previous",function(){choose(Math.max(0,chapter-1));}),next=btn(actions,"Next →",function(){choose(Math.min(sections.length-1,chapter+1));});prev.disabled=i===0;next.disabled=i===sections.length-1;Array.from(list.children).forEach(function(x){x.classList.toggle("selected",Number(x.dataset.index)===i);});}
+function filter(){clean(list);var q=search.value.toLowerCase(),hits=sections.map(function(x,i){return {section:x,index:i};}).filter(function(x){return (x.section.name+" "+x.section.body).toLowerCase().includes(q);});total.textContent=hits.length+" matching chapters of "+sections.length;hits.forEach(function(x){var b=btn(list,x.section.name,function(){choose(x.index);},"chapter");b.dataset.index=String(x.index);if(x.index===chapter)b.classList.add("selected");});}
+search.addEventListener("input",filter);filter();choose(0);
+}).catch(function(err){clean(article);add(article,"h2","Guide unavailable");add(article,"p","Could not load its local Markdown: "+String(err));var a=add(article,"a","Open source on GitHub");a.href="https://github.com/Parris-Tech-Services/campaign-copilot/blob/main/docs/adventures/"+d[2];});}
+function npcs(root){var grid=add(root,"div",undefined,"grid");people.forEach(function(p){var item=add(grid,"article",undefined,"card");add(item,"h2",p[0]);add(item,"div",p[1],"eyebrow");add(item,"p",p[2],"muted");});}
+function cluePage(root){var panel=add(root,"section",undefined,"card"),row=add(panel,"div",undefined,"row");add(row,"h2","Clues discovered");var count=add(row,"span","","chip");add(panel,"p","Tick only evidence Dylan, Josh and Gilbert have actually found, not every clue you as Keeper know.","muted");
+function refresh(){count.textContent=checks.length+" / "+clues.length+" discovered";}
+clues.forEach(function(c){var label=add(panel,"label",undefined,"check"),input=add(label,"input");input.type="checkbox";input.checked=checks.includes(c[0]);var text=add(label,"span");add(text,"strong",c[1]);add(text,"p",c[2],"small muted");input.addEventListener("change",function(){checks=input.checked?Array.from(new Set(checks.concat(c[0]))):checks.filter(function(x){return x!==c[0];});save();refresh();});});refresh();}
+function danger(root){var grid=add(root,"div",undefined,"grid"),card=add(grid,"section",undefined,"card"),notebook=add(grid,"section",undefined,"card"),row=add(card,"div",undefined,"row");add(row,"h2","Threat countdown");var counter=add(row,"span","","chip");add(card,"p","Advance according to the fiction, not automatically after a missed roll.","small muted");
+var bar=add(card,"div",undefined,"bar"),markers=[];stages.forEach(function(s,i){var b=btn(bar,"",function(){stage=i;save();refresh();},"");b.setAttribute("aria-label","Set "+s[0]);markers.push(b);});
+var well=add(card,"div",undefined,"well"),heading=add(well,"h3"),text=add(well,"p"),buttons=add(card,"div",undefined,"buttons"),prev=btn(buttons,"← Previous",function(){stage=Math.max(0,stage-1);save();refresh();}),next=btn(buttons,"Advance →",function(){stage=Math.min(5,stage+1);save();refresh();});
+function refresh(){counter.textContent=(stage+1)+" / 6";heading.textContent=stages[stage][0];text.textContent=stages[stage][1];markers.forEach(function(b,i){b.classList.toggle("done",i<=stage);});prev.disabled=stage===0;next.disabled=stage===5;}refresh();
+add(notebook,"h2","Keeper's notes");add(notebook,"p","Local browser notes, separate from the D&D campaign system.","muted");
+var field=add(notebook,"textarea",undefined,"search");field.value=notes;field.placeholder="Hunter choices, NPC status, upcoming consequences…";field.setAttribute("aria-label","Keeper's notes");field.addEventListener("input",function(){notes=field.value;save();});}
+function render(){var root=document.getElementById("main");clean(root);if(active==="overview")overview(root);else if(docs[active])reader(root,active);else if(active==="npcs")npcs(root);else if(active==="clues")cluePage(root);else if(active==="countdown")danger(root);}
+nav();render();
+})();
+</script></body></html>
