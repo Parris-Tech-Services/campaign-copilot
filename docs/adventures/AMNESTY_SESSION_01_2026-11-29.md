@@ -1,4 +1,4 @@
-# Amnesty: Hunt for the Beast — Session 01 debrief
+# Amnesty: Hunt for the Beast, session 1
 
 **Played:** Sunday 29 November 2026 (Australia/Sydney). **In-world opening:** Friday 24 August 2018, Kepler, West Virginia, per the campaign calendar. Exact in-world ending time not recorded.
 
@@ -49,13 +49,13 @@ Actual character names, detailed stats, harm, experience and exact inventories n
 - What Owens/federal authorities know, and consequences of the incident.
 - Keep the Beast's defeat established; don't quietly resurrect it or erase the players' success.
 
-## Aftermath development research — proposals only
-Keeper considered a protective field around Kepler that saves most of the town while leaving peripheral destruction, and alien technology capable of reversing time. No explanation or outcome has been selected.
+## Original aftermath discussion (historical, not canon)
+Keeper considered a protective field around Kepler that saves most of the town while leaving peripheral destruction, and alien technology capable of reversing time. At the time of this debrief, no explanation or outcome had been selected. Later planning is in [The Forgotten Sanctuary](AMNESTY_THE_FORGOTTEN_SANCTUARY.md).
 
 | Story | Critical reception | Relevant approach | Application |
 |---|---|---|---|
 | Dark, season 3 | Metacritic 92 | Undoing the catastrophe costs the protagonists dearly. | Reversal should require a meaningful decision and permanent consequence. |
-| The Leftovers, season 3 | Metacritic 98 | A catastrophe becomes the foundation for stories about grief, relationships and uncertainty. | Keep familiar people and investigate the aftermath, not just the physics. |
+| The Leftovers, season 3 | Metacritic 98 | A catastrophe becomes the foundation for stories about grief, relationships and uncertainty. | Keep familiar people and investigate the aftermath, through their ordinary lives. |
 | Doctor Who: The Day of the Doctor | Acclaimed; Rotten Tomatoes critical consensus | A supposedly destroyed world is preserved in a pocket universe; its disappearance becomes a mystery. | Kepler's protection can reveal something new about the gate, not reset everything. |
 | Fallout, season 1 | Metacritic 73 | Accepts the apocalypse and builds a new society with dark comedy and competing factions. | Full destruction is viable but changes the campaign's small-town genre. |
 | Arrival | Metacritic 81 | Alien time perception illuminates grief, communication and choices. | Alien technology should complicate moral choices rather than erase them. |
@@ -64,7 +64,7 @@ Recommendation (not canon): preserve most of Kepler through an established-in-pl
 
 Possible next-session opening (non-canon): bunker lights flicker; a radio receives a transmission from a familiar voice, but its date or message is impossible. A second signal requests help. Ask what the hunters do rather than scripting their response.
 
-Sources (accessed 29 Nov 2026; ratings from indexed Metacritic results):
+References retained from the original research draft (ratings as recorded; check independently before reuse):
 - https://www.metacritic.com/tv/dark/season-3/
 - https://www.radiotimes.com/tv/sci-fi/dark-season-3-ending-explained/
 - https://www.metacritic.com/tv/the-leftovers/season-3/
@@ -77,4 +77,4 @@ Sources (accessed 29 Nov 2026; ratings from indexed Metacritic results):
 - https://evilhat.com/wp-content/uploads/2025/02/Monster-of-the-Week-Reference-Sheets-Consolidated.pdf (Keeper principles: play to see what happens, honour earned outcomes and offer opportunities with costs.)
 
 ## Follow-up debrief
-Ask about character names and sheets; exact bunker occupants; Pete/Pigeon missing-person thread; how the weakness was discovered; actual gate condition; most enjoyable and least enjoyable moments; what the players want from session two. Do not invent missing details.
+Ask about character names and sheets; exact bunker occupants; Pete/Pigeon missing-person thread; how the weakness was discovered; actual gate condition; most enjoyable and least enjoyable moments; what the players want from session two. Do not invent missing details. The Keeper subsequently used the name Clarissa for the insectoid woman; whether Suzanne and Clarissa are the same NPC remains to be confirmed. The recollection above preserves the original name.
