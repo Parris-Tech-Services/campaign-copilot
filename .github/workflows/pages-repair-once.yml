@@ -9,6 +9,9 @@ on:
       - index.html
       - src/App.tsx
       - .github/workflows/pages-repair-once.yml
+      - tests/motwLive.test.ts
+      - tests/motwPage.test.ts
+      - docs/adventures/MOTW_SESSION_ENGINE_TODO.md
   workflow_dispatch:
 
 permissions:
