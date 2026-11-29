@@ -4,10 +4,31 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Both the legacy branch publisher and the Vite build can serve /motw/.
+      // Redirect before loading the React bundle so a stale Pages deployment
+      // cannot turn the Keeper's direct link into a white screen.
+      if (new URLSearchParams(window.location.search).get('view') === 'motw') {
+        window.location.replace(new URL('./motw/', window.location.href).href);
+      }
+    </script>
+    <style>
+      html,body { margin:0; min-height:100%; background:#121620; color:#f1f5f9; font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; }
+      #root:empty { min-height:100vh; }
+      .boot-fallback { max-width:680px; margin:8vh auto; padding:24px; border:1px solid #475569; border-radius:14px; background:#1f2937; }
+      .boot-fallback a { color:#a7f3d0; font-weight:700; }
+    </style>
     <title>Campaign Copilot - D&D 5e Session Assistant</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot-fallback">
+        <h1>Campaign Copilot</h1>
+        <p>The Keeper workspace is available directly while this app loads.</p>
+        <p><a href="./motw/">Open Monster of the Week — Hunt for the Beast</a></p>
+        <p>If this message remains visible, the React application has not started. The Monster of the Week link above works independently of that bundle.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <script
       src="./offline-podcast-launcher.js"
