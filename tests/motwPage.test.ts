@@ -45,7 +45,7 @@ describe('standalone Amnesty page', () => {
     const cards = [...document.querySelectorAll('.npc')];
     expect(cards.length).toBe(coreCount);
     expect(document.querySelectorAll('.npc > details').length).toBe(cards.length);
-    expect(document.querySelector('.npc > details > summary')?.textContent).toBe('Keeper dossier');
+    expect(document.querySelector('.npc > details > summary')?.textContent).toBe('Keeper dossier and full stat blocks');
     expect(document.querySelector('.npc')?.textContent).toContain('Wants:');
     expect(document.querySelector('.npc')?.textContent).toContain('Voice and manner:');
     expect(document.querySelector('.npc')?.textContent).toContain('Knows:');
@@ -53,6 +53,9 @@ describe('standalone Amnesty page', () => {
     expect(document.querySelector('.npc details')?.textContent).toContain('Keeper caution:');
     expect(document.querySelector('.npc')?.textContent).not.toContain('undefined');
     expect(document.querySelectorAll('.npc details .motw-block').length).toBe(cards.length);
+    expect(document.querySelectorAll('.npc .stat-strip').length).toBe(cards.length);
+    expect(document.querySelector('.npc .stat-strip')?.textContent).toContain('MotW:');
+    expect(document.querySelector('.npc .stat-strip')?.textContent).toContain('5e: CR');
     expect(document.querySelector('.npc .motw-block')?.textContent).toContain('Harm capacity');
     expect(document.querySelector('.npc .fifth-block')?.textContent).toContain('D&D 5e conversion');
     expect(document.querySelector('.npc .fifth-block')?.textContent).toContain('Abilities');

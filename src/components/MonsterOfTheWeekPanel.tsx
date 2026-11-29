@@ -415,6 +415,14 @@ export function MonsterOfTheWeekPanel({ initialTab = 'overview' }: { initialTab?
                 </div>
                 <h3 className="mt-3 text-xl font-semibold">{person.name}</h3>
                 <p className="mt-1 text-sm leading-6 text-gray-300">{person.glance}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  <span className="rounded-md border border-emerald-800 bg-emerald-950/40 px-2 py-1 text-emerald-200">
+                    MotW: {person.motw.kind} · {person.motw.harm}{person.motw.kind === 'Bystander' ? '' : ' · Armour ' + person.motw.armour.split(' ')[0]}
+                  </span>
+                  <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-slate-300">
+                    5e: CR {person.fifth.cr} · AC {person.fifth.ac} · {person.fifth.hp} HP
+                  </span>
+                </div>
 
                 <dl className="mt-3 space-y-3 text-sm">
                   <div>
@@ -436,7 +444,7 @@ export function MonsterOfTheWeekPanel({ initialTab = 'overview' }: { initialTab?
                 </dl>
 
                 <details className="mt-3 rounded-lg border border-slate-700 bg-gray-900/60 p-3 text-sm">
-                  <summary className="cursor-pointer font-semibold text-emerald-200">Keeper dossier</summary>
+                  <summary className="cursor-pointer font-semibold text-emerald-200">Keeper dossier and full stat blocks</summary>
                   <div className="mt-3 space-y-3 text-slate-300">
                     <p><strong className="text-gray-100">At the table:</strong> {person.appearance}</p>
                     <p><strong className="text-gray-100">Will not give:</strong> {person.limits}</p>
