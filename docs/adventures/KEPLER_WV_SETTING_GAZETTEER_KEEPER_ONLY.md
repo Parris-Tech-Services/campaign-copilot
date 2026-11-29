@@ -1,3 +1,5 @@
+> **CAMPAIGN DATE LOCK — 24 AUGUST 2018:** This table's agreed Kepler hunt begins **Friday 24 August 2018** (EDT). **Pigeon Wilson** and Pete encounter the Beast at **5:15 pm**; Pete goes missing **5:20 pm**; Pigeon starts the protective Lot 5 bonfire **5:35 pm**; incident reports **5:50 pm**; default ranger/hunter arrival **6:10 pm**. The precise date and minutes are **Keeper-established table continuity, NOT podcast canon**. Moon: waxing gibbous (~96–98%), next full moon 26 August. See the [locked calendar and evidence boundaries](./AMNESTY_BEAST_HUNT_LOCKED_CAMPAIGN_CALENDAR.md). Gate activation remains dependent on moonlight, not a fixed full-moon timetable.
+
 # KEPLER, WEST VIRGINIA
 ## The Keeper's Gazetteer, Field Guide & Research Audit
 ### An evidence-labelled companion to *The Adventure Zone: Amnesty* and a flexible *Monster of the Week* hunt
