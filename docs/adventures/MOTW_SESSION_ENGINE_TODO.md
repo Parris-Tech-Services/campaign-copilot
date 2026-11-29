@@ -1,6 +1,6 @@
 # Monster of the Week — Live Session Engine To-do List
 
-**Status:** Priority **1 VERIFIED COMPLETE** (29 Nov 2026); priorities 2–5 remain outstanding.  
+**Status:** Priorities **1 and 4 VERIFIED COMPLETE** (29 Nov 2026); priorities 2, 3 and 5 remain outstanding.  
 **Priority order:** 1 → 5, with spoiler-safe separation required before any player-facing release.  
 **Campaign:** *The Adventure Zone: Amnesty — Hunt for the Beast* for Dylan, Gilbert and Josh.  
 **Current Keeper website:** https://parris-tech-services.github.io/campaign-copilot/motw/  
@@ -51,18 +51,24 @@ Upgrade the **existing schematic map**, not invent a precise canonical street pl
 
 **Acceptance test:** Open the map, select a location, reveal one clue to players, and update its investigation status without exposing unrevealed secrets.
 
-### 4. [ ] Create an evolving mystery timeline and moon/gate clock — HIGH
+### 4. [x] Create an evolving mystery timeline and moon/gate clock — VERIFIED COMPLETE
 
 Start with the agreed **Friday 24 August 2018, lunchtime meeting with Sheriff Owens**, while preserving the locked earlier research and distinguishing newly agreed table continuity from podcast canon:
-- [ ] Advance in-game clock using user-selectable increments plus exact-time entry.
-- [ ] Store Sheriff's briefing as **Keeper-developed** unless directly sourced; he has plausible wildlife reports, not knowledge of the Beast or the Pine Guard's secrets.
-- [ ] Show the locked baseline: Pigeon and Pete meet the Beast **5:15 pm**, Pete disappears **5:20 pm**, fire starts **5:35 pm**, incident reported **5:50 pm**, default hunter response **6:10 pm** (EDT).
-- [ ] Make those events **planned**, with actual outcomes changeable by hunter intervention. Preserve initial agreed continuity unless explicitly changed.
-- [ ] Track moon phase (waxing gibbous, roughly 96–98% on the chosen date; next full moon 26 August 2018), night/day, weather/light condition and the forest gateway's potential for activation.
-- [ ] Do **not** turn the gate into a full-moon-only timer or falsely assign an exact canonical opening minute. Moonlight (including reflected moonlight) is the relevant mechanism.
-- [ ] Record significant hunter choices in a chronological event log; show consequences rather than auto-running a script.
+- [x] Advance in-game clock using user-selectable increments plus exact-time entry.
+- [x] Store Sheriff's briefing as **Keeper-developed** unless directly sourced; he has plausible wildlife reports, not knowledge of the Beast or the Pine Guard's secrets.
+- [x] Show the locked baseline: Pigeon and Pete meet the Beast **5:15 pm**, Pete disappears **5:20 pm**, fire starts **5:35 pm**, incident reported **5:50 pm**, default hunter response **6:10 pm** (EDT).
+- [x] Make those events **planned**, with actual outcomes changeable by hunter intervention. Preserve initial agreed continuity unless explicitly changed.
+- [x] Track moon phase (waxing gibbous, roughly 96–98% on the chosen date; next full moon 26 August 2018), night/day, weather/light condition and the forest gateway's potential for activation.
+- [x] Do **not** turn the gate into a full-moon-only timer or falsely assign an exact canonical opening minute. Moonlight (including reflected moonlight) is the relevant mechanism.
+- [x] Record significant hunter choices in a chronological event log; show consequences rather than auto-running a script.
 
 **Acceptance test:** Starting from Friday noon, the Keeper advances time, notes a player intervention before 5:15 pm, and sees the affected planned incident flagged for review rather than inevitably happening.
+
+**Implemented:** [Live Mystery Clock](https://parris-tech-services.github.io/campaign-copilot/motw/?tab=mystery) integrated with Priority 1's saved clock and activity log. The Keeper can mark scheduled incidents as **Planned / Occurred / Altered / Prevented**; reschedule only their proposed occurrence while retaining the originally locked baseline; add/remove custom beats; save outcome notes and a sourced sheriff briefing; and flag interventions. Advancing time never silently resolves an event, changes Pete's fate or opens the gate. The moon-phase model is anchored to the historically observed **26 Aug 2018 11:56 UTC / 7:56 am EDT** full moon, with *approximate* subsequent phase percentages. Weather, daylight/twilight/night and actual direct/reflected/blocked moonlight are manually entered; the gate activation log begins with **no confirmed earlier opening** and only changes when the Keeper records it. The 60-day in-game calendar uses EDT throughout. See [operation and source guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md).
+
+**Verification:** [Source/build and public headless-Chrome tests PASSED](https://github.com/Parris-Tech-Services/campaign-copilot/actions/runs/46228692110). The dedicated `tests/motwMystery.test.ts` tests Friday noon, the historical full-moon anchor, waxing phase, prevention and rescheduling, lack of automatic event resolution, manual gate opening and persistence. Existing `tests/motwLive.test.ts` remain green. CI verifies source parity, syntax, build, both documentation readers and the real mobile-width website route.
+
+**Source boundaries and limitations:** The sheriff hiring and minute-level chronology are **this table's continuity, not exact podcast timestamps**. Phase and illumination outside the historical full-moon anchor are approximate; moonrise/moonset, altitude, clouds and forest geometry are not automatically computed. The website is publicly accessible, is **not a player-safe portal**, and stores state locally with JSON backup/restore, not secure cross-device sync (still Priority 5). Other pending priorities **2, 3 and 5** remain outstanding.
 
 ### 5. [ ] Build reliable session memory, backup and continuity — HIGH
 
