@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Test backend URL safety, dossier data and the standalone page
-        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx src/motwPage.test.ts
+        run: npx vitest run src/aiClient.test.ts src/components/MonsterOfTheWeekPanel.test.tsx tests/motwPage.test.ts
 
       - name: Validate both shipped Keeper copies, maps and inline script
         run: |

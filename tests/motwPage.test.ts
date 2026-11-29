@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
-import npcData from './data/amnestyNpcs.json';
+import npcData from '../src/data/amnestyNpcs.json';
 
 const page = readFileSync('motw/index.html', 'utf8');
 
