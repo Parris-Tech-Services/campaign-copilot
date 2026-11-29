@@ -5,9 +5,10 @@ import { describe, expect, it } from 'vitest';
 
 const page = readFileSync('motw/index.html','utf8');
 const moduleSource = readFileSync('motw/live-keeper.js','utf8');
+const mysterySource = readFileSync('motw/mystery-clock.js','utf8');
 const integrationPage = page.replace(
-  '<script src="./live-keeper.js?v=2"></script>',
-  '<script>' + moduleSource + '</script>'
+  '<script src="./mystery-clock.js?v=1"></script><script src="./live-keeper.js?v=3"></script>',
+  '<script>' + mysterySource + '</script><script>' + moduleSource + '</script>'
 );
 
 function openPage(saved?: string) {
