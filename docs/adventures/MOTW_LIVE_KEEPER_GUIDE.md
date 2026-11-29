@@ -33,13 +33,13 @@ The dashboard uses the **existing** `clues` and `stages` arrays, plus canonical 
 
 The date is **Friday 24 August 2018**, moon **waxing gibbous ~96–98%**, with a full moon on **Sunday 26 August**. The clock does **not** establish a fixed time for the gate to open. Actual moonlight, including reflected moonlight, activates the stone arch, but the podcast does not give an automatic timetable.
 
-**Crucial principle:** these are *scheduled possibilities*, not a script. If the hunters investigate the forest earlier and change events, tap **Hunters altered the planned incident**. Record the intervention and decide the consequences. The app deliberately does not make Pete vanish just because the in-game clock reaches 5:20 pm.
+**Crucial principle:** these are *scheduled possibilities*, not a script. If the hunters investigate the forest earlier and change events, tap **Hunters altered the planned incident**. Record the intervention and decide the consequences. The app deliberately does not make Pete vanish just because the in-game clock reaches 5:20 pm. The Mystery Clock now lets you mark every baseline as occurred, altered or prevented, preserving its original reference minute.
 
 ## During play — a practical operating sequence
 
 ### 1. Keep the clock truthful
 
-Press **+5m**, **+15m**, **+30m** or **+60m** only when time genuinely passes. Use **Set exact time** for larger jumps or corrections. This initial screen supports up to seven days from 24 August; the later Timeline milestone will broaden and deepen the calendar/astronomy engine.
+Press **+5m**, **+15m**, **+30m** or **+60m** only when time genuinely passes. Use **Set exact time** for larger jumps or corrections. This screen now supports 60 days from 24 August 2018 (through 23 October, entirely in EDT). **Mystery Clock** provides the evolving event ledger, lunar phase estimate, manually observed light and actual gate activation log; see the [Priority 4 operator guide](./MOTW_MYSTERY_TIMELINE_MOON_GATE_GUIDE.md). The moon phase does not automatically open the gate.
 
 ### 2. Maintain the current scene
 
@@ -95,4 +95,4 @@ Open `/motw/` on a phone and confirm:
 7. Export JSON, change a value, restore the export and confirm the earlier value returns.
 8. After loading it online, try the page in aeroplane mode to check whether your browser retained its public offline shell.
 
-**Not part of Priority 1:** complete hunter playbooks (Priority 2), interactive player-safe investigation pins (Priority 3), event branching astronomy (Priority 4), durable relational memory and secure authenticated multi-device syncing (Priority 5).
+**Not part of Priority 1:** complete hunter playbooks (Priority 2), interactive player-safe investigation pins (Priority 3), durable relational memory and secure authenticated multi-device syncing (Priority 5).
