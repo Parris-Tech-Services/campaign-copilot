@@ -142,22 +142,6 @@
       "sourceSha256": "135e3e7e7340232a",
       "bytes": 193978,
       "renderedAt": "2026-11-29T11:45:32.157Z"
-    },
-    {
-      "kind": "url",
-      "file": "audio/fetched/mystery-guide-md-julia.mp3",
-      "title": "mystery-guide.md",
-      "source": "https://parris-tech-services.github.io/campaign-copilot/motw/docs/mystery-guide.md",
-      "voice": "julia",
-      "voiceLabel": "Julia - Gentle Guide",
-      "voiceId": "273f9ef7-9fc2-4def-88bb-ab108c6249ca",
-      "model": "sonic-3",
-      "speed": "normal",
-      "words": 1743,
-      "chunks": 7,
-      "bytes": 11488902,
-      "renderedAt": "2026-11-29T12:03:40.323Z",
-      "truncated": false
     }
   ]
 }

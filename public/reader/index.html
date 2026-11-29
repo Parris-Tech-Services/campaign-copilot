@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15100c">
+<title>Read it to me</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#15100c;color:#f3e9df;font:16px/1.5 system-ui,-apple-system,sans-serif;max-width:640px;margin:0 auto}
+h1{font-size:1.2rem;margin:0 0 4px}.sub{color:#b9a897;font-size:.85rem;margin:0 0 18px}
+form,section{background:#241b14;border:1px solid #3a2c21;border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#8d7663;margin:0 0 6px}
+input,select{width:100%;background:#15100c;color:#f3e9df;border:1px solid #3a2c21;border-radius:9px;padding:11px;font:inherit}
+.row{display:flex;gap:10px;margin-top:10px}.row>div{flex:1}
+button{margin-top:14px;width:100%;background:#c9772b;color:#1b120b;border:0;border-radius:9px;padding:13px;font:inherit;font-weight:600}
+button.ghost{background:#3a2c21;color:#f3e9df}
+button[disabled]{opacity:.5}
+#status{margin-top:12px;font-size:.85rem;color:#d9c3ad;min-height:2.4em}
+#bar{height:4px;background:#3a2c21;border-radius:2px;overflow:hidden;margin-top:8px}#fill{height:100%;width:0;background:#c9772b;transition:width .3s}
+audio{width:100%;margin-top:10px}
+.note{font-size:.78rem;color:#8d7663;margin-top:10px}
+a{color:#e0a05c}
+#lock{position:fixed;inset:0;background:#15100c;display:flex;align-items:center;justify-content:center;padding:22px;z-index:9}
+#lock[hidden]{display:none}
+#lock .box{max-width:380px;width:100%}
+</style></head><body>
+<div id="lock"><div class="box">
+  <h1>Read it to me</h1>
+  <p class="sub">Paste a page URL, hear it read aloud in a Cartesia voice.</p>
+  <form id="lockform">
+    <label for="pass">Passcode</label>
+    <input id="pass" type="password" autocomplete="current-password" required>
+    <button type="submit">Unlock</button>
+    <p class="note" id="lockmsg">This is a lock on the interface, not real security: the page is public and runs entirely in your browser. Your Cartesia key is never stored here.</p>
+  </form>
+</div></div>
+
+<h1>Read it to me</h1>
+<p class="sub">Paste a page URL. Text is fetched through Jina Reader, read by Cartesia, played here, and downloadable.</p>
+<form id="f">
+  <label for="url">Page URL</label>
+  <input id="url" type="url" required placeholder="https://…">
+  <div class="row">
+    <div><label for="voice">Voice</label><select id="voice"></select></div>
+    <div><label for="speed">Speed</label><select id="speed">
+      <option value="slow" selected>slow</option><option value="normal">normal</option><option value="fast">fast</option></select></div>
+  </div>
+  <button id="go" type="submit">Read it</button>
+  <div id="status"></div><div id="bar"><div id="fill"></div></div>
+  <div id="out"></div>
+</form>
+<section>
+  <label>Your Cartesia key</label>
+  <input id="key" type="password" placeholder="sk_car_… (stored only in this browser)">
+  <button class="ghost" id="savekey" type="button">Save key on this device</button>
+  <button class="ghost" id="forget" type="button">Forget key</button>
+  <p class="note">The page calls Cartesia directly from your browser. Nothing is sent anywhere else, and no key is stored in this site's code.</p>
+</section>
+
+<script>
+const VOICES = {
+  harlow:      ['Harlow - Warm Support','feminine'],
+  julia:       ['Julia - Gentle Guide','feminine'],
+  jade:        ['Jade - Steady Companion','feminine'],
+  ella:        ['Ella - Caring Scout','feminine'],
+  jacqueline:  ['Jacqueline - Reassuring Agent','feminine'],
+  linnea:      ['Linnea - Courteous Attendant','feminine'],
+  paige:       ['Paige - Frontline Navigator','feminine'],
+  clive:       ['Clive - Measured Expert','masculine'],
+  archie:      ['Archie - Approachable Mate','masculine']
+};
+const IDS = {
+  harlow:'6c756032-11c3-4be8-a120-74f9673fb700', julia:'273f9ef7-9fc2-4def-88bb-ab108c6249ca',
+  jade:'92579402-6868-412e-b845-3efed0be7a9e', ella:'2a12b36c-7f9b-4c3a-9f7a-72731b15323a',
+  jacqueline:'9626c31c-bec5-4cca-baa8-f8ba9e84c8bc', linnea:'5f21130c-c643-4e44-8d24-e0a63f32e4e2',
+  paige:'86faee7e-bf54-4293-bd90-076138544609', clive:'b24f41fd-00a3-4cd8-992a-a0c9f13f3ef1',
+  archie:'ef191366-f52f-447a-a398-ed8c0f2943a1'
+};
+const GATE = 'c440f084739284a4';   // first 16 hex chars of sha256(passphrase); a lock, not security
+const $ = (id) => document.getElementById(id);
+const state = { key: localStorage.getItem('reader-cartesia-key') || '', unlocked: sessionStorage.getItem('reader-unlocked') === '1' };
+
+$('voice').innerHTML = Object.entries(VOICES).map(([k, v]) =>
+  '<option value="' + k + '"' + (v[1] === 'feminine' ? ' selected' : '') + '>' + k + ' — ' + v[0] + '</option>').join('');
+$('key').value = state.key;
+if (state.unlocked) $('lock').hidden = true;
+
+async function sha16(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+$('lockform').onsubmit = async (e) => {
+  e.preventDefault();
+  if (await sha16($('pass').value) === GATE) {
+    sessionStorage.setItem('reader-unlocked', '1'); $('lock').hidden = true;
+  } else $('lockmsg').textContent = 'Wrong passcode.';
+};
+$('savekey').onclick = () => {
+  state.key = $('key').value.trim();
+  localStorage.setItem('reader-cartesia-key', state.key);
+  $('status').textContent = state.key ? 'key saved on this device' : 'key cleared';
+};
+$('forget').onclick = () => {
+  state.key = ''; $('key').value = ''; localStorage.removeItem('reader-cartesia-key');
+  $('status').textContent = 'key forgotten';
+};
+
+function cleanMarkdown(md) {
+  const body = md.includes('Markdown Content:') ? md.split('Markdown Content:').slice(1).join('Markdown Content:') : md;
+  return body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*\|.*\|\s*$/gm, ' ')
+    .replace(/^[#>*+-]+\s*/gm, '')
+    .replace(/[*_`]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+function chunk(text, max) {
+  const parts = text.split(/(?<=[.!?…])\s+|\n{2,}/).filter(Boolean);
+  const out = []; let cur = '';
+  for (const s of parts) {
+    if (!cur) cur = s;
+    else if (cur.length + 1 + s.length <= max) cur += ' ' + s;
+    else { out.push(cur.trim()); cur = s; }
+    while (cur.length > max) { let cut = cur.lastIndexOf(' ', max); if (cut < max * 0.5) cut = max; out.push(cur.slice(0, cut)); cur = cur.slice(cut).trim(); }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+$('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const key = state.key || $('key').value.trim();
+  if (!key) { $('status').textContent = 'add your Cartesia key first (below)'; return; }
+  $('go').disabled = true; $('out').innerHTML = ''; $('fill').style.width = '0%';
+  try {
+    $('status').textContent = 'fetching the page…';
+    const r = await fetch('https://r.jina.ai/' + $('url').value, { headers: { accept: 'text/plain' } });
+    if (!r.ok) throw new Error('reader answered HTTP ' + r.status);
+    const text = cleanMarkdown(await r.text());
+    if (text.length < 200) throw new Error('not enough text on that page (JavaScript-built pages return nothing)');
+    const chunks = chunk(text.slice(0, 24000), 1800);
+    const voice = $('voice').value, speed = $('speed').value;
+    const blobs = [];
+    for (let i = 0; i < chunks.length; i++) {
+      $('status').textContent = 'reading part ' + (i + 1) + ' of ' + chunks.length + '…';
+      $('fill').style.width = Math.round(100 * i / chunks.length) + '%';
+      const res = await fetch('https://api.cartesia.ai/tts/bytes', {
+        method: 'POST',
+        headers: { 'X-API-Key': key, 'Cartesia-Version': '2025-04-16', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model_id: 'sonic-3', transcript: chunks[i], voice: { mode: 'id', id: IDS[voice] },
+          output_format: { container: 'mp3', sample_rate: 44100, bit_rate: 128000 }, language: 'en', speed })
+      });
+      if (!res.ok) throw new Error('Cartesia ' + res.status + ': ' + (await res.text()).slice(0, 120));
+      blobs.push(await res.blob());
+    }
+    const audio = new Blob(blobs, { type: 'audio/mpeg' });
+    const url = URL.createObjectURL(audio);
+    const name = ($('url').value.replace(/[^a-z0-9]+/gi, '-').slice(0, 60) || 'page') + '-' + voice + '.mp3';
+    $('out').innerHTML = '<audio controls autoplay src="' + url + '"></audio>' +
+      '<a href="' + url + '" download="' + name + '"><button class="ghost" type="button">Download ' + name + '</button></a>';
+    $('fill').style.width = '100%';
+    $('status').textContent = 'ready — ' + chunks.length + ' parts, ' + (audio.size / 1048576).toFixed(1) + ' MB. Saved where you download it.';
+  } catch (err) { $('status').textContent = 'failed: ' + err.message; }
+  $('go').disabled = false;
+};
+</script></body></html>

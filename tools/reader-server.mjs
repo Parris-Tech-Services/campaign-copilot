@@ -14,7 +14,8 @@
  * The browser plays normally, so the page is the delivery mechanism.
  */
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, createWriteStream, rmSync } from 'node:fs';
+import { timingSafeEqual } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, createReadStream, rmSync, statSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve as resolvePath, sep } from 'node:path';
@@ -28,6 +29,14 @@ const PORT = Number(process.env.READER_PORT || 8790);
 const KEY = process.env.CARTESIA_API_KEY;
 const MAX_BYTES = 6 * 1024 * 1024;
 const DEFAULT_MAX_CHARS = 24000;
+const PASSCODE = process.env.READER_PASSCODE || '';   // empty means: loopback-only, no gate
+
+function allowed(req, body) {
+  if (!PASSCODE) return true;
+  const supplied = req.headers['x-passcode'] || (body && body.passcode) || '';
+  const a = Buffer.from(String(supplied)), b = Buffer.from(PASSCODE);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 if (!KEY) { console.error('error: set CARTESIA_API_KEY'); process.exit(1); }
 
@@ -186,32 +195,46 @@ Pages that only build their text in JavaScript (most web apps) come back nearly 
 <script>
 const $ = (id) => document.getElementById(id);
 let voices = {};
+let pass = localStorage.getItem('reader-pass') || '';
+function headers(extra) {
+  return Object.assign({ 'x-passcode': pass }, extra || {});
+}
+function askPass() {
+  const p = prompt('Passcode');
+  if (p) { pass = p; localStorage.setItem('reader-pass', p); }
+  return p;
+}
 (async () => {
-  const v = await (await fetch('/api/voices')).json();
-  voices = v.voices;
+  let vr = await fetch('/api/voices', { headers: headers() });
+  if (vr.status === 401) { askPass(); vr = await fetch('/api/voices', { headers: headers() }); }
+  const v = await vr.json();
+  voices = v.voices || {};
   $('voice').innerHTML = Object.entries(voices).map(([k, v]) =>
     '<option value="' + k + '"' + (v.gender === 'feminine' ? ' selected' : '') + '>' + k + ' — ' + v.label + '</option>').join('');
   loadRecent();
 })();
 async function loadRecent() {
-  const r = await (await fetch('/api/recent')).json();
-  $('recent').innerHTML = r.renders.length ? r.renders.map(x =>
+  const r = await fetch('/api/recent', { headers: headers() });
+  if (r.status === 401) { askPass(); return loadRecent(); }
+  const rj = await r.json();
+  $('recent').innerHTML = rj.renders.length ? r.renders.map(x =>
     '<div class="item"><b>' + (x.title || x.file) + '</b>' +
     '<div class="m">' + (x.voiceLabel || x.voice) + ' · ' + x.speed + (x.source ? ' · ' + x.source : '') + '</div>' +
-    '<audio controls preload="none" src="/media/' + encodeURIComponent(x.file) + '"></audio></div>').join('')
+    '<audio controls preload="none" src="/media/' + encodeURIComponent(x.file) + '?passcode=' + encodeURIComponent(pass) + '"></audio></div>').join('')
     : '<span class="sub">nothing yet</span>';
 }
 $('f').onsubmit = async (e) => {
   e.preventDefault();
   $('go').disabled = true; $('fill').style.width = '0%'; $('status').textContent = 'starting…';
   try {
-    const res = await fetch('/api/read', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: $('url').value, voice: $('voice').value, speed: $('speed').value }) });
+    let res = await fetch('/api/read', { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ url: $('url').value, voice: $('voice').value, speed: $('speed').value, passcode: pass }) });
+    if (res.status === 401) { askPass(); throw new Error('passcode needed — press Read it again'); }
     const { id, error } = await res.json();
     if (error) throw new Error(error);
     while (true) {
       await new Promise((r) => setTimeout(r, 900));
-      const j = await (await fetch('/api/job?id=' + id)).json();
+      const j = await (await fetch('/api/job?id=' + id, { headers: headers() })).json();
       $('status').textContent = j.title ? j.title + ' — ' + j.stage : j.stage;
       if (j.total) $('fill').style.width = Math.round(100 * j.done / j.total) + '%';
       if (j.status === 'done') {
@@ -219,7 +242,7 @@ $('f').onsubmit = async (e) => {
         $('fill').style.width = '100%';
         $('recent').insertAdjacentHTML('afterbegin',
           '<div class="item"><b>' + (j.title || 'page') + '</b><div class="m">just now · ' + j.url + '</div>' +
-          '<audio controls autoplay src="/media/' + encodeURIComponent(j.file) + '"></audio></div>');
+          '<audio controls autoplay src="/media/' + encodeURIComponent(j.file) + '?passcode=' + encodeURIComponent(pass) + '"></audio></div>');
         break;
       }
       if (j.status === 'error') { $('status').textContent = 'failed: ' + j.error; break; }
@@ -237,8 +260,12 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(PAGE);
     }
-    if (url.pathname === '/api/voices') return json(res, 200, { model: VOICES.model, voices: VOICES.voices });
+    if (url.pathname === '/api/voices') {
+      if (!allowed(req, null)) return json(res, 401, { error: 'passcode required' });
+      return json(res, 200, { model: VOICES.model, voices: VOICES.voices, gated: Boolean(PASSCODE) });
+    }
     if (url.pathname === '/api/recent') {
+      if (!allowed(req, null)) return json(res, 401, { error: 'passcode required' });
       const index = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, 'utf8')) : { renders: [] };
       return json(res, 200, { renders: (index.renders || []).slice(-12).reverse().filter((r) => r.kind === 'url' || r.file.includes('fetched')) });
     }
@@ -247,6 +274,7 @@ const server = createServer(async (req, res) => {
       for await (const c of req) body += c;
       let payload = {};
       try { payload = JSON.parse(body || '{}'); } catch { return json(res, 400, { error: 'bad JSON' }); }
+      if (!allowed(req, payload)) return json(res, 401, { error: 'passcode required' });
       const target = String(payload.url || '').trim();
       if (!/^https?:\/\//i.test(target)) return json(res, 400, { error: 'need an http(s) URL' });
       const voice = voiceFor(String(payload.voice || 'ella'));
@@ -265,11 +293,12 @@ const server = createServer(async (req, res) => {
       return json(res, 200, job);
     }
     if (url.pathname.startsWith('/media/')) {
+      if (!allowed(req, null)) { res.writeHead(401); return res.end('passcode required'); }
       const rel = decodeURIComponent(url.pathname.slice('/media/'.length));
       const full = resolvePath(AUDIO, rel.replace(/^audio\//, ''));
       if (!full.startsWith(AUDIO + sep) || !existsSync(full)) { res.writeHead(404); return res.end('not found'); }
-      res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': readFileSync(full).length });
-      return createWriteStream(full).pipe(res);
+      res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': statSync(full).size });
+      return createReadStream(full).pipe(res);
     }
     res.writeHead(404); res.end('not found');
   } catch (err) {
