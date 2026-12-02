@@ -100,3 +100,7 @@ The loop that matters is step 2: the tool is external feedback for an editing pa
 - **The first version of this tool was blind to headings**, so it scored "Evidence Ledger" and "Research source ledger" as clean. That is a good argument for running a metric past a human who reads the documents.
 - **Two remaining sources of noise**: `rule_of_three` still fires on ordinary lists, and `repeated_trigrams` fires on the campaign's own subject phrases. Both are down-weighted rather than fixed.
 - **No player testing.** Whether tighter prose is more *fun* at the table is not answered here.
+
+## Shared AntiSlop pilot — 2 December 2026
+
+The [shared AntiSlop reusable workflow](https://github.com/Parris-Tech-Services/AntiSlop/blob/ec41448c6335ef95fd319977926baa5fdcc49b44/.github/workflows/advisory.yml) now runs against the same explicitly selected adventure and NPC corpus with this project's existing patterns and deliberate waivers. It is advisory only and manual after its initial installation run, to avoid unnecessary CI spend. No new score threshold, changes to canon, or deletion of the existing local CLI and gate. Only aggregate scores and source/rule hashes go into CI evidence. Compare results before considering replacement.

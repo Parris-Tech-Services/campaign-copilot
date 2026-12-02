@@ -1,0 +1,15 @@
+name: Shared AntiSlop advisory pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shared-antislop.yml']
+permissions:
+  contents: read
+jobs:
+  shared-quality:
+    uses: Parris-Tech-Services/AntiSlop/.github/workflows/advisory.yml@ec41448c6335ef95fd319977926baa5fdcc49b44
+    with:
+      targets: '["docs/adventures","src/data/amnestyNpcs.json"]'
+      patterns: tools/slop-patterns.json
+      waivers: tools/slop-allow.json
